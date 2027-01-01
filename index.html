@@ -1,0 +1,415 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TechPrep | Technology Learning & Interview Preparation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">T</span>
+                TechPrep
+            </a>
+
+            <nav class="nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="#technologies">Technologies</a>
+                <a href="#interview">Interview Prep</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <a class="btn header-cta" href="#technologies">Start Learning</a>
+
+            <button class="menu-button" aria-label="Toggle navigation"
+                aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">Your Developer Learning Space</span>
+
+                    <h1>
+                        Learn Technology.
+                        <br>
+                        <span>Practice Interviews.</span>
+                        <br>
+                        Build Your Career.
+                    </h1>
+
+                    <p>
+                        Explore structured learning paths, revise important concepts
+                        and prepare for technical interviews across backend, frontend,
+                        databases, DevOps, data engineering and AI tools.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn" href="#technologies">
+                            Explore Technologies →
+                        </a>
+
+                        <a class="btn btn-outline" href="#interview">
+                            Interview Preparation
+                        </a>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="hero-stats">
+
+                        <div class="stat-item">
+                            <h3>6+</h3>
+                            <p>Learning Categories</p>
+                        </div>
+
+                        <div class="stat-item">
+                            <h3>25+</h3>
+                            <p>Technologies</p>
+                        </div>
+
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Interview Topics</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Code Card -->
+                <div class="hero-visual">
+
+                    <div class="code-card">
+
+                        <div class="code-header">
+                            <div class="window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <small>developer.py</small>
+                        </div>
+
+                        <pre><code><span class="purple">class</span> Developer:
+
+    <span class="purple">def</span> __init__(self):
+        self.skills = [
+            <span class="green">"Python"</span>,
+            <span class="green">"Django"</span>,
+            <span class="green">"React"</span>,
+            <span class="green">"SQL"</span>
+        ]
+
+    <span class="purple">def</span> learn(self):
+        <span class="purple">return</span> <span class="green">"Keep Growing!"</span></code></pre>
+
+                        <div class="code-footer">
+                            <span>● Learning Mode Active</span>
+                            <span>100%</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technologies Section -->
+        <section class="section" id="technologies">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Learning Library</span>
+
+                    <h2>Explore Technology Categories</h2>
+
+                    <p>
+                        Choose a learning area to explore technologies,
+                        study topics and interview preparation resources.
+                    </p>
+                </div>
+
+                <input class="search" id="homeSearch" type="search"
+                    placeholder="Search a category or technology..."
+                    oninput="filterCards('homeSearch','.technology-card','homeEmpty')">
+
+                <div class="grid technology-grid">
+
+                    <article class="card technology-card">
+                        <div class="card-icon">⌘</div>
+                        <h3>Backend Development</h3>
+                        <p>Python, Shell Script, Django, Django REST Framework and FastAPI.</p>
+
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Shell Script</span>
+                            <span class="tag">Django</span>
+                            <span class="tag">DRF</span>
+                            <span class="tag">FastAPI</span>
+                        </div>
+
+                        <a class="text-link" href="pages/backend/index.html">
+                            Explore Category →
+                        </a>
+                    </article>
+
+                    <article class="card technology-card">
+                        <div class="card-icon">▤</div>
+                        <h3>Database Management</h3>
+                        <p>Learn relational databases, SQL queries and database management.</p>
+
+                        <div class="tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">MySQL</span>
+                        </div>
+
+                        <a class="text-link" href="pages/database/index.html">
+                            Explore Category →
+                        </a>
+                    </article>
+
+                    <article class="card technology-card">
+                        <div class="card-icon">◈</div>
+                        <h3>Frontend Development</h3>
+                        <p>Build interactive and responsive web applications.</p>
+
+                        <div class="tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+
+                        <a class="text-link" href="pages/frontend/index.html">
+                            Explore Category →
+                        </a>
+                    </article>
+
+                    <article class="card technology-card">
+                        <div class="card-icon">⚙</div>
+                        <h3>OS & Version Control</h3>
+                        <p>Learn operating systems, source control and deployment tools.</p>
+
+                        <div class="tags">
+                            <span class="tag">Linux</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">GitHub</span>
+                            <span class="tag">GitLab</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Jenkins</span>
+                            <span class="tag">CI/CD</span>
+                        </div>
+
+                        <a class="text-link" href="pages/devops/index.html">
+                            Explore Category →
+                        </a>
+                    </article>
+
+                    <article class="card technology-card">
+                        <div class="card-icon">▥</div>
+                        <h3>Data & Visualization</h3>
+                        <p>Understand log processing, search engines and monitoring dashboards.</p>
+
+                        <div class="tags">
+                            <span class="tag">Elasticsearch</span>
+                            <span class="tag">Kibana</span>
+                            <span class="tag">Logstash</span>
+                            <span class="tag">Filebeat</span>
+                        </div>
+
+                        <a class="text-link" href="pages/data-visualization/index.html">
+                            Explore Category →
+                        </a>
+                    </article>
+
+                    <article class="card technology-card">
+                        <div class="card-icon">✧</div>
+                        <h3>AI & Learning Tools</h3>
+                        <p>Explore AI-powered development assistants and learning platforms.</p>
+
+                        <div class="tags">
+                            <span class="tag">ChatGPT</span>
+                            <span class="tag">GitHub Copilot</span>
+                            <span class="tag">Coursera</span>
+                        </div>
+
+                        <a class="text-link" href="pages/ai-tools/index.html">
+                            Explore Category →
+                        </a>
+                    </article>
+
+                </div>
+
+                <p class="empty" id="homeEmpty">
+                    No matching category found.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Interview Preparation -->
+        <section class="section interview-section" id="interview">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Prepare With a Plan</span>
+                    <h2>Interview Preparation Workflow</h2>
+                    <p>
+                        Follow a structured process to improve your technical
+                        knowledge and interview confidence.
+                    </p>
+                </div>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <div class="card-icon">01</div>
+                        <h3>Learn Concepts</h3>
+                        <p>
+                            Start with fundamentals, terminology and core architecture.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">02</div>
+                        <h3>Practice Examples</h3>
+                        <p>
+                            Write code, execute commands and solve practical exercises.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">03</div>
+                        <h3>Revise Interview Questions</h3>
+                        <p>
+                            Explain concepts clearly and practise scenario-based questions.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section class="section" id="roadmap">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Learning Roadmap</span>
+                    <h2>Progress From Basics to Job-Ready</h2>
+                    <p>
+                        Build a strong foundation before moving into advanced topics.
+                    </p>
+                </div>
+
+                <div class="grid">
+
+                    <div class="card roadmap-card">
+                        <span class="roadmap-level">Level 01</span>
+                        <h3>Beginner</h3>
+                        <p>
+                            Fundamentals, syntax, basic commands and simple exercises.
+                        </p>
+                    </div>
+
+                    <div class="card roadmap-card">
+                        <span class="roadmap-level">Level 02</span>
+                        <h3>Intermediate</h3>
+                        <p>
+                            Build projects, work with APIs and databases, and debug issues.
+                        </p>
+                    </div>
+
+                    <div class="card roadmap-card">
+                        <span class="roadmap-level">Level 03</span>
+                        <h3>Advanced</h3>
+                        <p>
+                            Architecture, performance, security, automation and system design.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about">
+
+            <div class="container">
+
+                <div class="callout">
+                    <strong>About TechPrep</strong>
+
+                    <p>
+                        TechPrep is a structured technology learning and interview
+                        preparation platform. Explore programming languages,
+                        frameworks, databases, DevOps and AI tools in one place.
+                        Question banks, quizzes, user accounts and progress tracking
+                        can be integrated in future versions.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <a class="brand footer-brand" href="index.html">
+                <span class="brand-mark">T</span>
+                TechPrep
+            </a>
+
+            <p>Learn continuously. Practice consistently. Grow professionally.</p>
+
+            <p class="copyright">
+                © 2027 TechPrep. Learning resources for developers.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>
