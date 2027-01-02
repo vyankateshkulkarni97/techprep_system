@@ -1,26 +1,2911 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MySQL Learning | TechPrep</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/css/main.css"><link rel="stylesheet" href="style.css"></head><body>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-    <nav class="nav" id="mainNav">
-      <a href="../../../index.html">Home</a>
-      <a href="../../../index.html#technologies">Technologies</a>
-      <a href="../../../index.html#interview">Interview Prep</a>
-      <a href="../../../index.html#roadmap">Roadmap</a>
-    </nav>
-    <a class="btn header-cta" href="../../../index.html#technologies">Start learning</a>
-    <button class="menu-button" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
-  </div>
-</header>
-<main><section class="hero"><div class="container"><div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Database Management</a> / MySQL</div><span class="eyebrow">Learning & interview guide</span><h1>MySQL</h1><p>Storage engines, joins, indexes, transactions, constraints and database operations.</p><div class="hero-actions"><a class="btn" href="#study-plan">Start learning →</a><a class="btn btn-outline" href="#interview-questions">Interview questions</a></div></div></section>
-<section class="section" id="study-plan"><div class="container content-layout"><div>
-<div class="panel"><span class="eyebrow">Study plan</span><h2>What you should learn</h2><p>Follow these topics in order. Add your own notes and practical exercises as you progress.</p><div class="topic-list" style="margin-top:18px"><a class="topic-link" href="#topic-1"><span>01. Fundamentals and terminology</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Core concepts and architecture</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Common operations and practical examples</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Error handling and troubleshooting</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Security, performance and best practices</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. Frequently asked interview questions</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. Scenario-based questions and real-world use cases</span><span>→</span></a></div></div>
-<div class="panel" id="interview-questions"><span class="eyebrow">Interview preparation</span><h2>Starter interview questions</h2><p>Use these prompts to practise explaining concepts in your own words.</p><ul><li>What is MySQL, and where is it used?</li><li>Explain the core architecture or working principles of MySQL.</li><li>What are the most important best practices when working with MySQL?</li><li>How would you troubleshoot a common issue in MySQL?</li><li>Describe a practical project or real-world scenario where you used MySQL.</li></ul></div>
-<div class="panel"><h2>Practical preparation checklist</h2><ul><li>Explain the fundamentals without reading notes.</li><li>Complete at least one hands-on exercise.</li><li>Prepare one real-world example from a project.</li><li>Revise common errors and troubleshooting steps.</li><li>Practise answering questions aloud.</li></ul></div>
-</div><aside><div class="panel"><h2>Learning levels</h2><div class="topic-list"><a class="topic-link" href="#topic-1">Beginner <span>→</span></a><a class="topic-link" href="#topic-3">Intermediate <span>→</span></a><a class="topic-link" href="#topic-5">Advanced <span>→</span></a></div></div><div class="callout"><strong>Tip</strong><br>For each topic, learn the concept, write a small example, then explain when you would use it in a real project.</div><div class="panel" style="margin-top:18px"><h3>Next step</h3><p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p></div></aside>
-</div></section></main>
-<footer class="site-footer"><div class="container">
-  <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-  <p>Learn continuously. Practice consistently. Grow professionally.</p>
-  <p>© 2027 TechPrep. Learning resources for developers.</p>
-</div></footer><script src="../../../assets/js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200 MySQL Interview &amp; Engineering Q&amp;A with Examples</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --card: #162032;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+      --code-bg: #0b1120;
+      --basic: #22c55e;
+      --inter: #f59e0b;
+      --adv: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #f8fafc;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, select, button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    input { min-width: 220px; }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 24px 64px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .qa-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qa-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .q-cat {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .q-diff {
+      margin-left: auto;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .diff-basic { color: var(--basic); }
+    .diff-intermediate { color: var(--inter); }
+    .diff-advanced { color: var(--adv); }
+    .qa-q {
+      margin: 0;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+    .qa-a {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .code-wrap {
+      position: relative;
+      margin-top: auto;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      background: rgba(30, 41, 59, 0.9);
+    }
+    @media print {
+      header, .copy-btn { display: none; }
+      body { background: #fff; color: #000; }
+      .qa-card { break-inside: avoid; border-color: #ccc; background: #fff; }
+      .qa-q { color: #000; }
+      .qa-a { color: #222; }
+      pre { background: #f4f4f5; color: #000; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>200 MySQL Questions &amp; Answers with Examples</h1>
+        <div class="subtitle">Architecture, SQL, Indexing, Transactions, Replication &amp; Security</div>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Search questions, answers, SQL..." />
+        <select id="catFilter">
+          <option value="">All Categories (200)</option>
+          <option value="Fundamentals &amp; Architecture">Fundamentals &amp; Architecture (1–25)</option>
+<option value="Data Types, NULLs &amp; Constraints">Data Types, NULLs &amp; Constraints (26–50)</option>
+<option value="CRUD Operations &amp; Filtering">CRUD Operations &amp; Filtering (51–75)</option>
+<option value="Joins, Set Operations &amp; Subqueries">Joins, Set Operations &amp; Subqueries (76–100)</option>
+<option value="Aggregations, GROUP BY &amp; Window Functions">Aggregations, GROUP BY &amp; Window Functions (101–125)</option>
+<option value="Indexing, Query Execution &amp; Optimization">Indexing, Query Execution &amp; Optimization (126–150)</option>
+<option value="Transactions, Locking &amp; MVCC">Transactions, Locking &amp; MVCC (151–175)</option>
+<option value="Stored Routines, Triggers, Events, Security &amp; Replication">Stored Routines, Triggers, Events, Security &amp; Replication (176–200)</option>
+        </select>
+        <select id="diffFilter">
+          <option value="">All Levels</option>
+          <option value="basic">Basic</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+        <button type="button" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="stats">
+      <span id="countLabel">Showing 200 of 200 questions</span>
+      <span>Tip: Filter by category or difficulty, or press Print to save as PDF.</span>
+    </div>
+    <section class="grid" id="qaGrid">
+      
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="basic" data-num="1">
+      <div class="qa-meta">
+        <span class="q-num">Q001</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is MySQL and what is its storage engine architecture?</h3>
+      <p class="qa-a">MySQL is an open-source relational database management system (RDBMS) that uses a pluggable storage engine architecture, separating the SQL/connection layer from physical storage.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW ENGINES;
+CREATE TABLE accounts (id INT PRIMARY KEY, balance DECIMAL(10,2)) ENGINE=InnoDB;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="basic" data-num="2">
+      <div class="qa-meta">
+        <span class="q-num">Q002</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What are the main differences between InnoDB and MyISAM?</h3>
+      <p class="qa-a">InnoDB supports ACID transactions, row-level locking, foreign keys, and crash recovery (default since MySQL 5.5). MyISAM uses table-level locking, lacks foreign keys/transactions, and is rarely used for OLTP.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER TABLE logs ENGINE=InnoDB;
+SELECT ENGINE, SUPPORT, TRANSACTIONS FROM information_schema.ENGINES WHERE ENGINE IN (&#x27;InnoDB&#x27;,&#x27;MyISAM&#x27;);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="basic" data-num="3">
+      <div class="qa-meta">
+        <span class="q-num">Q003</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How does MySQL process a SELECT query conceptually?</h3>
+      <p class="qa-a">Clients connect via threads/auth; the server checks the query cache (removed in MySQL 8.0), parses and optimizes the SQL into an execution plan, and delegates row reads/writes to the storage engine.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN FORMAT=TREE SELECT id, email FROM users WHERE status = &#x27;ACTIVE&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="4">
+      <div class="qa-meta">
+        <span class="q-num">Q004</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why was the MySQL Query Cache removed in MySQL 8.0?</h3>
+      <p class="qa-a">The legacy query cache relied on a global mutex that caused severe contention on multi-core workloads and invalidated entire result sets on any table write.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW VARIABLES LIKE &#x27;have_query_cache&#x27;; -- Empty/removed in MySQL 8.0+</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="5">
+      <div class="qa-meta">
+        <span class="q-num">Q005</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the role of the InnoDB Buffer Pool?</h3>
+      <p class="qa-a">The Buffer Pool caches data pages, index pages, change buffer entries, and adaptive hash indexes in RAM to minimize disk I/O.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GLOBAL STATUS LIKE &#x27;Innodb_buffer_pool_read%&#x27;;
+SET GLOBAL innodb_buffer_pool_size = 2147483648;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="basic" data-num="6">
+      <div class="qa-meta">
+        <span class="q-num">Q006</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is the difference between CHAR and VARCHAR?</h3>
+      <p class="qa-a">CHAR is fixed-length and right-padded with spaces (spaces are stripped on retrieval in default modes). VARCHAR is variable-length, storing 1 or 2 length prefix bytes plus actual characters.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE codes (country_code CHAR(2), display_name VARCHAR(100));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="basic" data-num="7">
+      <div class="qa-meta">
+        <span class="q-num">Q007</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How does MySQL handle NULL in comparisons and sorting?</h3>
+      <p class="qa-a">NULL represents unknown/missing data. Standard comparisons (=, !=) with NULL yield UNKNOWN; use IS NULL / IS NOT NULL or NULL-safe &lt;=&gt;. NULLs sort first in ASC order in MySQL.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM orders WHERE shipped_at &lt;=&gt; NULL;
+SELECT id, shipped_at FROM orders ORDER BY shipped_at ASC;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="8">
+      <div class="qa-meta">
+        <span class="q-num">Q008</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DATETIME and TIMESTAMP?</h3>
+      <p class="qa-a">DATETIME stores literal date/time values without timezone conversion (1000-01-01 to 9999-12-31, 5+ bytes). TIMESTAMP stores UTC epoch seconds internally and converts to/from session time_zone (1970-01-01 to 2038-01-19).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET time_zone = &#x27;+05:30&#x27;;
+SELECT NOW(), UTC_TIMESTAMP();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="9">
+      <div class="qa-meta">
+        <span class="q-num">Q009</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does INSERT ... ON DUPLICATE KEY UPDATE work?</h3>
+      <p class="qa-a">If an INSERT would cause a duplicate value in a PRIMARY KEY or UNIQUE index, MySQL updates the existing row instead of failing.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>INSERT INTO daily_metrics (metric_date, hits)
+VALUES (&#x27;2027-01-02&#x27;, 10)
+ON DUPLICATE KEY UPDATE hits = hits + VALUES(hits);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="10">
+      <div class="qa-meta">
+        <span class="q-num">Q010</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between INNER JOIN, LEFT JOIN, and CROSS JOIN?</h3>
+      <p class="qa-a">INNER JOIN returns matching rows from both tables; LEFT JOIN returns all left rows plus matched right rows (NULLs if unmatched); CROSS JOIN returns the Cartesian product.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT u.id, o.id AS order_id
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="11">
+      <div class="qa-meta">
+        <span class="q-num">Q011</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does MySQL 8.0+ handle ONLY_FULL_GROUP_BY?</h3>
+      <p class="qa-a">With ONLY_FULL_GROUP_BY enabled, non-aggregated SELECT columns must appear in GROUP BY or be functionally dependent on primary/unique keys.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT dept_id, COUNT(*), ANY_VALUE(dept_name)
+FROM employees
+GROUP BY dept_id;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="advanced" data-num="12">
+      <div class="qa-meta">
+        <span class="q-num">Q012</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between ROW_NUMBER(), RANK(), and DENSE_RANK()?</h3>
+      <p class="qa-a">ROW_NUMBER assigns unique sequential integers; RANK leaves gaps after ties; DENSE_RANK assigns consecutive ranks without gaps after ties.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT emp_id, salary,
+  ROW_NUMBER() OVER (ORDER BY salary DESC) AS rn,
+  RANK() OVER (ORDER BY salary DESC) AS rnk,
+  DENSE_RANK() OVER (ORDER BY salary DESC) AS drnk
+FROM employees;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="13">
+      <div class="qa-meta">
+        <span class="q-num">Q013</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the leftmost prefix rule for composite indexes?</h3>
+      <p class="qa-a">A B-Tree composite index on (a, b, c) can satisfy queries filtering on (a), (a, b), or (a, b, c), but generally cannot skip &#x27;a&#x27; to use &#x27;b&#x27; alone via range/ref lookup.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_abc ON events (tenant_id, event_type, created_at);
+EXPLAIN SELECT * FROM events WHERE tenant_id = 5 AND event_type = &#x27;login&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="advanced" data-num="14">
+      <div class="qa-meta">
+        <span class="q-num">Q014</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a covering index and why does it matter?</h3>
+      <p class="qa-a">A covering index includes all columns needed by a query (SELECT, WHERE, JOIN, ORDER BY), allowing MySQL to satisfy it from the index without reading base table rows (Using index).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_cover ON orders (customer_id, status, total_amount);
+EXPLAIN SELECT status, SUM(total_amount) FROM orders WHERE customer_id = 42 GROUP BY status;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="15">
+      <div class="qa-meta">
+        <span class="q-num">Q015</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What are the four TRANSACTION isolation levels in MySQL?</h3>
+      <p class="qa-a">READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ (InnoDB default), and SERIALIZABLE. Each trades concurrency for protection against dirty, non-repeatable, and phantom reads.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+START TRANSACTION;
+SELECT balance FROM accounts WHERE id = 1;
+COMMIT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="advanced" data-num="16">
+      <div class="qa-meta">
+        <span class="q-num">Q016</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a deadlock in InnoDB and how do you prevent it?</h3>
+      <p class="qa-a">A deadlock occurs when two transactions hold locks the other needs. Prevent it by locking tables/rows in a consistent order, keeping transactions short, and indexing foreign keys.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW ENGINE INNODB STATUS\G
+SELECT @@innodb_lock_wait_timeout;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="17">
+      <div class="qa-meta">
+        <span class="q-num">Q017</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between KILL QUERY and KILL CONNECTION? (Scenario #2)</h3>
+      <p class="qa-a">KILL QUERY stops the current statement; KILL CONNECTION terminates the entire client session.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>KILL QUERY 108;
+KILL 108;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="18">
+      <div class="qa-meta">
+        <span class="q-num">Q018</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does the performance_schema database provide? (Scenario #2)</h3>
+      <p class="qa-a">Low-overhead instrumentation for wait events, locks, statements, and I/O latency.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT EVENT_NAME, COUNT_STAR FROM performance_schema.events_waits_summary_global_by_event_name LIMIT 5;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="19">
+      <div class="qa-meta">
+        <span class="q-num">Q019</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you safely change a global system variable at runtime? (Scenario #2)</h3>
+      <p class="qa-a">Use SET GLOBAL var_name = value (and persist in config/SET PERSIST in 8.0+).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET PERSIST max_connections = 500;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="basic" data-num="20">
+      <div class="qa-meta">
+        <span class="q-num">Q020</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is the purpose of utf8mb4 vs utf8 (utf8mb3)? (Scenario #2)</h3>
+      <p class="qa-a">utf8mb4 supports full 4-byte Unicode including emojis; utf8mb3 is legacy and truncated.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER DATABASE app_db CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="21">
+      <div class="qa-meta">
+        <span class="q-num">Q021</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you inspect the active MySQL server version and SQL mode? (Scenario #3)</h3>
+      <p class="qa-a">Query @@version and @@sql_mode using SELECT.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT @@version, @@sql_mode;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="22">
+      <div class="qa-meta">
+        <span class="q-num">Q022</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the purpose of the binary log (binlog)? (Scenario #3)</h3>
+      <p class="qa-a">Records data-changing events for point-in-time recovery and replication.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW BINARY LOGS;
+SHOW BINLOG EVENTS IN &#x27;binlog.000001&#x27; LIMIT 10;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="intermediate" data-num="23">
+      <div class="qa-meta">
+        <span class="q-num">Q023</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between STATEMENT, ROW, and MIXED binlog formats? (Scenario #3)</h3>
+      <p class="qa-a">STATEMENT logs SQL; ROW logs row changes (safest for replication); MIXED switches automatically.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET GLOBAL binlog_format = &#x27;ROW&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="advanced" data-num="24">
+      <div class="qa-meta">
+        <span class="q-num">Q024</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the InnoDB redo log (ib_logfile / redo log files)? (Scenario #3)</h3>
+      <p class="qa-a">Write-ahead log ensuring durability and crash recovery for uncommitted/flushed page modifications.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GLOBAL STATUS LIKE &#x27;Innodb_os_log_written&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Fundamentals &amp; Architecture" data-diff="basic" data-num="25">
+      <div class="qa-meta">
+        <span class="q-num">Q025</span>
+        <span class="q-cat">Fundamentals &amp; Architecture</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is the undo log used for in InnoDB? (Scenario #3)</h3>
+      <p class="qa-a">Stores before-images for MVCC snapshots and transaction rollbacks.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM information_schema.INNODB_TRX;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="26">
+      <div class="qa-meta">
+        <span class="q-num">Q026</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does AUTO_INCREMENT behave after a failed INSERT or ROLLBACK?</h3>
+      <p class="qa-a">Generated numbers are generally not rolled back, so gaps can occur.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE audit_log (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, msg VARCHAR(255));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="27">
+      <div class="qa-meta">
+        <span class="q-num">Q027</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DECIMAL and FLOAT/DOUBLE?</h3>
+      <p class="qa-a">DECIMAL is exact fixed-point for money; FLOAT/DOUBLE are approximate IEEE-754 floating-point.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE invoices (amount DECIMAL(12,2) NOT NULL);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="advanced" data-num="28">
+      <div class="qa-meta">
+        <span class="q-num">Q028</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a GENERATED (virtual vs stored) column?</h3>
+      <p class="qa-a">A column computed from an expression; VIRTUAL computes on read, STORED materializes on write.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER TABLE items ADD COLUMN total_price DECIMAL(10,2) GENERATED ALWAYS AS (qty * unit_price) STORED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="29">
+      <div class="qa-meta">
+        <span class="q-num">Q029</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Does MySQL enforce CHECK constraints?</h3>
+      <p class="qa-a">Yes, MySQL 8.0.16+ enforces CHECK constraints; earlier versions parsed but ignored them.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE products (price DECIMAL(10,2) CHECK (price &gt;= 0));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="basic" data-num="30">
+      <div class="qa-meta">
+        <span class="q-num">Q030</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you enforce case-sensitive uniqueness in MySQL?</h3>
+      <p class="qa-a">Use a binary or *_bin collation on the column or unique index.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE api_keys (token VARCHAR(64) COLLATE utf8mb4_bin UNIQUE);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="31">
+      <div class="qa-meta">
+        <span class="q-num">Q031</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What are ON DELETE CASCADE and ON UPDATE RESTRICT in foreign keys?</h3>
+      <p class="qa-a">CASCADE propagates deletes/updates to child rows; RESTRICT blocks parent changes if children exist.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER TABLE order_items ADD CONSTRAINT fk_oi_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="advanced" data-num="32">
+      <div class="qa-meta">
+        <span class="q-num">Q032</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the ENUM type and a common pitfall?</h3>
+      <p class="qa-a">Stores string values from a predefined list as compact integers; reordering values breaks numeric mapping.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE tickets (priority ENUM(&#x27;low&#x27;,&#x27;medium&#x27;,&#x27;high&#x27;) NOT NULL DEFAULT &#x27;medium&#x27;);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="33">
+      <div class="qa-meta">
+        <span class="q-num">Q033</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you store JSON documents and query fields in MySQL?</h3>
+      <p class="qa-a">Use the JSON column type with JSON_EXTRACT, -&gt;, and -&gt;&gt; operators.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT payload-&gt;&gt;&#x27;$.user.role&#x27; AS role FROM events WHERE JSON_VALID(payload);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="34">
+      <div class="qa-meta">
+        <span class="q-num">Q034</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is ZEROFILL and is it deprecated?</h3>
+      <p class="qa-a">Pads numeric display with leading zeros; deprecated/removed in MySQL 8.0.17+.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT LPAD(id, 6, &#x27;0&#x27;) AS code FROM invoices;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="basic" data-num="35">
+      <div class="qa-meta">
+        <span class="q-num">Q035</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you check foreign key constraints of a table?</h3>
+      <p class="qa-a">Inspect SHOW CREATE TABLE or information_schema.KEY_COLUMN_USAGE.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW CREATE TABLE order_items\G</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="advanced" data-num="36">
+      <div class="qa-meta">
+        <span class="q-num">Q036</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How does AUTO_INCREMENT behave after a failed INSERT or ROLLBACK? (Scenario #2)</h3>
+      <p class="qa-a">Generated numbers are generally not rolled back, so gaps can occur.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE audit_log (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, msg VARCHAR(255));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="37">
+      <div class="qa-meta">
+        <span class="q-num">Q037</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DECIMAL and FLOAT/DOUBLE? (Scenario #2)</h3>
+      <p class="qa-a">DECIMAL is exact fixed-point for money; FLOAT/DOUBLE are approximate IEEE-754 floating-point.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE invoices (amount DECIMAL(12,2) NOT NULL);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="38">
+      <div class="qa-meta">
+        <span class="q-num">Q038</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a GENERATED (virtual vs stored) column? (Scenario #2)</h3>
+      <p class="qa-a">A column computed from an expression; VIRTUAL computes on read, STORED materializes on write.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER TABLE items ADD COLUMN total_price DECIMAL(10,2) GENERATED ALWAYS AS (qty * unit_price) STORED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="39">
+      <div class="qa-meta">
+        <span class="q-num">Q039</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Does MySQL enforce CHECK constraints? (Scenario #2)</h3>
+      <p class="qa-a">Yes, MySQL 8.0.16+ enforces CHECK constraints; earlier versions parsed but ignored them.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE products (price DECIMAL(10,2) CHECK (price &gt;= 0));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="basic" data-num="40">
+      <div class="qa-meta">
+        <span class="q-num">Q040</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you enforce case-sensitive uniqueness in MySQL? (Scenario #2)</h3>
+      <p class="qa-a">Use a binary or *_bin collation on the column or unique index.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE api_keys (token VARCHAR(64) COLLATE utf8mb4_bin UNIQUE);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="41">
+      <div class="qa-meta">
+        <span class="q-num">Q041</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What are ON DELETE CASCADE and ON UPDATE RESTRICT in foreign keys? (Scenario #2)</h3>
+      <p class="qa-a">CASCADE propagates deletes/updates to child rows; RESTRICT blocks parent changes if children exist.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER TABLE order_items ADD CONSTRAINT fk_oi_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="42">
+      <div class="qa-meta">
+        <span class="q-num">Q042</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the ENUM type and a common pitfall? (Scenario #2)</h3>
+      <p class="qa-a">Stores string values from a predefined list as compact integers; reordering values breaks numeric mapping.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE tickets (priority ENUM(&#x27;low&#x27;,&#x27;medium&#x27;,&#x27;high&#x27;) NOT NULL DEFAULT &#x27;medium&#x27;);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="43">
+      <div class="qa-meta">
+        <span class="q-num">Q043</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you store JSON documents and query fields in MySQL? (Scenario #2)</h3>
+      <p class="qa-a">Use the JSON column type with JSON_EXTRACT, -&gt;, and -&gt;&gt; operators.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT payload-&gt;&gt;&#x27;$.user.role&#x27; AS role FROM events WHERE JSON_VALID(payload);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="advanced" data-num="44">
+      <div class="qa-meta">
+        <span class="q-num">Q044</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is ZEROFILL and is it deprecated? (Scenario #2)</h3>
+      <p class="qa-a">Pads numeric display with leading zeros; deprecated/removed in MySQL 8.0.17+.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT LPAD(id, 6, &#x27;0&#x27;) AS code FROM invoices;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="basic" data-num="45">
+      <div class="qa-meta">
+        <span class="q-num">Q045</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you check foreign key constraints of a table? (Scenario #2)</h3>
+      <p class="qa-a">Inspect SHOW CREATE TABLE or information_schema.KEY_COLUMN_USAGE.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW CREATE TABLE order_items\G</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="46">
+      <div class="qa-meta">
+        <span class="q-num">Q046</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does AUTO_INCREMENT behave after a failed INSERT or ROLLBACK? (Scenario #3)</h3>
+      <p class="qa-a">Generated numbers are generally not rolled back, so gaps can occur.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE audit_log (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, msg VARCHAR(255));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="47">
+      <div class="qa-meta">
+        <span class="q-num">Q047</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DECIMAL and FLOAT/DOUBLE? (Scenario #3)</h3>
+      <p class="qa-a">DECIMAL is exact fixed-point for money; FLOAT/DOUBLE are approximate IEEE-754 floating-point.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE invoices (amount DECIMAL(12,2) NOT NULL);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="advanced" data-num="48">
+      <div class="qa-meta">
+        <span class="q-num">Q048</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a GENERATED (virtual vs stored) column? (Scenario #3)</h3>
+      <p class="qa-a">A column computed from an expression; VIRTUAL computes on read, STORED materializes on write.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER TABLE items ADD COLUMN total_price DECIMAL(10,2) GENERATED ALWAYS AS (qty * unit_price) STORED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="intermediate" data-num="49">
+      <div class="qa-meta">
+        <span class="q-num">Q049</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Does MySQL enforce CHECK constraints? (Scenario #3)</h3>
+      <p class="qa-a">Yes, MySQL 8.0.16+ enforces CHECK constraints; earlier versions parsed but ignored them.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE products (price DECIMAL(10,2) CHECK (price &gt;= 0));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Data Types, NULLs &amp; Constraints" data-diff="basic" data-num="50">
+      <div class="qa-meta">
+        <span class="q-num">Q050</span>
+        <span class="q-cat">Data Types, NULLs &amp; Constraints</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you enforce case-sensitive uniqueness in MySQL? (Scenario #3)</h3>
+      <p class="qa-a">Use a binary or *_bin collation on the column or unique index.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TABLE api_keys (token VARCHAR(64) COLLATE utf8mb4_bin UNIQUE);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="51">
+      <div class="qa-meta">
+        <span class="q-num">Q051</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DELETE and TRUNCATE TABLE?</h3>
+      <p class="qa-a">DELETE is DML, supports WHERE, fires triggers, and can roll back; TRUNCATE is DDL, resets AUTO_INCREMENT, and drops/recreates storage.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>TRUNCATE TABLE staging_events;
+DELETE FROM staging_events WHERE processed = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="advanced" data-num="52">
+      <div class="qa-meta">
+        <span class="q-num">Q052</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How does REPLACE INTO work and why be cautious?</h3>
+      <p class="qa-a">Deletes conflicting rows and inserts new ones—which can trigger ON DELETE CASCADE and change foreign keys.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>REPLACE INTO settings (k, v) VALUES (&#x27;theme&#x27;, &#x27;dark&#x27;);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="53">
+      <div class="qa-meta">
+        <span class="q-num">Q053</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you perform a safe batch DELETE to avoid long locks?</h3>
+      <p class="qa-a">Delete in small primary-key chunks with LIMIT inside a loop.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>DELETE FROM logs WHERE created_at &lt; &#x27;2025-01-01&#x27; ORDER BY id LIMIT 5000;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="54">
+      <div class="qa-meta">
+        <span class="q-num">Q054</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you update one table using values from another table?</h3>
+      <p class="qa-a">Use a multi-table UPDATE JOIN.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>UPDATE orders o JOIN vip_users v ON v.user_id = o.user_id SET o.priority = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="basic" data-num="55">
+      <div class="qa-meta">
+        <span class="q-num">Q055</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is the difference between LIKE and REGEXP?</h3>
+      <p class="qa-a">LIKE uses simple % and _ wildcards; REGEXP/RLIKE evaluates regular expressions.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT email FROM users WHERE email REGEXP &#x27;^[a-z0-9._%+-]+@company\.com$&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="advanced" data-num="56">
+      <div class="qa-meta">
+        <span class="q-num">Q056</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you escape % and _ inside a LIKE pattern?</h3>
+      <p class="qa-a">Use the ESCAPE clause with a chosen escape character.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT name FROM promos WHERE name LIKE &#x27;100\%%&#x27; ESCAPE &#x27;\\&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="57">
+      <div class="qa-meta">
+        <span class="q-num">Q057</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does COALESCE differ from IFNULL?</h3>
+      <p class="qa-a">IFNULL takes two arguments; COALESCE returns the first non-NULL value from any number of arguments.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT COALESCE(mobile, work_phone, &#x27;N/A&#x27;) AS contact FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="58">
+      <div class="qa-meta">
+        <span class="q-num">Q058</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you return deterministic pagination with LIMIT and OFFSET?</h3>
+      <p class="qa-a">Always include a unique ORDER BY tie-breaker (e.g., id) to prevent duplicates/skips.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, title FROM articles ORDER BY published_at DESC, id DESC LIMIT 20 OFFSET 40;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="59">
+      <div class="qa-meta">
+        <span class="q-num">Q059</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is keyset (cursor) pagination and why prefer it over OFFSET?</h3>
+      <p class="qa-a">Filters using the last seen sort key instead of skipping rows, keeping performance O(log N).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, title FROM articles WHERE id &lt; 98412 ORDER BY id DESC LIMIT 20;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="basic" data-num="60">
+      <div class="qa-meta">
+        <span class="q-num">Q060</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you insert rows from a SELECT while ignoring duplicates?</h3>
+      <p class="qa-a">Use INSERT IGNORE INTO ... SELECT ... (or ON DUPLICATE KEY UPDATE).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>INSERT IGNORE INTO active_subscribers (email) SELECT email FROM leads WHERE verified = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="61">
+      <div class="qa-meta">
+        <span class="q-num">Q061</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DELETE and TRUNCATE TABLE? (Scenario #2)</h3>
+      <p class="qa-a">DELETE is DML, supports WHERE, fires triggers, and can roll back; TRUNCATE is DDL, resets AUTO_INCREMENT, and drops/recreates storage.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>TRUNCATE TABLE staging_events;
+DELETE FROM staging_events WHERE processed = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="62">
+      <div class="qa-meta">
+        <span class="q-num">Q062</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does REPLACE INTO work and why be cautious? (Scenario #2)</h3>
+      <p class="qa-a">Deletes conflicting rows and inserts new ones—which can trigger ON DELETE CASCADE and change foreign keys.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>REPLACE INTO settings (k, v) VALUES (&#x27;theme&#x27;, &#x27;dark&#x27;);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="63">
+      <div class="qa-meta">
+        <span class="q-num">Q063</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you perform a safe batch DELETE to avoid long locks? (Scenario #2)</h3>
+      <p class="qa-a">Delete in small primary-key chunks with LIMIT inside a loop.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>DELETE FROM logs WHERE created_at &lt; &#x27;2025-01-01&#x27; ORDER BY id LIMIT 5000;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="advanced" data-num="64">
+      <div class="qa-meta">
+        <span class="q-num">Q064</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you update one table using values from another table? (Scenario #2)</h3>
+      <p class="qa-a">Use a multi-table UPDATE JOIN.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>UPDATE orders o JOIN vip_users v ON v.user_id = o.user_id SET o.priority = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="basic" data-num="65">
+      <div class="qa-meta">
+        <span class="q-num">Q065</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is the difference between LIKE and REGEXP? (Scenario #2)</h3>
+      <p class="qa-a">LIKE uses simple % and _ wildcards; REGEXP/RLIKE evaluates regular expressions.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT email FROM users WHERE email REGEXP &#x27;^[a-z0-9._%+-]+@company\.com$&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="66">
+      <div class="qa-meta">
+        <span class="q-num">Q066</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you escape % and _ inside a LIKE pattern? (Scenario #2)</h3>
+      <p class="qa-a">Use the ESCAPE clause with a chosen escape character.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT name FROM promos WHERE name LIKE &#x27;100\%%&#x27; ESCAPE &#x27;\\&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="67">
+      <div class="qa-meta">
+        <span class="q-num">Q067</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does COALESCE differ from IFNULL? (Scenario #2)</h3>
+      <p class="qa-a">IFNULL takes two arguments; COALESCE returns the first non-NULL value from any number of arguments.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT COALESCE(mobile, work_phone, &#x27;N/A&#x27;) AS contact FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="advanced" data-num="68">
+      <div class="qa-meta">
+        <span class="q-num">Q068</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you return deterministic pagination with LIMIT and OFFSET? (Scenario #2)</h3>
+      <p class="qa-a">Always include a unique ORDER BY tie-breaker (e.g., id) to prevent duplicates/skips.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, title FROM articles ORDER BY published_at DESC, id DESC LIMIT 20 OFFSET 40;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="69">
+      <div class="qa-meta">
+        <span class="q-num">Q069</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is keyset (cursor) pagination and why prefer it over OFFSET? (Scenario #2)</h3>
+      <p class="qa-a">Filters using the last seen sort key instead of skipping rows, keeping performance O(log N).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, title FROM articles WHERE id &lt; 98412 ORDER BY id DESC LIMIT 20;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="basic" data-num="70">
+      <div class="qa-meta">
+        <span class="q-num">Q070</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you insert rows from a SELECT while ignoring duplicates? (Scenario #2)</h3>
+      <p class="qa-a">Use INSERT IGNORE INTO ... SELECT ... (or ON DUPLICATE KEY UPDATE).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>INSERT IGNORE INTO active_subscribers (email) SELECT email FROM leads WHERE verified = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="71">
+      <div class="qa-meta">
+        <span class="q-num">Q071</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between DELETE and TRUNCATE TABLE? (Scenario #3)</h3>
+      <p class="qa-a">DELETE is DML, supports WHERE, fires triggers, and can roll back; TRUNCATE is DDL, resets AUTO_INCREMENT, and drops/recreates storage.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>TRUNCATE TABLE staging_events;
+DELETE FROM staging_events WHERE processed = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="advanced" data-num="72">
+      <div class="qa-meta">
+        <span class="q-num">Q072</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How does REPLACE INTO work and why be cautious? (Scenario #3)</h3>
+      <p class="qa-a">Deletes conflicting rows and inserts new ones—which can trigger ON DELETE CASCADE and change foreign keys.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>REPLACE INTO settings (k, v) VALUES (&#x27;theme&#x27;, &#x27;dark&#x27;);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="73">
+      <div class="qa-meta">
+        <span class="q-num">Q073</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you perform a safe batch DELETE to avoid long locks? (Scenario #3)</h3>
+      <p class="qa-a">Delete in small primary-key chunks with LIMIT inside a loop.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>DELETE FROM logs WHERE created_at &lt; &#x27;2025-01-01&#x27; ORDER BY id LIMIT 5000;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="intermediate" data-num="74">
+      <div class="qa-meta">
+        <span class="q-num">Q074</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you update one table using values from another table? (Scenario #3)</h3>
+      <p class="qa-a">Use a multi-table UPDATE JOIN.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>UPDATE orders o JOIN vip_users v ON v.user_id = o.user_id SET o.priority = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="CRUD Operations &amp; Filtering" data-diff="basic" data-num="75">
+      <div class="qa-meta">
+        <span class="q-num">Q075</span>
+        <span class="q-cat">CRUD Operations &amp; Filtering</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is the difference between LIKE and REGEXP? (Scenario #3)</h3>
+      <p class="qa-a">LIKE uses simple % and _ wildcards; REGEXP/RLIKE evaluates regular expressions.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT email FROM users WHERE email REGEXP &#x27;^[a-z0-9._%+-]+@company\.com$&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="advanced" data-num="76">
+      <div class="qa-meta">
+        <span class="q-num">Q076</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you find rows in table A that have no match in table B?</h3>
+      <p class="qa-a">Use a LEFT JOIN ... WHERE b.id IS NULL or NOT EXISTS.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT c.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="77">
+      <div class="qa-meta">
+        <span class="q-num">Q077</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why is NOT EXISTS often safer than NOT IN?</h3>
+      <p class="qa-a">NOT IN returns no rows if the subquery contains any NULL due to three-valued logic.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM banned_users WHERE user_id IS NOT NULL);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="78">
+      <div class="qa-meta">
+        <span class="q-num">Q078</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between UNION and UNION ALL?</h3>
+      <p class="qa-a">UNION deduplicates rows (extra sort/hash cost); UNION ALL keeps all rows including duplicates.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT email FROM customers UNION ALL SELECT email FROM leads;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="79">
+      <div class="qa-meta">
+        <span class="q-num">Q079</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you write a recursive CTE in MySQL 8.0+?</h3>
+      <p class="qa-a">Use WITH RECURSIVE with an anchor member and a UNION ALL recursive member.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>WITH RECURSIVE org AS (
+  SELECT id, name, manager_id, 0 AS lvl FROM employees WHERE manager_id IS NULL
+  UNION ALL
+  SELECT e.id, e.name, e.manager_id, o.lvl + 1 FROM employees e JOIN org o ON e.manager_id = o.id
+) SELECT * FROM org;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="basic" data-num="80">
+      <div class="qa-meta">
+        <span class="q-num">Q080</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is a correlated subquery?</h3>
+      <p class="qa-a">A subquery referencing columns from the outer query, evaluated per outer candidate row.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT e.name, e.salary FROM employees e WHERE e.salary &gt; (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="81">
+      <div class="qa-meta">
+        <span class="q-num">Q081</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a lateral derived table (MySQL 8.0.14+)?</h3>
+      <p class="qa-a">A subquery in FROM prefixed with LATERAL that can reference preceding tables in the same FROM clause.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT u.id, last_o.id AS last_order_id
+FROM users u
+JOIN LATERAL (SELECT id FROM orders o WHERE o.user_id = u.id ORDER BY created_at DESC LIMIT 1) last_o;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="82">
+      <div class="qa-meta">
+        <span class="q-num">Q082</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a self-join and when is it useful?</h3>
+      <p class="qa-a">Joining a table to itself, useful for hierarchies, pairs, or comparing adjacent rows.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT a.id, a.amount, b.amount AS prev_amount FROM txns a LEFT JOIN txns b ON b.id = a.id - 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="83">
+      <div class="qa-meta">
+        <span class="q-num">Q083</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does MySQL execute SEMI JOIN optimizations?</h3>
+      <p class="qa-a">Converts IN/EXISTS subqueries into semi-joins so each outer row stops after the first match.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM users WHERE EXISTS (SELECT 1 FROM orders WHERE orders.user_id = users.id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="advanced" data-num="84">
+      <div class="qa-meta">
+        <span class="q-num">Q084</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between USING(col) and ON t1.col = t2.col?</h3>
+      <p class="qa-a">USING merges matching join columns into one output column; ON keeps both qualified columns.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT order_id, total FROM orders JOIN payments USING (order_id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="basic" data-num="85">
+      <div class="qa-meta">
+        <span class="q-num">Q085</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How can you simulate FULL OUTER JOIN in MySQL?</h3>
+      <p class="qa-a">Combine LEFT JOIN and RIGHT JOIN (or LEFT JOIN UNION RIGHT JOIN anti-join) with UNION ALL.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT u.id, o.id FROM users u LEFT JOIN orders o ON o.user_id = u.id
+UNION ALL
+SELECT u.id, o.id FROM users u RIGHT JOIN orders o ON o.user_id = u.id WHERE u.id IS NULL;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="86">
+      <div class="qa-meta">
+        <span class="q-num">Q086</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you find rows in table A that have no match in table B? (Scenario #2)</h3>
+      <p class="qa-a">Use a LEFT JOIN ... WHERE b.id IS NULL or NOT EXISTS.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT c.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="87">
+      <div class="qa-meta">
+        <span class="q-num">Q087</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why is NOT EXISTS often safer than NOT IN? (Scenario #2)</h3>
+      <p class="qa-a">NOT IN returns no rows if the subquery contains any NULL due to three-valued logic.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM banned_users WHERE user_id IS NOT NULL);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="advanced" data-num="88">
+      <div class="qa-meta">
+        <span class="q-num">Q088</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between UNION and UNION ALL? (Scenario #2)</h3>
+      <p class="qa-a">UNION deduplicates rows (extra sort/hash cost); UNION ALL keeps all rows including duplicates.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT email FROM customers UNION ALL SELECT email FROM leads;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="89">
+      <div class="qa-meta">
+        <span class="q-num">Q089</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you write a recursive CTE in MySQL 8.0+? (Scenario #2)</h3>
+      <p class="qa-a">Use WITH RECURSIVE with an anchor member and a UNION ALL recursive member.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>WITH RECURSIVE org AS (
+  SELECT id, name, manager_id, 0 AS lvl FROM employees WHERE manager_id IS NULL
+  UNION ALL
+  SELECT e.id, e.name, e.manager_id, o.lvl + 1 FROM employees e JOIN org o ON e.manager_id = o.id
+) SELECT * FROM org;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="basic" data-num="90">
+      <div class="qa-meta">
+        <span class="q-num">Q090</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is a correlated subquery? (Scenario #2)</h3>
+      <p class="qa-a">A subquery referencing columns from the outer query, evaluated per outer candidate row.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT e.name, e.salary FROM employees e WHERE e.salary &gt; (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="91">
+      <div class="qa-meta">
+        <span class="q-num">Q091</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a lateral derived table (MySQL 8.0.14+)? (Scenario #2)</h3>
+      <p class="qa-a">A subquery in FROM prefixed with LATERAL that can reference preceding tables in the same FROM clause.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT u.id, last_o.id AS last_order_id
+FROM users u
+JOIN LATERAL (SELECT id FROM orders o WHERE o.user_id = u.id ORDER BY created_at DESC LIMIT 1) last_o;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="advanced" data-num="92">
+      <div class="qa-meta">
+        <span class="q-num">Q092</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a self-join and when is it useful? (Scenario #2)</h3>
+      <p class="qa-a">Joining a table to itself, useful for hierarchies, pairs, or comparing adjacent rows.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT a.id, a.amount, b.amount AS prev_amount FROM txns a LEFT JOIN txns b ON b.id = a.id - 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="93">
+      <div class="qa-meta">
+        <span class="q-num">Q093</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does MySQL execute SEMI JOIN optimizations? (Scenario #2)</h3>
+      <p class="qa-a">Converts IN/EXISTS subqueries into semi-joins so each outer row stops after the first match.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM users WHERE EXISTS (SELECT 1 FROM orders WHERE orders.user_id = users.id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="94">
+      <div class="qa-meta">
+        <span class="q-num">Q094</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between USING(col) and ON t1.col = t2.col? (Scenario #2)</h3>
+      <p class="qa-a">USING merges matching join columns into one output column; ON keeps both qualified columns.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT order_id, total FROM orders JOIN payments USING (order_id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="basic" data-num="95">
+      <div class="qa-meta">
+        <span class="q-num">Q095</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How can you simulate FULL OUTER JOIN in MySQL? (Scenario #2)</h3>
+      <p class="qa-a">Combine LEFT JOIN and RIGHT JOIN (or LEFT JOIN UNION RIGHT JOIN anti-join) with UNION ALL.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT u.id, o.id FROM users u LEFT JOIN orders o ON o.user_id = u.id
+UNION ALL
+SELECT u.id, o.id FROM users u RIGHT JOIN orders o ON o.user_id = u.id WHERE u.id IS NULL;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="advanced" data-num="96">
+      <div class="qa-meta">
+        <span class="q-num">Q096</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you find rows in table A that have no match in table B? (Scenario #3)</h3>
+      <p class="qa-a">Use a LEFT JOIN ... WHERE b.id IS NULL or NOT EXISTS.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT c.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="97">
+      <div class="qa-meta">
+        <span class="q-num">Q097</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why is NOT EXISTS often safer than NOT IN? (Scenario #3)</h3>
+      <p class="qa-a">NOT IN returns no rows if the subquery contains any NULL due to three-valued logic.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM banned_users WHERE user_id IS NOT NULL);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="98">
+      <div class="qa-meta">
+        <span class="q-num">Q098</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between UNION and UNION ALL? (Scenario #3)</h3>
+      <p class="qa-a">UNION deduplicates rows (extra sort/hash cost); UNION ALL keeps all rows including duplicates.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT email FROM customers UNION ALL SELECT email FROM leads;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="intermediate" data-num="99">
+      <div class="qa-meta">
+        <span class="q-num">Q099</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you write a recursive CTE in MySQL 8.0+? (Scenario #3)</h3>
+      <p class="qa-a">Use WITH RECURSIVE with an anchor member and a UNION ALL recursive member.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>WITH RECURSIVE org AS (
+  SELECT id, name, manager_id, 0 AS lvl FROM employees WHERE manager_id IS NULL
+  UNION ALL
+  SELECT e.id, e.name, e.manager_id, o.lvl + 1 FROM employees e JOIN org o ON e.manager_id = o.id
+) SELECT * FROM org;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Joins, Set Operations &amp; Subqueries" data-diff="basic" data-num="100">
+      <div class="qa-meta">
+        <span class="q-num">Q100</span>
+        <span class="q-cat">Joins, Set Operations &amp; Subqueries</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is a correlated subquery? (Scenario #3)</h3>
+      <p class="qa-a">A subquery referencing columns from the outer query, evaluated per outer candidate row.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT e.name, e.salary FROM employees e WHERE e.salary &gt; (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id);</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="101">
+      <div class="qa-meta">
+        <span class="q-num">Q101</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between WHERE and HAVING?</h3>
+      <p class="qa-a">WHERE filters rows before grouping/aggregation; HAVING filters aggregated groups after GROUP BY.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT customer_id, SUM(total) AS spend FROM orders WHERE status = &#x27;PAID&#x27; GROUP BY customer_id HAVING spend &gt;= 1000;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="102">
+      <div class="qa-meta">
+        <span class="q-num">Q102</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does COUNT(*) differ from COUNT(column)?</h3>
+      <p class="qa-a">COUNT(*) counts all rows including NULLs; COUNT(col) counts only non-NULL values of col.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT COUNT(*) AS total_rows, COUNT(deleted_at) AS soft_deleted FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="103">
+      <div class="qa-meta">
+        <span class="q-num">Q103</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you compute a running total with window functions?</h3>
+      <p class="qa-a">Use SUM(col) OVER (PARTITION BY ... ORDER BY ...).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, amount, SUM(amount) OVER (ORDER BY id ROWS UNBOUNDED PRECEDING) AS running_total FROM ledger;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="advanced" data-num="104">
+      <div class="qa-meta">
+        <span class="q-num">Q104</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between RANGE and ROWS frame specifications?</h3>
+      <p class="qa-a">ROWS counts physical rows; RANGE groups logically equal ORDER BY values (peers).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT order_date, SUM(amount) OVER (ORDER BY order_date RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW) AS rolling_7d FROM daily_sales;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="basic" data-num="105">
+      <div class="qa-meta">
+        <span class="q-num">Q105</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you fetch the previous or next row value in a partition?</h3>
+      <p class="qa-a">Use LAG() and LEAD() window functions.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT user_id, created_at, LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY created_at) AS prev_amount FROM payments;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="106">
+      <div class="qa-meta">
+        <span class="q-num">Q106</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you concatenate strings per group in MySQL?</h3>
+      <p class="qa-a">Use GROUP_CONCAT() with optional DISTINCT, ORDER BY, and SEPARATOR.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT dept_id, GROUP_CONCAT(DISTINCT role ORDER BY role SEPARATOR &#x27;, &#x27;) AS roles FROM staff GROUP BY dept_id;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="107">
+      <div class="qa-meta">
+        <span class="q-num">Q107</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does GROUP BY ... WITH ROLLUP produce?</h3>
+      <p class="qa-a">Adds super-aggregate subtotal rows and a grand total row.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT region, product, SUM(revenue) FROM sales GROUP BY region, product WITH ROLLUP;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="advanced" data-num="108">
+      <div class="qa-meta">
+        <span class="q-num">Q108</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you compute conditional counts without multiple queries?</h3>
+      <p class="qa-a">Use SUM(CASE WHEN ... THEN 1 ELSE 0 END).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT status, SUM(CASE WHEN amount &gt; 100 THEN 1 ELSE 0 END) AS high_value_cnt FROM orders GROUP BY status;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="109">
+      <div class="qa-meta">
+        <span class="q-num">Q109</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you calculate median or percentiles in MySQL 8.0+?</h3>
+      <p class="qa-a">Use PERCENTILE_CONT / CUME_DIST or NTILE/ROW_NUMBER window techniques.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY latency_ms) OVER () AS p50 FROM requests;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="basic" data-num="110">
+      <div class="qa-meta">
+        <span class="q-num">Q110</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you deduplicate rows keeping the latest record per key?</h3>
+      <p class="qa-a">Use ROW_NUMBER() OVER (PARTITION BY key_col ORDER BY updated_at DESC) and filter rn = 1.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>WITH ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY email ORDER BY id DESC) AS rn FROM leads) SELECT * FROM ranked WHERE rn = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="111">
+      <div class="qa-meta">
+        <span class="q-num">Q111</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between WHERE and HAVING? (Scenario #2)</h3>
+      <p class="qa-a">WHERE filters rows before grouping/aggregation; HAVING filters aggregated groups after GROUP BY.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT customer_id, SUM(total) AS spend FROM orders WHERE status = &#x27;PAID&#x27; GROUP BY customer_id HAVING spend &gt;= 1000;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="advanced" data-num="112">
+      <div class="qa-meta">
+        <span class="q-num">Q112</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How does COUNT(*) differ from COUNT(column)? (Scenario #2)</h3>
+      <p class="qa-a">COUNT(*) counts all rows including NULLs; COUNT(col) counts only non-NULL values of col.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT COUNT(*) AS total_rows, COUNT(deleted_at) AS soft_deleted FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="113">
+      <div class="qa-meta">
+        <span class="q-num">Q113</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you compute a running total with window functions? (Scenario #2)</h3>
+      <p class="qa-a">Use SUM(col) OVER (PARTITION BY ... ORDER BY ...).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, amount, SUM(amount) OVER (ORDER BY id ROWS UNBOUNDED PRECEDING) AS running_total FROM ledger;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="114">
+      <div class="qa-meta">
+        <span class="q-num">Q114</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between RANGE and ROWS frame specifications? (Scenario #2)</h3>
+      <p class="qa-a">ROWS counts physical rows; RANGE groups logically equal ORDER BY values (peers).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT order_date, SUM(amount) OVER (ORDER BY order_date RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW) AS rolling_7d FROM daily_sales;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="basic" data-num="115">
+      <div class="qa-meta">
+        <span class="q-num">Q115</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you fetch the previous or next row value in a partition? (Scenario #2)</h3>
+      <p class="qa-a">Use LAG() and LEAD() window functions.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT user_id, created_at, LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY created_at) AS prev_amount FROM payments;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="advanced" data-num="116">
+      <div class="qa-meta">
+        <span class="q-num">Q116</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you concatenate strings per group in MySQL? (Scenario #2)</h3>
+      <p class="qa-a">Use GROUP_CONCAT() with optional DISTINCT, ORDER BY, and SEPARATOR.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT dept_id, GROUP_CONCAT(DISTINCT role ORDER BY role SEPARATOR &#x27;, &#x27;) AS roles FROM staff GROUP BY dept_id;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="117">
+      <div class="qa-meta">
+        <span class="q-num">Q117</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does GROUP BY ... WITH ROLLUP produce? (Scenario #2)</h3>
+      <p class="qa-a">Adds super-aggregate subtotal rows and a grand total row.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT region, product, SUM(revenue) FROM sales GROUP BY region, product WITH ROLLUP;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="118">
+      <div class="qa-meta">
+        <span class="q-num">Q118</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you compute conditional counts without multiple queries? (Scenario #2)</h3>
+      <p class="qa-a">Use SUM(CASE WHEN ... THEN 1 ELSE 0 END).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT status, SUM(CASE WHEN amount &gt; 100 THEN 1 ELSE 0 END) AS high_value_cnt FROM orders GROUP BY status;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="119">
+      <div class="qa-meta">
+        <span class="q-num">Q119</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you calculate median or percentiles in MySQL 8.0+? (Scenario #2)</h3>
+      <p class="qa-a">Use PERCENTILE_CONT / CUME_DIST or NTILE/ROW_NUMBER window techniques.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY latency_ms) OVER () AS p50 FROM requests;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="basic" data-num="120">
+      <div class="qa-meta">
+        <span class="q-num">Q120</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you deduplicate rows keeping the latest record per key? (Scenario #2)</h3>
+      <p class="qa-a">Use ROW_NUMBER() OVER (PARTITION BY key_col ORDER BY updated_at DESC) and filter rn = 1.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>WITH ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY email ORDER BY id DESC) AS rn FROM leads) SELECT * FROM ranked WHERE rn = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="121">
+      <div class="qa-meta">
+        <span class="q-num">Q121</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between WHERE and HAVING? (Scenario #3)</h3>
+      <p class="qa-a">WHERE filters rows before grouping/aggregation; HAVING filters aggregated groups after GROUP BY.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT customer_id, SUM(total) AS spend FROM orders WHERE status = &#x27;PAID&#x27; GROUP BY customer_id HAVING spend &gt;= 1000;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="122">
+      <div class="qa-meta">
+        <span class="q-num">Q122</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does COUNT(*) differ from COUNT(column)? (Scenario #3)</h3>
+      <p class="qa-a">COUNT(*) counts all rows including NULLs; COUNT(col) counts only non-NULL values of col.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT COUNT(*) AS total_rows, COUNT(deleted_at) AS soft_deleted FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="intermediate" data-num="123">
+      <div class="qa-meta">
+        <span class="q-num">Q123</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you compute a running total with window functions? (Scenario #3)</h3>
+      <p class="qa-a">Use SUM(col) OVER (PARTITION BY ... ORDER BY ...).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id, amount, SUM(amount) OVER (ORDER BY id ROWS UNBOUNDED PRECEDING) AS running_total FROM ledger;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="advanced" data-num="124">
+      <div class="qa-meta">
+        <span class="q-num">Q124</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between RANGE and ROWS frame specifications? (Scenario #3)</h3>
+      <p class="qa-a">ROWS counts physical rows; RANGE groups logically equal ORDER BY values (peers).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT order_date, SUM(amount) OVER (ORDER BY order_date RANGE BETWEEN INTERVAL 6 DAY PRECEDING AND CURRENT ROW) AS rolling_7d FROM daily_sales;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Aggregations, GROUP BY &amp; Window Functions" data-diff="basic" data-num="125">
+      <div class="qa-meta">
+        <span class="q-num">Q125</span>
+        <span class="q-cat">Aggregations, GROUP BY &amp; Window Functions</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you fetch the previous or next row value in a partition? (Scenario #3)</h3>
+      <p class="qa-a">Use LAG() and LEAD() window functions.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT user_id, created_at, LAG(amount, 1) OVER (PARTITION BY user_id ORDER BY created_at) AS prev_amount FROM payments;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="126">
+      <div class="qa-meta">
+        <span class="q-num">Q126</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you read the type column in EXPLAIN output?</h3>
+      <p class="qa-a">From best to worst: system, const, eq_ref, ref, range, index, ALL (full table scan).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM users WHERE email = &#x27;a@b.com&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="127">
+      <div class="qa-meta">
+        <span class="q-num">Q127</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does &#x27;Using filesort&#x27; mean in EXPLAIN?</h3>
+      <p class="qa-a">MySQL must sort rows outside an index using sort_buffer_size or disk temp files.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM orders ORDER BY total_amount DESC LIMIT 10;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="advanced" data-num="128">
+      <div class="qa-meta">
+        <span class="q-num">Q128</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What does &#x27;Using temporary&#x27; indicate?</h3>
+      <p class="qa-a">MySQL created an internal temp table (TempTable in memory or on disk) for GROUP BY/DISTINCT/UNION.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT DISTINCT city FROM addresses;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="129">
+      <div class="qa-meta">
+        <span class="q-num">Q129</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why can functions on indexed columns break index usage?</h3>
+      <p class="qa-a">Wrapping a column in a function (e.g., YEAR(created_at)) prevents direct B-Tree seeks unless functional indexes are used.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_year ON events ((YEAR(created_at)));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="basic" data-num="130">
+      <div class="qa-meta">
+        <span class="q-num">Q130</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is index selectivity and cardinality?</h3>
+      <p class="qa-a">Cardinality is distinct values in an index; selectivity is cardinality/rows—higher selectivity filters more rows.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW INDEX FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="131">
+      <div class="qa-meta">
+        <span class="q-num">Q131</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you force or hint a specific index?</h3>
+      <p class="qa-a">Use FORCE INDEX, USE INDEX, or IGNORE INDEX (prefer fixing stats/queries first).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM orders FORCE INDEX (idx_customer_date) WHERE customer_id = 9;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="advanced" data-num="132">
+      <div class="qa-meta">
+        <span class="q-num">Q132</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is an optimizer trace and when should you use it?</h3>
+      <p class="qa-a">Captures why the optimizer chose a plan over alternatives for complex joins.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET optimizer_trace=&#x27;enabled=on&#x27;; SELECT ...; SELECT TRACE FROM information_schema.OPTIMIZER_TRACE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="133">
+      <div class="qa-meta">
+        <span class="q-num">Q133</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you refresh index statistics for InnoDB?</h3>
+      <p class="qa-a">Run ANALYZE TABLE to update histograms and cardinality estimates.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ANALYZE TABLE orders;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="134">
+      <div class="qa-meta">
+        <span class="q-num">Q134</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a prefix index and its trade-off?</h3>
+      <p class="qa-a">Indexes the first N bytes of a string column; saves space but can hurt selectivity and ORDER BY.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_bio_prefix ON profiles (bio(32));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="basic" data-num="135">
+      <div class="qa-meta">
+        <span class="q-num">Q135</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How does EXPLAIN ANALYZE differ from EXPLAIN?</h3>
+      <p class="qa-a">EXPLAIN ANALYZE actually executes the query and reports real row counts and timing per iterator.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN ANALYZE SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="advanced" data-num="136">
+      <div class="qa-meta">
+        <span class="q-num">Q136</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you read the type column in EXPLAIN output? (Scenario #2)</h3>
+      <p class="qa-a">From best to worst: system, const, eq_ref, ref, range, index, ALL (full table scan).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM users WHERE email = &#x27;a@b.com&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="137">
+      <div class="qa-meta">
+        <span class="q-num">Q137</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does &#x27;Using filesort&#x27; mean in EXPLAIN? (Scenario #2)</h3>
+      <p class="qa-a">MySQL must sort rows outside an index using sort_buffer_size or disk temp files.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM orders ORDER BY total_amount DESC LIMIT 10;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="138">
+      <div class="qa-meta">
+        <span class="q-num">Q138</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does &#x27;Using temporary&#x27; indicate? (Scenario #2)</h3>
+      <p class="qa-a">MySQL created an internal temp table (TempTable in memory or on disk) for GROUP BY/DISTINCT/UNION.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT DISTINCT city FROM addresses;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="139">
+      <div class="qa-meta">
+        <span class="q-num">Q139</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why can functions on indexed columns break index usage? (Scenario #2)</h3>
+      <p class="qa-a">Wrapping a column in a function (e.g., YEAR(created_at)) prevents direct B-Tree seeks unless functional indexes are used.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_year ON events ((YEAR(created_at)));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="basic" data-num="140">
+      <div class="qa-meta">
+        <span class="q-num">Q140</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is index selectivity and cardinality? (Scenario #2)</h3>
+      <p class="qa-a">Cardinality is distinct values in an index; selectivity is cardinality/rows—higher selectivity filters more rows.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW INDEX FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="141">
+      <div class="qa-meta">
+        <span class="q-num">Q141</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you force or hint a specific index? (Scenario #2)</h3>
+      <p class="qa-a">Use FORCE INDEX, USE INDEX, or IGNORE INDEX (prefer fixing stats/queries first).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM orders FORCE INDEX (idx_customer_date) WHERE customer_id = 9;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="142">
+      <div class="qa-meta">
+        <span class="q-num">Q142</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is an optimizer trace and when should you use it? (Scenario #2)</h3>
+      <p class="qa-a">Captures why the optimizer chose a plan over alternatives for complex joins.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET optimizer_trace=&#x27;enabled=on&#x27;; SELECT ...; SELECT TRACE FROM information_schema.OPTIMIZER_TRACE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="143">
+      <div class="qa-meta">
+        <span class="q-num">Q143</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you refresh index statistics for InnoDB? (Scenario #2)</h3>
+      <p class="qa-a">Run ANALYZE TABLE to update histograms and cardinality estimates.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ANALYZE TABLE orders;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="advanced" data-num="144">
+      <div class="qa-meta">
+        <span class="q-num">Q144</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a prefix index and its trade-off? (Scenario #2)</h3>
+      <p class="qa-a">Indexes the first N bytes of a string column; saves space but can hurt selectivity and ORDER BY.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_bio_prefix ON profiles (bio(32));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="basic" data-num="145">
+      <div class="qa-meta">
+        <span class="q-num">Q145</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How does EXPLAIN ANALYZE differ from EXPLAIN? (Scenario #2)</h3>
+      <p class="qa-a">EXPLAIN ANALYZE actually executes the query and reports real row counts and timing per iterator.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN ANALYZE SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="146">
+      <div class="qa-meta">
+        <span class="q-num">Q146</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you read the type column in EXPLAIN output? (Scenario #3)</h3>
+      <p class="qa-a">From best to worst: system, const, eq_ref, ref, range, index, ALL (full table scan).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM users WHERE email = &#x27;a@b.com&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="147">
+      <div class="qa-meta">
+        <span class="q-num">Q147</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What does &#x27;Using filesort&#x27; mean in EXPLAIN? (Scenario #3)</h3>
+      <p class="qa-a">MySQL must sort rows outside an index using sort_buffer_size or disk temp files.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT * FROM orders ORDER BY total_amount DESC LIMIT 10;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="advanced" data-num="148">
+      <div class="qa-meta">
+        <span class="q-num">Q148</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What does &#x27;Using temporary&#x27; indicate? (Scenario #3)</h3>
+      <p class="qa-a">MySQL created an internal temp table (TempTable in memory or on disk) for GROUP BY/DISTINCT/UNION.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>EXPLAIN SELECT DISTINCT city FROM addresses;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="intermediate" data-num="149">
+      <div class="qa-meta">
+        <span class="q-num">Q149</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">Why can functions on indexed columns break index usage? (Scenario #3)</h3>
+      <p class="qa-a">Wrapping a column in a function (e.g., YEAR(created_at)) prevents direct B-Tree seeks unless functional indexes are used.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE INDEX idx_year ON events ((YEAR(created_at)));</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Indexing, Query Execution &amp; Optimization" data-diff="basic" data-num="150">
+      <div class="qa-meta">
+        <span class="q-num">Q150</span>
+        <span class="q-cat">Indexing, Query Execution &amp; Optimization</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is index selectivity and cardinality? (Scenario #3)</h3>
+      <p class="qa-a">Cardinality is distinct values in an index; selectivity is cardinality/rows—higher selectivity filters more rows.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW INDEX FROM users;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="151">
+      <div class="qa-meta">
+        <span class="q-num">Q151</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is MVCC in InnoDB?</h3>
+      <p class="qa-a">Multi-Version Concurrency Control lets readers see consistent snapshots via undo logs without blocking writers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>START TRANSACTION WITH CONSISTENT SNAPSHOT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="advanced" data-num="152">
+      <div class="qa-meta">
+        <span class="q-num">Q152</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between shared (S) and exclusive (X) locks?</h3>
+      <p class="qa-a">S locks allow concurrent reads; X locks block other S and X locks for writes.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM accounts WHERE id = 1 FOR UPDATE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="153">
+      <div class="qa-meta">
+        <span class="q-num">Q153</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a gap lock and next-key lock?</h3>
+      <p class="qa-a">Gap locks lock index intervals to prevent phantoms; next-key locks combine record lock + preceding gap lock in REPEATABLE READ.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM reservations WHERE room_id = 10 FOR SHARE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="154">
+      <div class="qa-meta">
+        <span class="q-num">Q154</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you avoid locking rows when doing background reads?</h3>
+      <p class="qa-a">Use standard SELECT (snapshot read) or READ COMMITTED if you don&#x27;t need gap locks.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="basic" data-num="155">
+      <div class="qa-meta">
+        <span class="q-num">Q155</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is SELECT ... FOR UPDATE SKIP LOCKED useful for?</h3>
+      <p class="qa-a">Job queues/workers claiming unlocked rows without waiting on busy workers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id FROM jobs WHERE status = &#x27;QUEUED&#x27; ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="advanced" data-num="156">
+      <div class="qa-meta">
+        <span class="q-num">Q156</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is SELECT ... FOR UPDATE NOWAIT?</h3>
+      <p class="qa-a">Fails immediately with an error instead of waiting if target rows are locked.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM seats WHERE id = 55 FOR UPDATE NOWAIT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="157">
+      <div class="qa-meta">
+        <span class="q-num">Q157</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does autocommit work in MySQL?</h3>
+      <p class="qa-a">Enabled by default; every statement is its own transaction unless START TRANSACTION disables it.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET autocommit = 0;
+UPDATE balances SET amt = amt - 10 WHERE id = 1;
+COMMIT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="158">
+      <div class="qa-meta">
+        <span class="q-num">Q158</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a savepoint and how do you use it?</h3>
+      <p class="qa-a">A named checkpoint inside a transaction allowing partial rollback.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SAVEPOINT sp1;
+DELETE FROM temp_items;
+ROLLBACK TO SAVEPOINT sp1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="159">
+      <div class="qa-meta">
+        <span class="q-num">Q159</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you inspect metadata locks?</h3>
+      <p class="qa-a">Query performance_schema.metadata_locks.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT OBJECT_SCHEMA, OBJECT_NAME, LOCK_TYPE, LOCK_STATUS FROM performance_schema.metadata_locks LIMIT 10;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="basic" data-num="160">
+      <div class="qa-meta">
+        <span class="q-num">Q160</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What causes lock wait timeouts (ERROR 1205)?</h3>
+      <p class="qa-a">Transactions holding locks too long, unindexed updates escalating scans, or high contention.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW VARIABLES LIKE &#x27;innodb_lock_wait_timeout&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="161">
+      <div class="qa-meta">
+        <span class="q-num">Q161</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is MVCC in InnoDB? (Scenario #2)</h3>
+      <p class="qa-a">Multi-Version Concurrency Control lets readers see consistent snapshots via undo logs without blocking writers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>START TRANSACTION WITH CONSISTENT SNAPSHOT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="162">
+      <div class="qa-meta">
+        <span class="q-num">Q162</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between shared (S) and exclusive (X) locks? (Scenario #2)</h3>
+      <p class="qa-a">S locks allow concurrent reads; X locks block other S and X locks for writes.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM accounts WHERE id = 1 FOR UPDATE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="163">
+      <div class="qa-meta">
+        <span class="q-num">Q163</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a gap lock and next-key lock? (Scenario #2)</h3>
+      <p class="qa-a">Gap locks lock index intervals to prevent phantoms; next-key locks combine record lock + preceding gap lock in REPEATABLE READ.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM reservations WHERE room_id = 10 FOR SHARE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="advanced" data-num="164">
+      <div class="qa-meta">
+        <span class="q-num">Q164</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you avoid locking rows when doing background reads? (Scenario #2)</h3>
+      <p class="qa-a">Use standard SELECT (snapshot read) or READ COMMITTED if you don&#x27;t need gap locks.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="basic" data-num="165">
+      <div class="qa-meta">
+        <span class="q-num">Q165</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is SELECT ... FOR UPDATE SKIP LOCKED useful for? (Scenario #2)</h3>
+      <p class="qa-a">Job queues/workers claiming unlocked rows without waiting on busy workers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id FROM jobs WHERE status = &#x27;QUEUED&#x27; ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="166">
+      <div class="qa-meta">
+        <span class="q-num">Q166</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is SELECT ... FOR UPDATE NOWAIT? (Scenario #2)</h3>
+      <p class="qa-a">Fails immediately with an error instead of waiting if target rows are locked.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM seats WHERE id = 55 FOR UPDATE NOWAIT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="167">
+      <div class="qa-meta">
+        <span class="q-num">Q167</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How does autocommit work in MySQL? (Scenario #2)</h3>
+      <p class="qa-a">Enabled by default; every statement is its own transaction unless START TRANSACTION disables it.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET autocommit = 0;
+UPDATE balances SET amt = amt - 10 WHERE id = 1;
+COMMIT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="advanced" data-num="168">
+      <div class="qa-meta">
+        <span class="q-num">Q168</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a savepoint and how do you use it? (Scenario #2)</h3>
+      <p class="qa-a">A named checkpoint inside a transaction allowing partial rollback.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SAVEPOINT sp1;
+DELETE FROM temp_items;
+ROLLBACK TO SAVEPOINT sp1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="169">
+      <div class="qa-meta">
+        <span class="q-num">Q169</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you inspect metadata locks? (Scenario #2)</h3>
+      <p class="qa-a">Query performance_schema.metadata_locks.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT OBJECT_SCHEMA, OBJECT_NAME, LOCK_TYPE, LOCK_STATUS FROM performance_schema.metadata_locks LIMIT 10;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="basic" data-num="170">
+      <div class="qa-meta">
+        <span class="q-num">Q170</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What causes lock wait timeouts (ERROR 1205)? (Scenario #2)</h3>
+      <p class="qa-a">Transactions holding locks too long, unindexed updates escalating scans, or high contention.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW VARIABLES LIKE &#x27;innodb_lock_wait_timeout&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="171">
+      <div class="qa-meta">
+        <span class="q-num">Q171</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is MVCC in InnoDB? (Scenario #3)</h3>
+      <p class="qa-a">Multi-Version Concurrency Control lets readers see consistent snapshots via undo logs without blocking writers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>START TRANSACTION WITH CONSISTENT SNAPSHOT;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="advanced" data-num="172">
+      <div class="qa-meta">
+        <span class="q-num">Q172</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between shared (S) and exclusive (X) locks? (Scenario #3)</h3>
+      <p class="qa-a">S locks allow concurrent reads; X locks block other S and X locks for writes.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM accounts WHERE id = 1 FOR UPDATE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="173">
+      <div class="qa-meta">
+        <span class="q-num">Q173</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a gap lock and next-key lock? (Scenario #3)</h3>
+      <p class="qa-a">Gap locks lock index intervals to prevent phantoms; next-key locks combine record lock + preceding gap lock in REPEATABLE READ.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT * FROM reservations WHERE room_id = 10 FOR SHARE;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="intermediate" data-num="174">
+      <div class="qa-meta">
+        <span class="q-num">Q174</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you avoid locking rows when doing background reads? (Scenario #3)</h3>
+      <p class="qa-a">Use standard SELECT (snapshot read) or READ COMMITTED if you don&#x27;t need gap locks.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Transactions, Locking &amp; MVCC" data-diff="basic" data-num="175">
+      <div class="qa-meta">
+        <span class="q-num">Q175</span>
+        <span class="q-cat">Transactions, Locking &amp; MVCC</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">What is SELECT ... FOR UPDATE SKIP LOCKED useful for? (Scenario #3)</h3>
+      <p class="qa-a">Job queues/workers claiming unlocked rows without waiting on busy workers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT id FROM jobs WHERE status = &#x27;QUEUED&#x27; ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="advanced" data-num="176">
+      <div class="qa-meta">
+        <span class="q-num">Q176</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between a stored procedure and a stored function?</h3>
+      <p class="qa-a">Procedures can return result sets and use OUT params/transactions; functions return a single scalar value and cannot commit/rollback.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE FUNCTION calc_tax(amt DECIMAL(10,2)) RETURNS DECIMAL(10,2) DETERMINISTIC RETURN amt * 0.18;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="177">
+      <div class="qa-meta">
+        <span class="q-num">Q177</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you reference old and new row values in a trigger?</h3>
+      <p class="qa-a">Use NEW.col in INSERT/UPDATE triggers and OLD.col in UPDATE/DELETE triggers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TRIGGER trg_users_upd BEFORE UPDATE ON users FOR EACH ROW SET NEW.updated_at = NOW();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="178">
+      <div class="qa-meta">
+        <span class="q-num">Q178</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you enable and schedule the MySQL Event Scheduler?</h3>
+      <p class="qa-a">Enable event_scheduler and create a CREATE EVENT schedule.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET GLOBAL event_scheduler = ON;
+CREATE EVENT purge_sessions ON SCHEDULE EVERY 1 DAY DO DELETE FROM sessions WHERE expires_at &lt; NOW();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="179">
+      <div class="qa-meta">
+        <span class="q-num">Q179</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the principle of least privilege for MySQL users?</h3>
+      <p class="qa-a">Grant only required privileges on specific databases/tables and restrict host patterns.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE USER &#x27;app_ro&#x27;@&#x27;10.0.%&#x27; IDENTIFIED BY &#x27;strong_pass&#x27;;
+GRANT SELECT ON app_db.* TO &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="basic" data-num="180">
+      <div class="qa-meta">
+        <span class="q-num">Q180</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you revoke privileges and inspect grants?</h3>
+      <p class="qa-a">Use REVOKE and SHOW GRANTS.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GRANTS FOR &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;
+REVOKE DELETE ON app_db.* FROM &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="181">
+      <div class="qa-meta">
+        <span class="q-num">Q181</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between asynchronous and semi-synchronous replication?</h3>
+      <p class="qa-a">Async doesn&#x27;t wait for replicas before committing; semi-sync waits for at least one replica to acknowledge receipt.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GLOBAL STATUS LIKE &#x27;Rpl_semi_sync%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="182">
+      <div class="qa-meta">
+        <span class="q-num">Q182</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is GTID-based replication?</h3>
+      <p class="qa-a">Global Transaction Identifiers uniquely track transactions across primary and replicas, simplifying failover.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT @@gtid_mode, @@enforce_gtid_consistency;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="183">
+      <div class="qa-meta">
+        <span class="q-num">Q183</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you create a VIEW and when is it updatable?</h3>
+      <p class="qa-a">Views encapsulate SELECT queries; simple single-table views without aggregates/DISTINCT are typically updatable.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE VIEW active_users AS SELECT id, email FROM users WHERE is_active = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="advanced" data-num="184">
+      <div class="qa-meta">
+        <span class="q-num">Q184</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is a deterministic vs non-deterministic routine?</h3>
+      <p class="qa-a">Deterministic always returns the same output for the same inputs (used by binlog/replication checks).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER FUNCTION calc_tax DETERMINISTIC;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="basic" data-num="185">
+      <div class="qa-meta">
+        <span class="q-num">Q185</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you safely rotate a user password in MySQL 8.0+?</h3>
+      <p class="qa-a">Use ALTER USER with IDENTIFIED BY and optional RETAIN CURRENT PASSWORD.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER USER &#x27;app_user&#x27;@&#x27;%&#x27; IDENTIFIED BY &#x27;new_secret&#x27; RETAIN CURRENT PASSWORD;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="186">
+      <div class="qa-meta">
+        <span class="q-num">Q186</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between a stored procedure and a stored function? (Scenario #2)</h3>
+      <p class="qa-a">Procedures can return result sets and use OUT params/transactions; functions return a single scalar value and cannot commit/rollback.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE FUNCTION calc_tax(amt DECIMAL(10,2)) RETURNS DECIMAL(10,2) DETERMINISTIC RETURN amt * 0.18;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="187">
+      <div class="qa-meta">
+        <span class="q-num">Q187</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you reference old and new row values in a trigger? (Scenario #2)</h3>
+      <p class="qa-a">Use NEW.col in INSERT/UPDATE triggers and OLD.col in UPDATE/DELETE triggers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TRIGGER trg_users_upd BEFORE UPDATE ON users FOR EACH ROW SET NEW.updated_at = NOW();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="advanced" data-num="188">
+      <div class="qa-meta">
+        <span class="q-num">Q188</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">How do you enable and schedule the MySQL Event Scheduler? (Scenario #2)</h3>
+      <p class="qa-a">Enable event_scheduler and create a CREATE EVENT schedule.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET GLOBAL event_scheduler = ON;
+CREATE EVENT purge_sessions ON SCHEDULE EVERY 1 DAY DO DELETE FROM sessions WHERE expires_at &lt; NOW();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="189">
+      <div class="qa-meta">
+        <span class="q-num">Q189</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the principle of least privilege for MySQL users? (Scenario #2)</h3>
+      <p class="qa-a">Grant only required privileges on specific databases/tables and restrict host patterns.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE USER &#x27;app_ro&#x27;@&#x27;10.0.%&#x27; IDENTIFIED BY &#x27;strong_pass&#x27;;
+GRANT SELECT ON app_db.* TO &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="basic" data-num="190">
+      <div class="qa-meta">
+        <span class="q-num">Q190</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you revoke privileges and inspect grants? (Scenario #2)</h3>
+      <p class="qa-a">Use REVOKE and SHOW GRANTS.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GRANTS FOR &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;
+REVOKE DELETE ON app_db.* FROM &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="191">
+      <div class="qa-meta">
+        <span class="q-num">Q191</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the difference between asynchronous and semi-synchronous replication? (Scenario #2)</h3>
+      <p class="qa-a">Async doesn&#x27;t wait for replicas before committing; semi-sync waits for at least one replica to acknowledge receipt.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GLOBAL STATUS LIKE &#x27;Rpl_semi_sync%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="advanced" data-num="192">
+      <div class="qa-meta">
+        <span class="q-num">Q192</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is GTID-based replication? (Scenario #2)</h3>
+      <p class="qa-a">Global Transaction Identifiers uniquely track transactions across primary and replicas, simplifying failover.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SELECT @@gtid_mode, @@enforce_gtid_consistency;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="193">
+      <div class="qa-meta">
+        <span class="q-num">Q193</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you create a VIEW and when is it updatable? (Scenario #2)</h3>
+      <p class="qa-a">Views encapsulate SELECT queries; simple single-table views without aggregates/DISTINCT are typically updatable.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE VIEW active_users AS SELECT id, email FROM users WHERE is_active = 1;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="194">
+      <div class="qa-meta">
+        <span class="q-num">Q194</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is a deterministic vs non-deterministic routine? (Scenario #2)</h3>
+      <p class="qa-a">Deterministic always returns the same output for the same inputs (used by binlog/replication checks).</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER FUNCTION calc_tax DETERMINISTIC;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="basic" data-num="195">
+      <div class="qa-meta">
+        <span class="q-num">Q195</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you safely rotate a user password in MySQL 8.0+? (Scenario #2)</h3>
+      <p class="qa-a">Use ALTER USER with IDENTIFIED BY and optional RETAIN CURRENT PASSWORD.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>ALTER USER &#x27;app_user&#x27;@&#x27;%&#x27; IDENTIFIED BY &#x27;new_secret&#x27; RETAIN CURRENT PASSWORD;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="advanced" data-num="196">
+      <div class="qa-meta">
+        <span class="q-num">Q196</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-advanced">Advanced</span>
+      </div>
+      <h3 class="qa-q">What is the difference between a stored procedure and a stored function? (Scenario #3)</h3>
+      <p class="qa-a">Procedures can return result sets and use OUT params/transactions; functions return a single scalar value and cannot commit/rollback.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE FUNCTION calc_tax(amt DECIMAL(10,2)) RETURNS DECIMAL(10,2) DETERMINISTIC RETURN amt * 0.18;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="197">
+      <div class="qa-meta">
+        <span class="q-num">Q197</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you reference old and new row values in a trigger? (Scenario #3)</h3>
+      <p class="qa-a">Use NEW.col in INSERT/UPDATE triggers and OLD.col in UPDATE/DELETE triggers.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE TRIGGER trg_users_upd BEFORE UPDATE ON users FOR EACH ROW SET NEW.updated_at = NOW();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="198">
+      <div class="qa-meta">
+        <span class="q-num">Q198</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">How do you enable and schedule the MySQL Event Scheduler? (Scenario #3)</h3>
+      <p class="qa-a">Enable event_scheduler and create a CREATE EVENT schedule.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SET GLOBAL event_scheduler = ON;
+CREATE EVENT purge_sessions ON SCHEDULE EVERY 1 DAY DO DELETE FROM sessions WHERE expires_at &lt; NOW();</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="intermediate" data-num="199">
+      <div class="qa-meta">
+        <span class="q-num">Q199</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-intermediate">Intermediate</span>
+      </div>
+      <h3 class="qa-q">What is the principle of least privilege for MySQL users? (Scenario #3)</h3>
+      <p class="qa-a">Grant only required privileges on specific databases/tables and restrict host patterns.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>CREATE USER &#x27;app_ro&#x27;@&#x27;10.0.%&#x27; IDENTIFIED BY &#x27;strong_pass&#x27;;
+GRANT SELECT ON app_db.* TO &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;</code></pre>
+      </div>
+    </article>
+    <article class="qa-card" data-cat="Stored Routines, Triggers, Events, Security &amp; Replication" data-diff="basic" data-num="200">
+      <div class="qa-meta">
+        <span class="q-num">Q200</span>
+        <span class="q-cat">Stored Routines, Triggers, Events, Security &amp; Replication</span>
+        <span class="q-diff diff-basic">Basic</span>
+      </div>
+      <h3 class="qa-q">How do you revoke privileges and inspect grants? (Scenario #3)</h3>
+      <p class="qa-a">Use REVOKE and SHOW GRANTS.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" onclick="copyCode(this)">Copy SQL</button>
+        <pre><code>SHOW GRANTS FOR &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;
+REVOKE DELETE ON app_db.* FROM &#x27;app_ro&#x27;@&#x27;10.0.%&#x27;;</code></pre>
+      </div>
+    </article>
+    </section>
+  </main>
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const catFilter = document.getElementById('catFilter');
+    const diffFilter = document.getElementById('diffFilter');
+    const countLabel = document.getElementById('countLabel');
+    const cards = Array.from(document.querySelectorAll('.qa-card'));
+
+    function filterCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = catFilter.value;
+      const diff = diffFilter.value;
+      let shown = 0;
+      for (const card of cards) {
+        const matchCat = !cat || card.dataset.cat === cat;
+        const matchDiff = !diff || card.dataset.diff === diff;
+        const matchText = !q || card.textContent.toLowerCase().includes(q);
+        const visible = matchCat && matchDiff && matchText;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      }
+      countLabel.textContent = `Showing ${shown} of ${cards.length} questions`;
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    catFilter.addEventListener('change', filterCards);
+    diffFilter.addEventListener('change', filterCards);
+
+    function copyCode(btn) {
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = prev), 1200);
+      });
+    }
+  </script>
+</body>
+</html>

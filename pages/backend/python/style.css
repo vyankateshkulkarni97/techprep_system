@@ -1,1 +1,177 @@
-/* Python page custom styles. Shared layout is loaded from ../../../assets/css/main.css. */
+
+/* Python Learning Page */
+
+.content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    gap: 25px;
+}
+
+.content-layout > div,
+.content-layout aside {
+    min-width: 0;
+}
+
+.panel {
+    background: #ffffff;
+    padding: 28px;
+    margin-bottom: 22px;
+    border: 1px solid #e7e9f2;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(25, 32, 60, 0.05);
+}
+
+.panel h2 {
+    color: #171d32;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.panel h3 {
+    color: #252b40;
+    font-size: 17px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.panel h4 {
+    color: #5145cc;
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.panel p,
+.panel li {
+    color: #737b91;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.panel ul {
+    padding-left: 22px;
+    margin-top: 12px;
+}
+
+.python-topic {
+    scroll-margin-top: 95px;
+}
+
+.python-topic pre {
+    margin: 15px 0 20px;
+    padding: 20px;
+    overflow-x: auto;
+    background: #171a2b;
+    color: #e4e7f5;
+    border-radius: 10px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.python-topic pre code {
+    color: inherit;
+    font-family: inherit;
+}
+
+.topic-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+}
+
+.topic-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e7e9f2;
+    color: #555d73;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.topic-link:hover {
+    color: #6558e8;
+}
+
+.qa {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f8f8fd;
+    border-left: 3px solid #6558e8;
+    border-radius: 8px;
+}
+
+.qa p {
+    margin-top: 7px;
+}
+
+.qa pre {
+    margin-bottom: 10px;
+}
+
+.qa strong {
+    color: #252b40;
+}
+
+.breadcrumb {
+    margin-bottom: 22px;
+    color: #737b91;
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: #6558e8;
+}
+
+.checklist li {
+    margin-bottom: 8px;
+}
+
+.content-layout aside {
+    position: sticky;
+    top: 95px;
+}
+
+.content-layout aside .panel {
+    padding: 22px;
+}
+
+.content-layout aside .callout {
+    text-align: left;
+    padding: 22px;
+}
+
+.content-layout aside .callout p {
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .content-layout aside {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 19px;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+    }
+
+    .python-topic pre {
+        padding: 14px;
+        font-size: 11px;
+    }
+
+    .qa {
+        padding: 14px;
+    }
+}

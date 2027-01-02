@@ -1,4 +1,148 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FastAPI Learning | TechPrep</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/css/main.css"><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI Learning &amp; 200 Q&amp;A | TechPrep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Fallback & Q&A panel styles so the page looks great standalone or inside TechPrep */
+    .qa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .qa-search {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .qa-search:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .qa-stats {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .qa-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .qa-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .qa-toggle:hover {
+      background: #f8fafc;
+    }
+    .q-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .q-title {
+      flex: 1;
+    }
+    .q-icon {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #64748b;
+      transition: transform 0.15s ease;
+    }
+    .qa-item.open .q-icon {
+      transform: rotate(45deg);
+      color: #1d4ed8;
+    }
+    .qa-content {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .qa-item.open .qa-content {
+      display: block;
+    }
+    .qa-answer {
+      margin: 12px 0;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .code-block {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .aside-sticky {
+      position: sticky;
+      top: 90px;
+    }
+  </style>
+</head>
+<body>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
@@ -12,15 +156,3391 @@
     <button class="menu-button" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
   </div>
 </header>
-<main><section class="hero"><div class="container"><div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Backend Development</a> / FastAPI</div><span class="eyebrow">Learning & interview guide</span><h1>FastAPI</h1><p>Path operations, Pydantic, dependency injection, async endpoints and API testing.</p><div class="hero-actions"><a class="btn" href="#study-plan">Start learning →</a><a class="btn btn-outline" href="#interview-questions">Interview questions</a></div></div></section>
-<section class="section" id="study-plan"><div class="container content-layout"><div>
-<div class="panel"><span class="eyebrow">Study plan</span><h2>What you should learn</h2><p>Follow these topics in order. Add your own notes and practical exercises as you progress.</p><div class="topic-list" style="margin-top:18px"><a class="topic-link" href="#topic-1"><span>01. Fundamentals and terminology</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Core concepts and architecture</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Common operations and practical examples</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Error handling and troubleshooting</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Security, performance and best practices</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. Frequently asked interview questions</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. Scenario-based questions and real-world use cases</span><span>→</span></a></div></div>
-<div class="panel" id="interview-questions"><span class="eyebrow">Interview preparation</span><h2>Starter interview questions</h2><p>Use these prompts to practise explaining concepts in your own words.</p><ul><li>What is FastAPI, and where is it used?</li><li>Explain the core architecture or working principles of FastAPI.</li><li>What are the most important best practices when working with FastAPI?</li><li>How would you troubleshoot a common issue in FastAPI?</li><li>Describe a practical project or real-world scenario where you used FastAPI.</li></ul></div>
-<div class="panel"><h2>Practical preparation checklist</h2><ul><li>Explain the fundamentals without reading notes.</li><li>Complete at least one hands-on exercise.</li><li>Prepare one real-world example from a project.</li><li>Revise common errors and troubleshooting steps.</li><li>Practise answering questions aloud.</li></ul></div>
-</div><aside><div class="panel"><h2>Learning levels</h2><div class="topic-list"><a class="topic-link" href="#topic-1">Beginner <span>→</span></a><a class="topic-link" href="#topic-3">Intermediate <span>→</span></a><a class="topic-link" href="#topic-5">Advanced <span>→</span></a></div></div><div class="callout"><strong>Tip</strong><br>For each topic, learn the concept, write a small example, then explain when you would use it in a real project.</div><div class="panel" style="margin-top:18px"><h3>Next step</h3><p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p></div></aside>
-</div></section></main>
-<footer class="site-footer"><div class="container">
-  <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-  <p>Learn continuously. Practice consistently. Grow professionally.</p>
-  <p>© 2027 TechPrep. Learning resources for developers.</p>
-</div></footer><script src="../../../assets/js/main.js"></script></body></html>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Backend Development</a> / FastAPI</div>
+      <span class="eyebrow">Learning &amp; interview guide</span>
+      <h1>FastAPI</h1>
+      <p>200 structured FastAPI interview questions, clear answers, and practical Python examples covering fundamentals, Pydantic, dependency injection, OAuth2/JWT, databases, WebSockets, and testing.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#study-plan">Start learning →</a>
+        <a class="btn btn-outline" href="#topic-1">Browse 200 Q&amp;A</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="study-plan">
+    <div class="container content-layout">
+      <div>
+        <div class="panel">
+          <span class="eyebrow">Study plan</span>
+          <h2>What you should learn</h2>
+          <p>Follow these 10 topics in order. Each section includes 20 questions and answers with code examples.</p>
+          <div class="qa-toolbar">
+            <input type="search" id="qaSearch" class="qa-search" placeholder="Search 200 FastAPI questions, answers, or code (e.g. Depends, JWT, SQLAlchemy)...">
+            <button type="button" class="btn btn-outline" id="expandAllBtn">Expand all</button>
+            <button type="button" class="btn btn-outline" id="collapseAllBtn">Collapse all</button>
+          </div>
+          <div class="qa-stats" id="qaStats">Showing 200 of 200 questions</div>
+          <div class="topic-list" style="margin-top:18px">
+            <a class="topic-link" href="#topic-1"><span>01. Fundamentals &amp; Setup (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Path &amp; Query Parameters (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Request Body &amp; Pydantic (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Response Models &amp; Status Codes (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Dependency Injection (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. Security, Auth &amp; OAuth2 (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. Middleware, Events &amp; Lifecycle (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-8"><span>08. Databases &amp; SQLAlchemy (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-9"><span>09. Background Tasks &amp; WebSockets (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-10"><span>10. Testing &amp; Quality (20 Q&amp;A)</span><span>→</span></a>
+          </div>
+        </div>
+
+        
+<div class="panel qa-section" id="topic-1" data-cat="topic-1">
+  <span class="eyebrow">Topic 01</span>
+  <h2>Fundamentals &amp; Setup</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q001</span>
+          <span class="q-title">What is FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FastAPI is a modern, high-performance Python web framework for building APIs based on standard Python type hints, Starlette, and Pydantic.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&#x27;/&#x27;)
+def read_root():
+    return {&#x27;message&#x27;: &#x27;Hello FastAPI&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q002</span>
+          <span class="q-title">How do you install FastAPI with standard dependencies?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">You can install FastAPI with the standard extras (including uvicorn, pydantic, email-validator, etc.) using pip.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>pip install &#x27;fastapi[standard]&#x27;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q003</span>
+          <span class="q-title">How do you run a FastAPI app in development mode?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the FastAPI CLI (`fastapi dev`) or Uvicorn with `--reload` for auto-reloading on code changes.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>fastapi dev main.py
+# or
+uvicorn main:app --reload</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q004</span>
+          <span class="q-title">What are the two main libraries FastAPI is built on?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FastAPI is built on **Starlette** (for web/ASGI features) and **Pydantic** (for data validation and serialization).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from starlette.responses import JSONResponse
+from pydantic import BaseModel</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q005</span>
+          <span class="q-title">What is ASGI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">ASGI (Asynchronous Server Gateway Interface) is a spiritual successor to WSGI, providing a standard interface for async-capable Python web servers, frameworks, and apps.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Run with an ASGI server like Uvicorn
+uvicorn main:app --host 0.0.0.0 --port 8000</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q006</span>
+          <span class="q-title">Where are the automatic interactive API docs located?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">By default, Swagger UI is at `/docs`, ReDoc is at `/redoc`, and the OpenAPI JSON schema is at `/openapi.json`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Access in browser:
+# http://127.0.0.1:8000/docs
+# http://127.0.0.1:8000/redoc
+# http://127.0.0.1:8000/openapi.json</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q007</span>
+          <span class="q-title">How do you disable Swagger UI or ReDoc?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `docs_url=None` and/or `redoc_url=None` when instantiating `FastAPI`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app = FastAPI(docs_url=None, redoc_url=None)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q008</span>
+          <span class="q-title">How do you customize the API title, version, and description?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `title`, `version`, `description`, and `summary` parameters to the `FastAPI()` constructor.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app = FastAPI(
+    title=&#x27;My Project API&#x27;,
+    version=&#x27;1.0.0&#x27;,
+    description=&#x27;Production backend API&#x27;
+)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q009</span>
+          <span class="q-title">When should you use `async def` vs `def` for path operations?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `async def` when awaiting non-blocking I/O libraries; use regular `def` for blocking/sync operations so FastAPI runs them in a threadpool.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/sync&#x27;)
+def sync_route():
+    return {&#x27;mode&#x27;: &#x27;threadpool&#x27;}
+
+@app.get(&#x27;/async&#x27;)
+async def async_route():
+    return {&#x27;mode&#x27;: &#x27;event_loop&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q010</span>
+          <span class="q-title">What HTTP methods does FastAPI support directly?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FastAPI provides decorators for all standard HTTP methods: `get`, `post`, `put`, `delete`, `patch`, `options`, `head`, and `trace`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.put(&#x27;/items/{id}&#x27;)
+def update(id: int): return {&#x27;id&#x27;: id}
+
+@app.delete(&#x27;/items/{id}&#x27;)
+def delete(id: int): return {&#x27;deleted&#x27;: id}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q011</span>
+          <span class="q-title">How do you change the OpenAPI JSON URL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the `openapi_url` parameter on the `FastAPI` instance.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app = FastAPI(openapi_url=&#x27;/api/v1/openapi.json&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q012</span>
+          <span class="q-title">What is `root_path` in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It tells FastAPI the URL prefix under which it is served behind a reverse proxy (like Nginx or Traefik).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app = FastAPI(root_path=&#x27;/api/v1&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q013</span>
+          <span class="q-title">How do you organize routes across multiple files?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `APIRouter` in separate modules and register them on the main `app` with `app.include_router()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># users.py
+from fastapi import APIRouter
+router = APIRouter(prefix=&#x27;/users&#x27;, tags=[&#x27;users&#x27;])
+
+@router.get(&#x27;/&#x27;)
+def list_users(): return []
+
+# main.py
+app.include_router(router)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q014</span>
+          <span class="q-title">What is the purpose of `tags` in FastAPI routes?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Tags group endpoints together in the OpenAPI schema, Swagger UI, and ReDoc documentation.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/health&#x27;, tags=[&#x27;Monitoring&#x27;])
+def health(): return {&#x27;status&#x27;: &#x27;ok&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q015</span>
+          <span class="q-title">How do you mark an endpoint as deprecated?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `deprecated=True` in the route decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/old-endpoint&#x27;, deprecated=True)
+def old(): return {&#x27;warning&#x27;: &#x27;deprecated&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q016</span>
+          <span class="q-title">How do you hide an endpoint from the OpenAPI schema?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `include_in_schema=False` on the route decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/internal&#x27;, include_in_schema=False)
+def internal(): return {&#x27;secret&#x27;: True}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q017</span>
+          <span class="q-title">How do you set custom `summary` and `description` on a route?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `summary` and `description` to the decorator, or use a docstring for the description.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/info&#x27;, summary=&#x27;Get info&#x27;)
+def info():
+    &quot;&quot;&quot;Returns **detailed** markdown description.&quot;&quot;&quot;
+    return {&#x27;ok&#x27;: True}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q018</span>
+          <span class="q-title">What happens if two routes match the same path?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FastAPI evaluates routes in declaration order, so the **first** matching route handles the request.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/users/me&#x27;)
+def read_me(): return {&#x27;user&#x27;: &#x27;me&#x27;}
+
+@app.get(&#x27;/users/{user_id}&#x27;)
+def read_user(user_id: str): return {&#x27;user&#x27;: user_id}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q019</span>
+          <span class="q-title">How do you run FastAPI in production?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `fastapi run main.py`, Gunicorn with Uvicorn workers, or Uvicorn with multiple workers behind a reverse proxy.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>fastapi run main.py --port 8000
+# or
+gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q020</span>
+          <span class="q-title">Can you mount a Flask/WSGI app inside FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, using `WSGIMiddleware` from `starlette.middleware.wsgi` (or `fastapi.middleware.wsgi`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.middleware.wsgi import WSGIMiddleware
+app.mount(&#x27;/legacy&#x27;, WSGIMiddleware(flask_app))</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-2" data-cat="topic-2">
+  <span class="eyebrow">Topic 02</span>
+  <h2>Path &amp; Query Parameters</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q021</span>
+          <span class="q-title">How do you define a path parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Include `{param_name}` in the path string and declare it as a function argument.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/{item_id}&#x27;)
+def read_item(item_id: int):
+    return {&#x27;item_id&#x27;: item_id}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q022</span>
+          <span class="q-title">What happens if a client passes a wrong type for a path parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FastAPI automatically validates it and returns a `422 Unprocessable Entity` JSON response with error details.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># GET /items/abc -&gt; 422 Validation Error
+# GET /items/42  -&gt; 200 {&#x27;item_id&#x27;: 42}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q023</span>
+          <span class="q-title">How do you restrict a path parameter to specific values?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use a Python `Enum` subclass as the parameter type.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from enum import Enum
+class ModelName(str, Enum):
+    alexnet = &#x27;alexnet&#x27;
+    resnet = &#x27;resnet&#x27;
+
+@app.get(&#x27;/models/{name}&#x27;)
+def get_model(name: ModelName):
+    return {&#x27;model&#x27;: name}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q024</span>
+          <span class="q-title">How do you accept a file path (with slashes) as a path parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the Starlette `:path` converter inside the route path.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/files/{file_path:path}&#x27;)
+def read_file(file_path: str):
+    return {&#x27;file_path&#x27;: file_path}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q025</span>
+          <span class="q-title">How do you define a query parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Any function parameter not part of the path (and not a Pydantic body model) is treated as a query parameter.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;)
+def list_items(skip: int = 0, limit: int = 10):
+    return {&#x27;skip&#x27;: skip, &#x27;limit&#x27;: limit}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q026</span>
+          <span class="q-title">How do you make a query parameter optional?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Assign `None` as the default value and type it with `str | None` (or `Optional[str]`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/search/&#x27;)
+def search(q: str | None = None):
+    return {&#x27;query&#x27;: q}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q027</span>
+          <span class="q-title">How do you make a query parameter required?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Omit its default value in the function signature.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;)
+def read_item(needy: str):
+    return {&#x27;needy&#x27;: needy}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q028</span>
+          <span class="q-title">How do you add validation constraints to a query parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Query()` from `fastapi` with options like `min_length`, `max_length`, `pattern`, `gt`, `ge`, `lt`, `le`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Query
+@app.get(&#x27;/items/&#x27;)
+def read(q: str | None = Query(default=None, min_length=3, max_length=50)):
+    return {&#x27;q&#x27;: q}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q029</span>
+          <span class="q-title">How do you accept multiple values for a single query parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Type the parameter as `list[str]` and use `Query()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Query
+@app.get(&#x27;/tags/&#x27;)
+def read_tags(tag: list[str] = Query(default=[])):
+    return {&#x27;tags&#x27;: tag}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q030</span>
+          <span class="q-title">How do you give a query parameter an alias (e.g., `item-query`)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `alias=&#x27;item-query&#x27;` to `Query()` since Python variable names cannot contain hyphens.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;)
+def read(q: str | None = Query(default=None, alias=&#x27;item-query&#x27;)):
+    return {&#x27;q&#x27;: q}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q031</span>
+          <span class="q-title">How do you validate numeric path parameters?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Path()` with `ge`, `gt`, `le`, or `lt`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Path
+@app.get(&#x27;/items/{item_id}&#x27;)
+def read(item_id: int = Path(ge=1, le=1000)):
+    return {&#x27;item_id&#x27;: item_id}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q032</span>
+          <span class="q-title">How does FastAPI parse boolean query parameters?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Values like `true`, `1`, `yes`, `on` evaluate to `True`; `false`, `0`, `no`, `off` evaluate to `False`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;)
+def read(active: bool = False):
+    return {&#x27;active&#x27;: active}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q033</span>
+          <span class="q-title">How do you hide a query parameter from OpenAPI docs?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `include_in_schema=False` in `Query()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;)
+def read(hidden: str | None = Query(default=None, include_in_schema=False)):
+    return {&#x27;hidden&#x27;: hidden}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q034</span>
+          <span class="q-title">How do you mark a query parameter as deprecated?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `deprecated=True` to `Query()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;)
+def read(old: str | None = Query(default=None, deprecated=True)):
+    return {&#x27;old&#x27;: old}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q035</span>
+          <span class="q-title">What is `Annotated` style for parameters in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">The modern recommended way to combine types and FastAPI metadata (`Query`, `Path`, `Depends`, etc.) cleanly.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from typing import Annotated
+from fastapi import Query
+
+@app.get(&#x27;/items/&#x27;)
+def read(q: Annotated[str | None, Query(max_length=20)] = None):
+    return {&#x27;q&#x27;: q}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q036</span>
+          <span class="q-title">How do you accept a UUID as a path parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Type-hint the parameter with `uuid.UUID`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from uuid import UUID
+@app.get(&#x27;/orders/{order_id}&#x27;)
+def get_order(order_id: UUID):
+    return {&#x27;order_id&#x27;: order_id}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q037</span>
+          <span class="q-title">How do you accept a `date` or `datetime` as a query parameter?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Type-hint with `datetime.date` or `datetime.datetime`; FastAPI parses ISO-8601 strings automatically.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from datetime import date
+@app.get(&#x27;/events/&#x27;)
+def events(start: date):
+    return {&#x27;start&#x27;: start}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q038</span>
+          <span class="q-title">How do you group query parameters into a Pydantic model?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Annotated[FilterParams, Query()]` (supported in FastAPI 0.115+).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel
+class FilterParams(BaseModel):
+    limit: int = 10
+    offset: int = 0
+
+@app.get(&#x27;/items/&#x27;)
+def read(filters: Annotated[FilterParams, Query()]):
+    return filters</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q039</span>
+          <span class="q-title">How do you forbid extra unknown query parameters?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `model_config = {&#x27;extra&#x27;: &#x27;forbid&#x27;}` on the Pydantic query model.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class StrictFilter(BaseModel):
+    model_config = {&#x27;extra&#x27;: &#x27;forbid&#x27;}
+    limit: int = 10</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q040</span>
+          <span class="q-title">How do you read cookies and HTTP headers?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Cookie()` and `Header()` from `fastapi`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Cookie, Header
+@app.get(&#x27;/me/&#x27;)
+def me(user_agent: Annotated[str | None, Header()] = None, sid: Annotated[str | None, Cookie()] = None):
+    return {&#x27;ua&#x27;: user_agent, &#x27;sid&#x27;: sid}</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-3" data-cat="topic-3">
+  <span class="eyebrow">Topic 03</span>
+  <h2>Request Body &amp; Pydantic</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q041</span>
+          <span class="q-title">How do you define a JSON request body?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Create a Pydantic `BaseModel` subclass and declare it as a parameter in your route function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel
+class Item(BaseModel):
+    name: str
+    price: float
+
+@app.post(&#x27;/items/&#x27;)
+def create_item(item: Item):
+    return item</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q042</span>
+          <span class="q-title">How do you validate numeric fields inside a Pydantic model?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Field()` from `pydantic` with `gt`, `ge`, `lt`, `le`, etc.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, Field
+class Item(BaseModel):
+    price: float = Field(gt=0, description=&#x27;Must be positive&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q043</span>
+          <span class="q-title">How do you validate a string with a regex pattern in Pydantic?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Field(pattern=...)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class User(BaseModel):
+    username: str = Field(min_length=3, pattern=r&#x27;^[a-zA-Z0-9_]+$&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q044</span>
+          <span class="q-title">How do you validate email addresses with Pydantic?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `EmailStr` (requires the `email-validator` package).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, EmailStr
+class User(BaseModel):
+    email: EmailStr</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q045</span>
+          <span class="q-title">How do you handle nested JSON objects?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Define another `BaseModel` and use it as a field type inside the parent model.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class Image(BaseModel):
+    url: str
+class Item(BaseModel):
+    name: str
+    image: Image | None = None</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q046</span>
+          <span class="q-title">How do you accept multiple body models in one endpoint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Add multiple Pydantic model parameters; FastAPI expects a JSON object keyed by each parameter name.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.put(&#x27;/items/{id}&#x27;)
+def update(id: int, item: Item, user: User):
+    return {&#x27;item&#x27;: item, &#x27;user&#x27;: user}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q047</span>
+          <span class="q-title">How do you embed a single body parameter under a JSON key?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `embed=True` to `Body()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Body
+@app.post(&#x27;/items/&#x27;)
+def create(item: Annotated[Item, Body(embed=True)]):
+    return item</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q048</span>
+          <span class="q-title">How do you write a custom field validator in Pydantic v2?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the `@field_validator` decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, field_validator
+class User(BaseModel):
+    name: str
+    @field_validator(&#x27;name&#x27;)
+    @classmethod
+    def no_spaces(cls, v: str):
+        if &#x27; &#x27; in v: raise ValueError(&#x27;no spaces&#x27;)
+        return v</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q049</span>
+          <span class="q-title">How do you write a model-level cross-field validator in Pydantic v2?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `@model_validator(mode=&#x27;after&#x27;)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, model_validator
+class Range(BaseModel):
+    start: int
+    end: int
+    @model_validator(mode=&#x27;after&#x27;)
+    def check_order(self):
+        if self.start &gt;= self.end: raise ValueError(&#x27;start &lt; end&#x27;)
+        return self</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q050</span>
+          <span class="q-title">How do you convert a Pydantic v2 model to a dictionary?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Call `.model_dump()` on the model instance (replaces v1&#x27;s `.dict()`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>data = item.model_dump(exclude_unset=True)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q051</span>
+          <span class="q-title">How do you accept arbitrary JSON dicts as a request body?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `dict[str, Any]` or `dict[int, float]`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from typing import Any
+@app.post(&#x27;/weights/&#x27;)
+def weights(data: dict[str, Any]):
+    return data</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q052</span>
+          <span class="q-title">How do you accept form data (`application/x-www-form-urlencoded`)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `Form()` from `fastapi` (requires `python-multipart`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Form
+@app.post(&#x27;/login/&#x27;)
+def login(username: Annotated[str, Form()], password: Annotated[str, Form()]):
+    return {&#x27;username&#x27;: username}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q053</span>
+          <span class="q-title">How do you handle a single file upload?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `UploadFile` (recommended for large files as it spools to disk) or `bytes = File()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import UploadFile
+@app.post(&#x27;/upload/&#x27;)
+async def upload(file: UploadFile):
+    return {&#x27;filename&#x27;: file.filename, &#x27;content_type&#x27;: file.content_type}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q054</span>
+          <span class="q-title">How do you handle multiple file uploads?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `list[UploadFile]`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.post(&#x27;/uploads/&#x27;)
+async def uploads(files: list[UploadFile]):
+    return [f.filename for f in files]</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q055</span>
+          <span class="q-title">How do you accept both file uploads and form fields together?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Combine `UploadFile` and `Form()` parameters in the same endpoint.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.post(&#x27;/doc/&#x27;)
+async def doc(title: Annotated[str, Form()], file: UploadFile):
+    return {&#x27;title&#x27;: title, &#x27;file&#x27;: file.filename}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q056</span>
+          <span class="q-title">How do you provide example JSON data in Swagger UI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `model_config = {&#x27;json_schema_extra&#x27;: {&#x27;examples&#x27;: [...]}}` inside the Pydantic model.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class Item(BaseModel):
+    name: str
+    model_config = {&#x27;json_schema_extra&#x27;: {&#x27;examples&#x27;: [{&#x27;name&#x27;: &#x27;Book&#x27;}]}}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q057</span>
+          <span class="q-title">How do you use Pydantic `computed_field`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Decorate a `@property` with `@computed_field` so it appears in serialized output and OpenAPI schema.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, computed_field
+class Rect(BaseModel):
+    w: int; h: int
+    @computed_field
+    @property
+    def area(self) -&gt; int: return self.w * self.h</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q058</span>
+          <span class="q-title">How do you validate a URL in Pydantic?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `HttpUrl` or `AnyUrl` from `pydantic`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, HttpUrl
+class Site(BaseModel):
+    url: HttpUrl</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q059</span>
+          <span class="q-title">How do you create a partial update (`PATCH`) model?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Make every field optional with default `None`, then call `.model_dump(exclude_unset=True)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class ItemPatch(BaseModel):
+    name: str | None = None
+    price: float | None = None</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q060</span>
+          <span class="q-title">How do you read the raw request body in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Inject `Request` and call `await request.body()` or `await request.json()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Request
+@app.post(&#x27;/webhook&#x27;)
+async def webhook(request: Request):
+    raw = await request.body()
+    return {&#x27;size&#x27;: len(raw)}</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-4" data-cat="topic-4">
+  <span class="eyebrow">Topic 04</span>
+  <h2>Response Models &amp; Status Codes</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q061</span>
+          <span class="q-title">How do you set the HTTP status code of an endpoint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `status_code=status.HTTP_201_CREATED` to the route decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import status
+@app.post(&#x27;/items/&#x27;, status_code=status.HTTP_201_CREATED)
+def create(): return {&#x27;created&#x27;: True}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q062</span>
+          <span class="q-title">How do you filter out sensitive fields (like `password`) from a response?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `response_model` or a return type annotation pointing to a public Pydantic model.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class UserOut(BaseModel):
+    username: str
+@app.post(&#x27;/users/&#x27;, response_model=UserOut)
+def create(user: UserIn):
+    return user  # password stripped automatically</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q063</span>
+          <span class="q-title">How do you exclude unset fields from the response?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `response_model_exclude_unset=True` on the route decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/{id}&#x27;, response_model=Item, response_model_exclude_unset=True)
+def read(id: int): return {&#x27;name&#x27;: &#x27;Pen&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q064</span>
+          <span class="q-title">How do you return a custom `JSONResponse` with headers?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Instantiate and return `JSONResponse` directly.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.responses import JSONResponse
+@app.get(&#x27;/custom&#x27;)
+def custom():
+    return JSONResponse({&#x27;ok&#x27;: True}, status_code=200, headers={&#x27;X-Custom&#x27;: &#x27;1&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q065</span>
+          <span class="q-title">How do you return HTML from FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `HTMLResponse` from `fastapi.responses`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.responses import HTMLResponse
+@app.get(&#x27;/page&#x27;, response_class=HTMLResponse)
+def page(): return &#x27;&lt;h1&gt;Hello&lt;/h1&gt;&#x27;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q066</span>
+          <span class="q-title">How do you return a plain text response?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `PlainTextResponse`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.responses import PlainTextResponse
+@app.get(&#x27;/ping&#x27;, response_class=PlainTextResponse)
+def ping(): return &#x27;pong&#x27;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q067</span>
+          <span class="q-title">How do you return a downloadable file?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `FileResponse` with the file path and optional `filename`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.responses import FileResponse
+@app.get(&#x27;/download&#x27;)
+def download():
+    return FileResponse(&#x27;report.pdf&#x27;, filename=&#x27;report.pdf&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q068</span>
+          <span class="q-title">How do you stream large responses?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `StreamingResponse` with a generator or async generator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.responses import StreamingResponse
+def gen(): yield b&#x27;chunk1&#x27;; yield b&#x27;chunk2&#x27;
+@app.get(&#x27;/stream&#x27;)
+def stream(): return StreamingResponse(gen(), media_type=&#x27;text/plain&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q069</span>
+          <span class="q-title">How do you redirect a client to another URL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `RedirectResponse` (default status 307).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.responses import RedirectResponse
+@app.get(&#x27;/old&#x27;)
+def old(): return RedirectResponse(&#x27;/new&#x27;, status_code=301)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q070</span>
+          <span class="q-title">How do you raise an HTTP error (e.g., 404 Not Found)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Raise `HTTPException` from `fastapi`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import HTTPException
+@app.get(&#x27;/items/{id}&#x27;)
+def read(id: int):
+    raise HTTPException(status_code=404, detail=&#x27;Item not found&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q071</span>
+          <span class="q-title">How do you add custom headers to an `HTTPException`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass the `headers` dictionary argument to `HTTPException`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>raise HTTPException(status_code=401, detail=&#x27;Unauthorized&#x27;, headers={&#x27;WWW-Authenticate&#x27;: &#x27;Bearer&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q072</span>
+          <span class="q-title">How do you write a custom exception handler?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `@app.exception_handler(MyError)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class MyError(Exception): pass
+@app.exception_handler(MyError)
+async def handler(request, exc):
+    return JSONResponse(status_code=418, content={&#x27;msg&#x27;: &#x27;oops&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q073</span>
+          <span class="q-title">How do you override FastAPI&#x27;s default 422 validation error format?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Register an exception handler for `RequestValidationError`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.exceptions import RequestValidationError
+@app.exception_handler(RequestValidationError)
+async def val_err(request, exc):
+    return JSONResponse(status_code=422, content={&#x27;errors&#x27;: exc.errors()})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q074</span>
+          <span class="q-title">How do you document additional possible responses in OpenAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass the `responses` dict to the route decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/{id}&#x27;, responses={404: {&#x27;description&#x27;: &#x27;Not found&#x27;}})
+def read(id: int): return {&#x27;id&#x27;: id}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q075</span>
+          <span class="q-title">How do you set a cookie on the response?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Inject `Response` as a parameter and call `response.set_cookie()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Response
+@app.get(&#x27;/login&#x27;)
+def login(response: Response):
+    response.set_cookie(key=&#x27;session&#x27;, value=&#x27;abc&#x27;, httponly=True)
+    return {&#x27;ok&#x27;: True}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q076</span>
+          <span class="q-title">How do you set a response header dynamically?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Inject `Response` and assign to `response.headers[&#x27;Key&#x27;]`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/h&#x27;)
+def h(response: Response):
+    response.headers[&#x27;X-Process&#x27;] = &#x27;done&#x27;
+    return {&#x27;ok&#x27;: True}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q077</span>
+          <span class="q-title">How do you return `204 No Content`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `status_code=204` and return `None` (no body).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.delete(&#x27;/items/{id}&#x27;, status_code=204)
+def delete(id: int): return None</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q078</span>
+          <span class="q-title">What does `jsonable_encoder` do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It converts Python objects (like `datetime`, `UUID`, `BaseModel`) into JSON-compatible data structures.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.encoders import jsonable_encoder
+json_data = jsonable_encoder(item)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q079</span>
+          <span class="q-title">How do you return a list of Pydantic models?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Annotate the return type as `list[Item]` or use `response_model=list[Item]`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/items/&#x27;, response_model=list[Item])
+def list_items(): return []</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q080</span>
+          <span class="q-title">How do you serve static files (CSS, JS, images)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Mount `StaticFiles` from `fastapi.staticfiles`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.staticfiles import StaticFiles
+app.mount(&#x27;/static&#x27;, StaticFiles(directory=&#x27;static&#x27;), name=&#x27;static&#x27;)</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-5" data-cat="topic-5">
+  <span class="eyebrow">Topic 05</span>
+  <h2>Dependency Injection</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q081</span>
+          <span class="q-title">What is Dependency Injection in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A declarative system using `Depends()` that lets routes declare shared logic (DB sessions, auth, pagination) which FastAPI resolves and injects automatically.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Depends
+def common(q: str | None = None, limit: int = 10):
+    return {&#x27;q&#x27;: q, &#x27;limit&#x27;: limit}
+
+@app.get(&#x27;/items/&#x27;)
+def read(params: Annotated[dict, Depends(common)]): return params</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q082</span>
+          <span class="q-title">Can a class be used as a dependency?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, any callable—including a class whose `__init__` accepts parameters—can be passed to `Depends()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class Paginator:
+    def __init__(self, skip: int = 0, limit: int = 10):
+        self.skip, self.limit = skip, limit
+
+@app.get(&#x27;/items/&#x27;)
+def read(p: Annotated[Paginator, Depends()]): return p</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q083</span>
+          <span class="q-title">Can dependencies have sub-dependencies?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, dependencies can themselves use `Depends()`, forming a directed acyclic graph resolved by FastAPI.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def get_token(x_token: str = Header()): return x_token
+def get_user(token: Annotated[str, Depends(get_token)]): return {&#x27;token&#x27;: token}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q084</span>
+          <span class="q-title">How do you add a dependency that runs for every request on a route without injecting its return value?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `dependencies=[Depends(fn)]` to the route decorator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def verify_key(x_key: str = Header()):
+    if x_key != &#x27;secret&#x27;: raise HTTPException(400)
+
+@app.get(&#x27;/secret/&#x27;, dependencies=[Depends(verify_key)])
+def secret(): return {&#x27;data&#x27;: 1}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q085</span>
+          <span class="q-title">How do you apply a dependency globally to the entire app?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `dependencies=[Depends(...)]` to `FastAPI(...)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app = FastAPI(dependencies=[Depends(verify_key)])</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q086</span>
+          <span class="q-title">How do you apply a dependency to an entire `APIRouter`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `dependencies=[Depends(...)]` to `APIRouter(...)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>router = APIRouter(prefix=&#x27;/admin&#x27;, dependencies=[Depends(require_admin)])</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q087</span>
+          <span class="q-title">How do you use `yield` dependencies for setup/teardown (like DB sessions)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yield the resource inside the dependency; code after `yield` runs after the response is sent.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q088</span>
+          <span class="q-title">Does FastAPI cache dependency results within a single request?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, by default `use_cache=True`, so if two dependencies request the same sub-dependency in one request, it runs only once.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>Depends(get_db, use_cache=True)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q089</span>
+          <span class="q-title">How do you disable dependency caching for a specific call?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `use_cache=False` to `Depends()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>Depends(get_value, use_cache=False)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q090</span>
+          <span class="q-title">How do you override a dependency in tests?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Assign a mock/fake callable to `app.dependency_overrides[original_dep]`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app.dependency_overrides[get_db] = override_get_db</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q091</span>
+          <span class="q-title">Can dependencies be `async def`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, FastAPI supports mixing `async def` and regular `def` dependencies seamlessly.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>async def get_async_client():
+    return AsyncClient()</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q092</span>
+          <span class="q-title">How do you create a parameterized dependency factory?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use a class implementing `__call__` or a closure function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class RoleChecker:
+    def __init__(self, role: str): self.role = role
+    def __call__(self, user=Depends(get_user)):
+        if user.role != self.role: raise HTTPException(403)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q093</span>
+          <span class="q-title">Can a `yield` dependency catch exceptions raised inside the endpoint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, wrap `yield` in `try ... except SomeException`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def get_db():
+    db = Session()
+    try: yield db
+    except Exception: db.rollback(); raise
+    finally: db.close()</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q094</span>
+          <span class="q-title">How do you share a `Annotated` dependency alias across files?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Define a type alias once and import it wherever needed.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>DBDep = Annotated[Session, Depends(get_db)]</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q095</span>
+          <span class="q-title">What happens when a dependency raises `HTTPException`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FastAPI aborts the request immediately, skips the route handler, and returns the HTTP error response.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def check(ok: bool = True):
+    if not ok: raise HTTPException(403, &#x27;Forbidden&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q096</span>
+          <span class="q-title">Can a dependency read path, query, header, and cookie parameters directly?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, any parameter declared in a dependency is extracted from the request just like in a route handler.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def get_lang(accept_language: Annotated[str | None, Header()] = None): return accept_language</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q097</span>
+          <span class="q-title">Can a dependency receive the raw `Request` object?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, type-hint a parameter as `request: Request`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def get_ip(request: Request): return request.client.host</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q098</span>
+          <span class="q-title">When does the teardown code of a `yield` dependency run relative to `BackgroundTasks`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">In modern FastAPI, the code after `yield` runs **after** the response is sent (before background tasks in older versions, after in some configurations—prefer opening a fresh session inside background tasks).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Best practice: create a new DB session inside background tasks</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q099</span>
+          <span class="q-title">How do you reset dependency overrides after a pytest test?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Call `app.dependency_overrides.clear()` in a teardown fixture.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app.dependency_overrides.clear()</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q100</span>
+          <span class="q-title">Why is Dependency Injection better than global state?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It makes code modular, thread/async-safe, self-documenting in OpenAPI, and trivially mockable during testing.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Clean, testable, and reusable across endpoints</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-6" data-cat="topic-6">
+  <span class="eyebrow">Topic 06</span>
+  <h2>Security, Auth &amp; OAuth2</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q101</span>
+          <span class="q-title">How do you extract a Bearer token using OAuth2 in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `OAuth2PasswordBearer(tokenUrl=&#x27;token&#x27;)` from `fastapi.security`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.security import OAuth2PasswordBearer
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl=&#x27;token&#x27;)
+@app.get(&#x27;/me&#x27;)
+def me(token: Annotated[str, Depends(oauth2_scheme)]): return {&#x27;token&#x27;: token}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q102</span>
+          <span class="q-title">How do you accept username &amp; password login form per OAuth2 spec?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `OAuth2PasswordRequestForm` as a dependency.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.security import OAuth2PasswordRequestForm
+@app.post(&#x27;/token&#x27;)
+def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
+    return {&#x27;access_token&#x27;: form.username, &#x27;token_type&#x27;: &#x27;bearer&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q103</span>
+          <span class="q-title">How do you hash and verify passwords securely?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `pwdlib` (or `passlib` / `bcrypt`) to hash passwords—never store plaintext.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pwdlib import PasswordHash
+ph = PasswordHash.recommended()
+hashed = ph.hash(&#x27;secret&#x27;)
+is_valid = ph.verify(&#x27;secret&#x27;, hashed)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q104</span>
+          <span class="q-title">How do you create a JWT access token?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `PyJWT` (`import jwt`) to encode a payload with an expiration (`exp`) claim.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import jwt
+from datetime import datetime, timedelta, timezone
+def create_token(sub: str, secret: str):
+    exp = datetime.now(timezone.utc) + timedelta(minutes=30)
+    return jwt.encode({&#x27;sub&#x27;: sub, &#x27;exp&#x27;: exp}, secret, algorithm=&#x27;HS256&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q105</span>
+          <span class="q-title">How do you decode and verify a JWT token?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Call `jwt.decode()` with the secret and expected algorithms, catching `InvalidTokenError`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>try:
+    payload = jwt.decode(token, SECRET_KEY, algorithms=[&#x27;HS256&#x27;])
+except jwt.InvalidTokenError:
+    raise HTTPException(status_code=401, detail=&#x27;Invalid token&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q106</span>
+          <span class="q-title">How do you implement API Key authentication via header?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `APIKeyHeader` from `fastapi.security`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.security import APIKeyHeader
+api_key_header = APIKeyHeader(name=&#x27;X-API-Key&#x27;)
+@app.get(&#x27;/data&#x27;)
+def data(key: Annotated[str, Depends(api_key_header)]): return {&#x27;ok&#x27;: True}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q107</span>
+          <span class="q-title">How do you implement HTTP Basic authentication?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `HTTPBasic` and `secrets.compare_digest` to prevent timing attacks.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import secrets
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+security = HTTPBasic()
+# secrets.compare_digest(creds.password, &#x27;expected&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q108</span>
+          <span class="q-title">How do you implement Role-Based Access Control (RBAC)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use a dependency that checks the authenticated user&#x27;s role or scopes against required permissions.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def require_admin(user: Annotated[User, Depends(get_current_user)]):
+    if user.role != &#x27;admin&#x27;: raise HTTPException(403, &#x27;Admins only&#x27;)
+    return user</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q109</span>
+          <span class="q-title">What are OAuth2 Scopes in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Fine-grained permissions attached to a token, enforced via `SecurityScopes` and `Security()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import Security
+from fastapi.security import SecurityScopes
+def get_user(scopes: SecurityScopes): return scopes.scopes</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q110</span>
+          <span class="q-title">How do you protect against CSRF when using cookies?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `samesite=&#x27;lax&#x27;` or `&#x27;strict&#x27;`, `httponly=True`, `secure=True`, and use CSRF tokens for state-changing requests.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>response.set_cookie(&#x27;session&#x27;, val, httponly=True, secure=True, samesite=&#x27;lax&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q111</span>
+          <span class="q-title">How do you prevent timing attacks when comparing secrets?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `secrets.compare_digest(a, b)` instead of `==`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import secrets
+ok = secrets.compare_digest(provided_key, actual_key)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q112</span>
+          <span class="q-title">How do you handle CORS in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Add `CORSMiddleware` and explicitly specify allowed origins in production.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(CORSMiddleware, allow_origins=[&#x27;https://app.example.com&#x27;], allow_methods=[&#x27;*&#x27;], allow_headers=[&#x27;*&#x27;])</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q113</span>
+          <span class="q-title">Why should you avoid `allow_origins=[&#x27;*&#x27;]` with `allow_credentials=True`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Browsers block credentialed requests with wildcard origins for security; specify exact origin URLs instead.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Good: allow_origins=[&#x27;https://frontend.example.com&#x27;], allow_credentials=True</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q114</span>
+          <span class="q-title">How do you enforce HTTPS redirects in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `HTTPSRedirectMiddleware` from `starlette.middleware.httpsredirect`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from starlette.middleware.httpsredirect import HTTPSRedirectMiddleware
+app.add_middleware(HTTPSRedirectMiddleware)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q115</span>
+          <span class="q-title">How do you restrict allowed `Host` headers?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `TrustedHostMiddleware` to guard against HTTP Host header attacks.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from starlette.middleware.trustedhost import TrustedHostMiddleware
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=[&#x27;example.com&#x27;, &#x27;*.example.com&#x27;])</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q116</span>
+          <span class="q-title">How do you implement refresh tokens?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Issue a short-lived access token and a longer-lived refresh token stored securely (e.g., HttpOnly cookie or hashed in DB).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.post(&#x27;/refresh&#x27;)
+def refresh(refresh_token: str):
+    # verify refresh_token, return new access_token
+    return {&#x27;access_token&#x27;: &#x27;new_jwt&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q117</span>
+          <span class="q-title">How do you disable `auto_error` in `OAuth2PasswordBearer`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `auto_error=False` to allow anonymous fallback if no token is provided.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>oauth2_opt = OAuth2PasswordBearer(tokenUrl=&#x27;token&#x27;, auto_error=False)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q118</span>
+          <span class="q-title">How do you keep secrets out of source code?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Load them from environment variables using `pydantic-settings`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic_settings import BaseSettings
+class Settings(BaseSettings):
+    secret_key: str
+    model_config = {&#x27;env_file&#x27;: &#x27;.env&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q119</span>
+          <span class="q-title">How do you add security headers (CSP, X-Frame-Options, etc.)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Add an HTTP middleware that sets those headers on every response.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.middleware(&#x27;http&#x27;)
+async def sec_headers(request, call_next):
+    resp = await call_next(request)
+    resp.headers[&#x27;X-Content-Type-Options&#x27;] = &#x27;nosniff&#x27;
+    return resp</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q120</span>
+          <span class="q-title">What is the purpose of `sub` and `exp` claims in a JWT?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">`sub` (subject) identifies the user/entity, and `exp` (expiration) defines when the token becomes invalid.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>{&#x27;sub&#x27;: &#x27;user_123&#x27;, &#x27;exp&#x27;: 1790000000}</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-7" data-cat="topic-7">
+  <span class="eyebrow">Topic 07</span>
+  <h2>Middleware, Events &amp; Lifecycle</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q121</span>
+          <span class="q-title">How do you create a custom HTTP middleware in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the `@app.middleware(&#x27;http&#x27;)` decorator on an `async def` function receiving `(request, call_next)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.middleware(&#x27;http&#x27;)
+async def log_req(request: Request, call_next):
+    response = await call_next(request)
+    response.headers[&#x27;X-Logged&#x27;] = &#x27;true&#x27;
+    return response</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q122</span>
+          <span class="q-title">How do you measure request processing time with middleware?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Record `time.perf_counter()` before and after `await call_next(request)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import time
+@app.middleware(&#x27;http&#x27;)
+async def timer(request: Request, call_next):
+    start = time.perf_counter()
+    resp = await call_next(request)
+    resp.headers[&#x27;X-Time&#x27;] = f&#x27;{time.perf_counter()-start:.4f}s&#x27;
+    return resp</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q123</span>
+          <span class="q-title">What is the order of execution for multiple middleware?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">They execute like an onion: the last added middleware runs **first** on the incoming request and **last** on the outgoing response.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app.add_middleware(MiddlewareA)
+app.add_middleware(MiddlewareB)  # Runs first on request</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q124</span>
+          <span class="q-title">What is the recommended way to run startup and shutdown logic?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use an `@asynccontextmanager` `lifespan` function passed to `FastAPI(lifespan=lifespan)` (replaces deprecated `on_event`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from contextlib import asynccontextmanager
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # startup
+    yield
+    # shutdown
+app = FastAPI(lifespan=lifespan)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q125</span>
+          <span class="q-title">How do you store app-wide shared state (like a DB pool or ML model)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Attach it to `app.state` inside the `lifespan` function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.model = load_model()
+    yield</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q126</span>
+          <span class="q-title">How do you enable GZip compression for responses?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Add `GZipMiddleware` with a `minimum_size` threshold.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.middleware.gzip import GZipMiddleware
+app.add_middleware(GZipMiddleware, minimum_size=1000)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q127</span>
+          <span class="q-title">What is a pure ASGI middleware vs `BaseHTTPMiddleware`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pure ASGI middleware implements `__init__(self, app)` and `async def __call__(self, scope, receive, send)` and has lower overhead and no streaming caveats.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class SimpleASGI:
+    def __init__(self, app): self.app = app
+    async def __call__(self, scope, receive, send):
+        await self.app(scope, receive, send)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q128</span>
+          <span class="q-title">How do you generate a unique Request ID per request?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Create a `uuid.uuid4()` in middleware, attach to `request.state`, and return it in a response header.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import uuid
+req_id = str(uuid.uuid4())
+request.state.request_id = req_id</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q129</span>
+          <span class="q-title">Can middleware read the response body easily?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Not cleanly with `BaseHTTPMiddleware` for streaming responses; prefer pure ASGI middleware if body inspection is required.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Use pure ASGI middleware to intercept &#x27;http.response.body&#x27; messages</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q130</span>
+          <span class="q-title">How do you mount a sub-application in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Create another `FastAPI()` instance and call `app.mount(&#x27;/admin&#x27;, admin_app)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>admin_app = FastAPI()
+app.mount(&#x27;/admin&#x27;, admin_app)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q131</span>
+          <span class="q-title">What is the difference between `include_router` and `mount`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">`include_router` merges routes into the main OpenAPI schema; `mount` attaches a completely independent ASGI app.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app.include_router(router)  # same docs
+app.mount(&#x27;/sub&#x27;, sub_app)  # separate docs</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q132</span>
+          <span class="q-title">How do you handle `OPTIONS` preflight requests?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">`CORSMiddleware` automatically intercepts and responds to CORS preflight `OPTIONS` requests.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app.add_middleware(CORSMiddleware, allow_origins=[&#x27;https://example.com&#x27;])</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q133</span>
+          <span class="q-title">Can you add middleware to a single `APIRouter`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">No, FastAPI/Starlette middleware applies at the app level; for router-specific logic use `dependencies=[Depends(...)]`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>router = APIRouter(dependencies=[Depends(my_hook)])</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q134</span>
+          <span class="q-title">How do you pass data from middleware to a route handler?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Attach it to `request.state`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>request.state.user_id = 42
+# In route:
+def read(request: Request): return request.state.user_id</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q135</span>
+          <span class="q-title">What is `request.url.path` vs `request.scope[&#x27;path&#x27;]`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">`request.url` is a Starlette `URL` object with scheme, host, path, and query; `scope[&#x27;path&#x27;]` is the raw ASGI path string.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>path = request.url.path</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q136</span>
+          <span class="q-title">How do you catch unhandled exceptions in middleware?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Wrap `await call_next(request)` in `try ... except Exception:` and return a `500 JSONResponse`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>try: return await call_next(request)
+except Exception: return JSONResponse({&#x27;detail&#x27;: &#x27;Internal error&#x27;}, status_code=500)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q137</span>
+          <span class="q-title">When should you use `lifespan` vs module-level globals?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `lifespan` whenever resources need async initialization, cleanup, or must not run at import time (like during pytest collection).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Avoid connecting to DB at module import time</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q138</span>
+          <span class="q-title">How do you access `app.state` inside a route?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Via `request.app.state`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.get(&#x27;/predict&#x27;)
+def predict(request: Request):
+    return request.app.state.model.predict()</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q139</span>
+          <span class="q-title">Does `BaseHTTPMiddleware` affect `BackgroundTasks`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Historically yes in some versions, though modern Starlette handles it better; always test background tasks when using middleware.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Verify background task execution in integration tests</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q140</span>
+          <span class="q-title">How do you set up structured logging in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Configure Python&#x27;s `logging` (or `structlog`) in your app startup and log request metadata in middleware.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import logging
+logger = logging.getLogger(&#x27;uvicorn.error&#x27;)
+logger.info(&#x27;App started&#x27;)</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-8" data-cat="topic-8">
+  <span class="eyebrow">Topic 08</span>
+  <h2>Databases &amp; SQLAlchemy</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q141</span>
+          <span class="q-title">How do you connect FastAPI to SQLAlchemy?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Create an engine and `SessionLocal`, then yield a session per request via a dependency.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+engine = create_engine(&#x27;sqlite:///./app.db&#x27;)
+SessionLocal = sessionmaker(bind=engine)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q142</span>
+          <span class="q-title">Why do you need `connect_args={&#x27;check_same_thread&#x27;: False}` for SQLite?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">SQLite restricts connections to the thread that created them, whereas FastAPI runs sync routes across a threadpool.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>engine = create_engine(&#x27;sqlite:///./app.db&#x27;, connect_args={&#x27;check_same_thread&#x27;: False})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q143</span>
+          <span class="q-title">What is SQLModel?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A library by FastAPI&#x27;s creator that combines Pydantic and SQLAlchemy into a single unified model class.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlmodel import SQLModel, Field
+class Hero(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q144</span>
+          <span class="q-title">How do you use Async SQLAlchemy 2.0 with FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `create_async_engine`, `async_sessionmaker`, and `async def` yield dependencies.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+engine = create_async_engine(&#x27;postgresql+asyncpg://user:pass@localhost/db&#x27;)
+AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q145</span>
+          <span class="q-title">How do you serialize SQLAlchemy ORM objects directly to Pydantic v2?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Set `model_config = ConfigDict(from_attributes=True)` on the Pydantic response schema.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from pydantic import BaseModel, ConfigDict
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q146</span>
+          <span class="q-title">How do you implement database migrations with FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use **Alembic** to track schema changes and apply versioned migrations.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>alembic init alembic
+alembic revision --autogenerate -m &#x27;init&#x27;
+alembic upgrade head</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q147</span>
+          <span class="q-title">How do you handle database transactions cleanly?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Commit explicitly at the end of a write operation, and rollback in an `except` block on errors.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>try:
+    db.add(obj); db.commit(); db.refresh(obj)
+except Exception:
+    db.rollback(); raise</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q148</span>
+          <span class="q-title">Why should you avoid `Base.metadata.create_all()` in production?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It cannot alter existing tables or track schema history; use Alembic migrations instead.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Use alembic upgrade head during deployment</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q149</span>
+          <span class="q-title">How do you prevent the N+1 query problem in SQLAlchemy?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use eager loading with `selectinload` or `joinedload`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlalchemy.orm import selectinload
+stmt = select(User).options(selectinload(User.posts))</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q150</span>
+          <span class="q-title">How do you paginate a SQLAlchemy query?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `.offset(skip).limit(limit)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>stmt = select(Item).offset(skip).limit(limit)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q151</span>
+          <span class="q-title">How do you connect FastAPI to MongoDB asynchronously?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `AsyncMongoClient` / `motor` initialized in the `lifespan` function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Initialize Mongo client in lifespan, close on shutdown</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q152</span>
+          <span class="q-title">How do you use Redis with FastAPI for caching?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `redis.asyncio` and store the client on `app.state` in `lifespan`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>import redis.asyncio as redis
+app.state.redis = redis.from_url(&#x27;redis://localhost&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q153</span>
+          <span class="q-title">How do you manage connection pooling in SQLAlchemy?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Configure `pool_size` and `max_overflow` on `create_engine()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>engine = create_engine(DB_URL, pool_size=10, max_overflow=20, pool_pre_ping=True)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q154</span>
+          <span class="q-title">What does `pool_pre_ping=True` do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It tests connections for liveness before handing them out, preventing stale-connection errors.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>engine = create_engine(DB_URL, pool_pre_ping=True)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q155</span>
+          <span class="q-title">How do you handle unique constraint violations gracefully?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Catch `sqlalchemy.exc.IntegrityError`, rollback, and raise `HTTPException(status_code=409)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlalchemy.exc import IntegrityError
+except IntegrityError:
+    db.rollback(); raise HTTPException(409, &#x27;Already exists&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q156</span>
+          <span class="q-title">How do you separate SQLAlchemy models from Pydantic schemas?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Keep ORM models in `models.py` and Pydantic request/response schemas in `schemas.py`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># models.py -&gt; DB tables
+# schemas.py -&gt; API contracts</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q157</span>
+          <span class="q-title">What is `expire_on_commit=False` in Async SQLAlchemy?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It prevents lazy-loading attributes after `await db.commit()`, which would otherwise raise a `MissingGreenlet` error in async mode.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>async_sessionmaker(engine, expire_on_commit=False)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q158</span>
+          <span class="q-title">How do you use PostgreSQL JSONB columns with SQLAlchemy?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `sqlalchemy.dialects.postgresql.JSONB`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlalchemy.dialects.postgresql import JSONB
+# metadata: Mapped[dict] = mapped_column(JSONB)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q159</span>
+          <span class="q-title">How do you implement soft deletes?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Add a `deleted_at: datetime | None` column and filter `where(Model.deleted_at.is_(None))`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>stmt = select(Item).where(Item.deleted_at.is_(None))</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q160</span>
+          <span class="q-title">How do you run raw parameterized SQL safely?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use SQLAlchemy `text()` with bound parameters to prevent SQL injection.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from sqlalchemy import text
+result = db.execute(text(&#x27;SELECT * FROM users WHERE id = :id&#x27;), {&#x27;id&#x27;: user_id})</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-9" data-cat="topic-9">
+  <span class="eyebrow">Topic 09</span>
+  <h2>Background Tasks &amp; WebSockets</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q161</span>
+          <span class="q-title">How do you run a quick task after returning a response?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Inject `BackgroundTasks` and call `background_tasks.add_task(func, *args)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import BackgroundTasks
+@app.post(&#x27;/notify&#x27;)
+def notify(bg: BackgroundTasks):
+    bg.add_task(send_email, &#x27;user@example.com&#x27;)
+    return {&#x27;status&#x27;: &#x27;queued&#x27;}</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q162</span>
+          <span class="q-title">When should you use Celery/ARQ instead of `BackgroundTasks`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use a dedicated task queue (Celery, ARQ, Taskiq) for heavy, long-running, retryable, or distributed jobs.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># BackgroundTasks runs in the same process after response</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q163</span>
+          <span class="q-title">How do you create a WebSocket endpoint in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the `@app.websocket(&#x27;/ws&#x27;)` decorator and accept the connection.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import WebSocket
+@app.websocket(&#x27;/ws&#x27;)
+async def ws(websocket: WebSocket):
+    await websocket.accept()
+    while True:
+        data = await websocket.receive_text()
+        await websocket.send_text(f&#x27;Echo: {data}&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q164</span>
+          <span class="q-title">How do you handle WebSocket disconnections?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Catch `WebSocketDisconnect` from `fastapi`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi import WebSocketDisconnect
+try:
+    while True: data = await ws.receive_text()
+except WebSocketDisconnect:
+    manager.disconnect(ws)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q165</span>
+          <span class="q-title">How do you broadcast messages to multiple WebSocket clients?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Maintain a `ConnectionManager` class holding active `WebSocket` connections.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>class Manager:
+    def __init__(self): self.active: list[WebSocket] = []
+    async def broadcast(self, msg: str):
+        for c in self.active: await c.send_text(msg)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q166</span>
+          <span class="q-title">How do you send/receive JSON over WebSockets?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `await websocket.receive_json()` and `await websocket.send_json()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>payload = await websocket.receive_json()
+await websocket.send_json({&#x27;ack&#x27;: True, &#x27;data&#x27;: payload})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q167</span>
+          <span class="q-title">Can WebSocket endpoints use `Depends()`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, WebSocket routes support query, header, cookie, and custom dependencies just like HTTP routes.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@app.websocket(&#x27;/ws&#x27;)
+async def ws(ws: WebSocket, token: str = Query()):
+    await ws.accept()</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q168</span>
+          <span class="q-title">How do you implement Server-Sent Events (SSE) in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `StreamingResponse` with `media_type=&#x27;text/event-stream&#x27;` and yield `data: ...
+
+` chunks.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>async def event_gen():
+    yield &#x27;data: hello\n\n&#x27;
+@app.get(&#x27;/sse&#x27;)
+async def sse(): return StreamingResponse(event_gen(), media_type=&#x27;text/event-stream&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q169</span>
+          <span class="q-title">Can `BackgroundTasks` be added inside a dependency?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, inject `BackgroundTasks` into the dependency and call `add_task()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def dep(bg: BackgroundTasks):
+    bg.add_task(log_event, &#x27;hit&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q170</span>
+          <span class="q-title">How do you close a WebSocket with a custom code?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Call `await websocket.close(code=1008)` (e.g., Policy Violation for bad auth).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>await websocket.close(code=1008, reason=&#x27;Unauthorized&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q171</span>
+          <span class="q-title">Can a background task be `async def`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, FastAPI runs `async def` tasks on the event loop and `def` tasks in the threadpool.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>async def write_log(msg: str):
+    await async_write(msg)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q172</span>
+          <span class="q-title">How do you handle binary data over WebSockets?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `receive_bytes()` and `send_bytes()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>raw = await websocket.receive_bytes()
+await websocket.send_bytes(raw)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q173</span>
+          <span class="q-title">Why shouldn&#x27;t you share a request-scoped DB session with a background task?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">The request session may close before the task finishes; open a fresh session inside the task function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>def job(item_id: int):
+    with SessionLocal() as db: ...</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q174</span>
+          <span class="q-title">How do you test a WebSocket endpoint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `client.websocket_connect(&#x27;/ws&#x27;)` with `TestClient`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>with client.websocket_connect(&#x27;/ws&#x27;) as ws:
+    ws.send_text(&#x27;hi&#x27;)
+    assert ws.receive_text() == &#x27;Echo: hi&#x27;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q175</span>
+          <span class="q-title">How do you handle WebSocket CORS/origin checks?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Inspect `websocket.headers.get(&#x27;origin&#x27;)` before calling `await websocket.accept()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>origin = ws.headers.get(&#x27;origin&#x27;)
+if origin not in ALLOWED: await ws.close(code=1008)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q176</span>
+          <span class="q-title">What is the difference between WebSockets and SSE?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">WebSockets are full-duplex (two-way); SSE is one-way (server-to-client over standard HTTP) and supports automatic browser reconnection.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Use SSE for live feeds/notifications, WebSockets for chat/games</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q177</span>
+          <span class="q-title">How do you implement WebSocket heartbeat/ping-pong?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Periodically send a ping message or check client timeouts using `asyncio.wait_for()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>data = await asyncio.wait_for(ws.receive_text(), timeout=30)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q178</span>
+          <span class="q-title">Can you run periodic cron-like tasks inside FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Possible via `asyncio.create_task` in `lifespan`, though external schedulers (APScheduler, Celery Beat, K8s CronJob) are better for multi-worker deployments.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Avoid running duplicate schedulers across multiple Uvicorn workers</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q179</span>
+          <span class="q-title">How do you stream LLM tokens from FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yield each token from an async generator wrapped in `StreamingResponse` (SSE format).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>return StreamingResponse(stream_tokens(prompt), media_type=&#x27;text/event-stream&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q180</span>
+          <span class="q-title">How do you handle client disconnect during an SSE stream?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Check `await request.is_disconnected()` inside the generator loop.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>if await request.is_disconnected(): break</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-10" data-cat="topic-10">
+  <span class="eyebrow">Topic 10</span>
+  <h2>Testing &amp; Quality</h2>
+  <p>20 interview questions and answers with runnable Python examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q181</span>
+          <span class="q-title">How do you write a basic test for a FastAPI app?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `TestClient` from `fastapi.testclient` (powered by `httpx`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from fastapi.testclient import TestClient
+client = TestClient(app)
+def test_root():
+    r = client.get(&#x27;/&#x27;)
+    assert r.status_code == 200</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q182</span>
+          <span class="q-title">How do you test async endpoints with `pytest` and `httpx`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `httpx.AsyncClient` with `ASGITransport(app=app)`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>from httpx import AsyncClient, ASGITransport
+async def test_async():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=&#x27;http://test&#x27;) as ac:
+        r = await ac.get(&#x27;/&#x27;)
+        assert r.status_code == 200</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q183</span>
+          <span class="q-title">How do you trigger `lifespan` events during tests?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `TestClient(app)` as a context manager (`with TestClient(app) as client:`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>with TestClient(app) as client:
+    r = client.get(&#x27;/health&#x27;)
+    assert r.status_code == 200</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q184</span>
+          <span class="q-title">How do you mock a dependency in pytest?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `app.dependency_overrides[dep] = mock_dep`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>app.dependency_overrides[get_current_user] = lambda: User(id=1, name=&#x27;Test&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q185</span>
+          <span class="q-title">How do you test file uploads?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass the `files` argument to `client.post()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.post(&#x27;/upload/&#x27;, files={&#x27;file&#x27;: (&#x27;a.txt&#x27;, b&#x27;hello&#x27;, &#x27;text/plain&#x27;)})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q186</span>
+          <span class="q-title">How do you test authenticated endpoints?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `headers={&#x27;Authorization&#x27;: f&#x27;Bearer {token}&#x27;}` to the client call.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.get(&#x27;/me&#x27;, headers={&#x27;Authorization&#x27;: &#x27;Bearer testtoken&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q187</span>
+          <span class="q-title">How do you test form data endpoints?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `data={&#x27;username&#x27;: &#x27;a&#x27;, &#x27;password&#x27;: &#x27;b&#x27;}` to `client.post()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.post(&#x27;/token&#x27;, data={&#x27;username&#x27;: &#x27;bob&#x27;, &#x27;password&#x27;: &#x27;pw&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q188</span>
+          <span class="q-title">How do you test query parameters?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `params={&#x27;limit&#x27;: 5, &#x27;skip&#x27;: 0}` to `client.get()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.get(&#x27;/items/&#x27;, params={&#x27;limit&#x27;: 5})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q189</span>
+          <span class="q-title">How do you test error responses (e.g., 404 or 422)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Call the route with invalid/missing data and assert the status code and JSON detail.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.get(&#x27;/items/9999&#x27;)
+assert r.status_code == 404</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q190</span>
+          <span class="q-title">How do you isolate database state between tests?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use an in-memory SQLite DB or wrap each test in a transaction that rolls back after the test.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>TEST_DB = &#x27;sqlite:///:memory:&#x27;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q191</span>
+          <span class="q-title">How do you run pytest with coverage?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Install `pytest-cov` and run with `--cov`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>pytest --cov=app --cov-report=term-missing</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q192</span>
+          <span class="q-title">How do you mock external HTTP calls in FastAPI tests?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `respx` (for `httpx`) or `unittest.mock.patch`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># @patch(&#x27;app.services.external_api&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q193</span>
+          <span class="q-title">How do you test `BackgroundTasks`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">With `TestClient`, background tasks execute synchronously before the client call returns, so you can assert side effects directly.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># Check DB/mock call immediately after client.post(&#x27;/notify&#x27;)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q194</span>
+          <span class="q-title">How do you validate OpenAPI schema generation?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Request `GET /openapi.json` and assert status 200 and expected paths.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>schema = client.get(&#x27;/openapi.json&#x27;).json()
+assert &#x27;/items/&#x27; in schema[&#x27;paths&#x27;]</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q195</span>
+          <span class="q-title">What is `pytest` fixture scoping?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Controls how often a fixture runs (`function`, `class`, `module`, `session`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>@pytest.fixture(scope=&#x27;module&#x27;)
+def client():
+    with TestClient(app) as c: yield c</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q196</span>
+          <span class="q-title">How do you test cookies in FastAPI?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `cookies={&#x27;session&#x27;: &#x27;abc&#x27;}` to `client.get()`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.get(&#x27;/me&#x27;, cookies={&#x27;session&#x27;: &#x27;abc&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q197</span>
+          <span class="q-title">How do you test custom headers?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass `headers={&#x27;X-Token&#x27;: &#x27;123&#x27;}`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>r = client.get(&#x27;/data&#x27;, headers={&#x27;X-Token&#x27;: &#x27;123&#x27;})</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q198</span>
+          <span class="q-title">How do you enforce static type checking on FastAPI code?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Run `mypy` or `pyright` in CI.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>mypy app/</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q199</span>
+          <span class="q-title">How do you lint and format FastAPI projects quickly?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `ruff` for both linting and formatting.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>ruff check . &amp;&amp; ruff format .</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q200</span>
+          <span class="q-title">How do you do load testing on a FastAPI app?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use tools like `locust`, `k6`, or `wrk`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># k6 run loadtest.js</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+
+        <div class="panel">
+          <h2>Practical preparation checklist</h2>
+          <ul>
+            <li>Explain ASGI, Pydantic validation, and dependency injection without reading notes.</li>
+            <li>Build a CRUD REST API with SQLAlchemy, Alembic migrations, and proper response models.</li>
+            <li>Implement OAuth2 + JWT authentication with protected routes and role-based access.</li>
+            <li>Write automated tests using <code>TestClient</code> and <code>app.dependency_overrides</code>.</li>
+            <li>Practise explaining async vs sync route performance aloud for interviews.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="aside-sticky">
+          <div class="panel">
+            <h2>Learning levels</h2>
+            <div class="topic-list">
+              <a class="topic-link" href="#topic-1">Beginner (Q001–Q060) <span>→</span></a>
+              <a class="topic-link" href="#topic-4">Intermediate (Q061–Q140) <span>→</span></a>
+              <a class="topic-link" href="#topic-8">Advanced (Q141–Q200) <span>→</span></a>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Tip</strong><br>
+            For each topic, learn the concept, write a small example, then explain when you would use it in a real project.
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h3>Next step</h3>
+            <p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
+    <p>Learn continuously. Practice consistently. Grow professionally.</p>
+    <p>© 2027 TechPrep. Learning resources for developers.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+<script>
+  const items = Array.from(document.querySelectorAll('.qa-item'));
+  const sections = Array.from(document.querySelectorAll('.qa-section'));
+  const searchInput = document.getElementById('qaSearch');
+  const statsEl = document.getElementById('qaStats');
+
+  items.forEach(item => {
+    const btn = item.querySelector('.qa-toggle');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = prev, 1200);
+      });
+    });
+  });
+
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    items.forEach(item => {
+      if (!item.classList.contains('hidden')) {
+        item.classList.add('open');
+        item.querySelector('.qa-toggle').setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    items.forEach(item => {
+      item.classList.remove('open');
+      item.querySelector('.qa-toggle').setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    sections.forEach(sec => {
+      let secCount = 0;
+      sec.querySelectorAll('.qa-item').forEach(item => {
+        const match = !q || item.innerText.toLowerCase().includes(q);
+        item.classList.toggle('hidden', !match);
+        if (match) {
+          visible++;
+          secCount++;
+        }
+      });
+      sec.classList.toggle('hidden', secCount === 0);
+    });
+    statsEl.textContent = `Showing ${visible} of ${items.length} questions`;
+  });
+</script>
+</body>
+</html>

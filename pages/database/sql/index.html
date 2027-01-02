@@ -1,4 +1,147 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SQL Learning | TechPrep</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/css/main.css"><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Learning &amp; 200 Q&amp;A | TechPrep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .qa-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .qa-search {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .qa-search:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .qa-stats {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .qa-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .qa-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .qa-toggle:hover {
+      background: #f8fafc;
+    }
+    .q-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .q-title {
+      flex: 1;
+    }
+    .q-icon {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #64748b;
+      transition: transform 0.15s ease;
+    }
+    .qa-item.open .q-icon {
+      transform: rotate(45deg);
+      color: #1d4ed8;
+    }
+    .qa-content {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .qa-item.open .qa-content {
+      display: block;
+    }
+    .qa-answer {
+      margin: 12px 0;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .code-block {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .aside-sticky {
+      position: sticky;
+      top: 90px;
+    }
+  </style>
+</head>
+<body>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
@@ -12,15 +155,3052 @@
     <button class="menu-button" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
   </div>
 </header>
-<main><section class="hero"><div class="container"><div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Database Management</a> / SQL</div><span class="eyebrow">Learning & interview guide</span><h1>SQL</h1><p>Queries, joins, grouping, subqueries, window functions and query optimization.</p><div class="hero-actions"><a class="btn" href="#study-plan">Start learning →</a><a class="btn btn-outline" href="#interview-questions">Interview questions</a></div></div></section>
-<section class="section" id="study-plan"><div class="container content-layout"><div>
-<div class="panel"><span class="eyebrow">Study plan</span><h2>What you should learn</h2><p>Follow these topics in order. Add your own notes and practical exercises as you progress.</p><div class="topic-list" style="margin-top:18px"><a class="topic-link" href="#topic-1"><span>01. Fundamentals and terminology</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Core concepts and architecture</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Common operations and practical examples</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Error handling and troubleshooting</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Security, performance and best practices</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. Frequently asked interview questions</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. Scenario-based questions and real-world use cases</span><span>→</span></a></div></div>
-<div class="panel" id="interview-questions"><span class="eyebrow">Interview preparation</span><h2>Starter interview questions</h2><p>Use these prompts to practise explaining concepts in your own words.</p><ul><li>What is SQL, and where is it used?</li><li>Explain the core architecture or working principles of SQL.</li><li>What are the most important best practices when working with SQL?</li><li>How would you troubleshoot a common issue in SQL?</li><li>Describe a practical project or real-world scenario where you used SQL.</li></ul></div>
-<div class="panel"><h2>Practical preparation checklist</h2><ul><li>Explain the fundamentals without reading notes.</li><li>Complete at least one hands-on exercise.</li><li>Prepare one real-world example from a project.</li><li>Revise common errors and troubleshooting steps.</li><li>Practise answering questions aloud.</li></ul></div>
-</div><aside><div class="panel"><h2>Learning levels</h2><div class="topic-list"><a class="topic-link" href="#topic-1">Beginner <span>→</span></a><a class="topic-link" href="#topic-3">Intermediate <span>→</span></a><a class="topic-link" href="#topic-5">Advanced <span>→</span></a></div></div><div class="callout"><strong>Tip</strong><br>For each topic, learn the concept, write a small example, then explain when you would use it in a real project.</div><div class="panel" style="margin-top:18px"><h3>Next step</h3><p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p></div></aside>
-</div></section></main>
-<footer class="site-footer"><div class="container">
-  <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-  <p>Learn continuously. Practice consistently. Grow professionally.</p>
-  <p>© 2027 TechPrep. Learning resources for developers.</p>
-</div></footer><script src="../../../assets/js/main.js"></script></body></html>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Backend Development</a> / SQL</div>
+      <span class="eyebrow">Learning &amp; interview guide</span>
+      <h1>SQL</h1>
+      <p>200 structured SQL interview questions, clear answers, and practical query examples covering SELECT, joins, CTEs, window functions, indexing, transactions, and query optimization.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#study-plan">Start learning →</a>
+        <a class="btn btn-outline" href="#topic-1">Browse 200 Q&amp;A</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="study-plan">
+    <div class="container content-layout">
+      <div>
+        <div class="panel">
+          <span class="eyebrow">Study plan</span>
+          <h2>What you should learn</h2>
+          <p>Follow these 10 topics in order. Each section includes 20 questions and answers with SQL examples.</p>
+          <div class="qa-toolbar">
+            <input type="search" id="qaSearch" class="qa-search" placeholder="Search 200 SQL questions, answers, or code (e.g. JOIN, CTE, RANK, INDEX)...">
+            <button type="button" class="btn btn-outline" id="expandAllBtn">Expand all</button>
+            <button type="button" class="btn btn-outline" id="collapseAllBtn">Collapse all</button>
+          </div>
+          <div class="qa-stats" id="qaStats">Showing 200 of 200 questions</div>
+          <div class="topic-list" style="margin-top:18px">
+            <a class="topic-link" href="#topic-1"><span>01. Fundamentals &amp; SELECT Queries (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Filtering, Sorting &amp; Operators (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Aggregations &amp; GROUP BY (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Joins &amp; Set Operations (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Subqueries &amp; CTEs (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. DML: INSERT, UPDATE, DELETE &amp; MERGE (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. DDL: Tables, Constraints &amp; Keys (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-8"><span>08. Window Functions &amp; Analytics (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-9"><span>09. Indexes, Views, Triggers &amp; Stored Procedures (20 Q&amp;A)</span><span>→</span></a><a class="topic-link" href="#topic-10"><span>10. Transactions, Performance &amp; Security (20 Q&amp;A)</span><span>→</span></a>
+          </div>
+        </div>
+
+        
+<div class="panel qa-section" id="topic-1" data-cat="topic-1">
+  <span class="eyebrow">Topic 01</span>
+  <h2>Fundamentals &amp; SELECT Queries</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q001</span>
+          <span class="q-title">What is SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">SQL (Structured Query Language) is the standard language for managing and querying relational databases.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q002</span>
+          <span class="q-title">How do you retrieve specific columns from a table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">List the desired column names separated by commas after SELECT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT id, name, email FROM users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q003</span>
+          <span class="q-title">How do you eliminate duplicate rows from query results?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the DISTINCT keyword after SELECT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT DISTINCT country FROM customers;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q004</span>
+          <span class="q-title">How do you rename a column in the output?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the AS keyword to create a column alias.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT first_name AS fname, salary AS annual_pay FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q005</span>
+          <span class="q-title">How do you limit the number of rows returned (MySQL/PostgreSQL)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the LIMIT clause at the end of the query.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM products LIMIT 10;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q006</span>
+          <span class="q-title">How do you skip rows for pagination?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Combine LIMIT with OFFSET.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM products ORDER BY id LIMIT 10 OFFSET 20;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q007</span>
+          <span class="q-title">How do you limit rows in SQL Server?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use TOP after SELECT (or OFFSET ... FETCH).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT TOP 10 * FROM products ORDER BY id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q008</span>
+          <span class="q-title">What is the difference between SQL and a DBMS?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">SQL is the query language; a DBMS (PostgreSQL, MySQL, Oracle) is the software that stores and manages the data.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- DBMS executes SQL queries
+SELECT version();</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q009</span>
+          <span class="q-title">What are the main sub-languages of SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">DDL (Data Definition), DML (Data Manipulation), DCL (Data Control), TCL (Transaction Control), and DQL (Data Query).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- DDL: CREATE, ALTER, DROP
+-- DML: INSERT, UPDATE, DELETE
+-- DQL: SELECT</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q010</span>
+          <span class="q-title">How do you write single-line and multi-line comments in SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use `--` for single-line comments and `/* ... */` for multi-line comments.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Single line comment
+/* Multi-line
+   comment */
+SELECT 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q011</span>
+          <span class="q-title">What is a NULL value in SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">NULL represents missing, unknown, or inapplicable data—it is not zero or an empty string.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE phone IS NULL;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q012</span>
+          <span class="q-title">How do you replace NULL values in query output?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use COALESCE() to return the first non-NULL value.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, COALESCE(phone, &#x27;N/A&#x27;) AS phone FROM users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q013</span>
+          <span class="q-title">How do you concatenate two strings in standard SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the `||` operator (or `CONCAT()` in MySQL).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT first_name || &#x27; &#x27; || last_name AS full_name FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q014</span>
+          <span class="q-title">How do you perform arithmetic calculations in a SELECT list?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use standard operators (`+`, `-`, `*`, `/`).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, price * quantity AS total_value FROM order_items;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q015</span>
+          <span class="q-title">What is the logical execution order of a SQL SELECT statement?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">FROM/JOIN -&gt; WHERE -&gt; GROUP BY -&gt; HAVING -&gt; SELECT -&gt; DISTINCT -&gt; ORDER BY -&gt; LIMIT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, COUNT(*) FROM emp WHERE active = 1 GROUP BY dept ORDER BY dept;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q016</span>
+          <span class="q-title">How do you alias a table name?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Place the alias after the table name in the FROM clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, o.total FROM users u JOIN orders o ON u.id = o.user_id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q017</span>
+          <span class="q-title">How do you check the current date and time in SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use CURRENT_DATE, CURRENT_TIMESTAMP, or NOW() depending on the dialect.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT CURRENT_DATE, CURRENT_TIMESTAMP;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q018</span>
+          <span class="q-title">How do you convert a value from one data type to another?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use CAST(expr AS type).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT CAST(&#x27;2027-01-02&#x27; AS DATE), CAST(42 AS VARCHAR(10));</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q019</span>
+          <span class="q-title">What is the difference between CHAR and VARCHAR?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">CHAR is fixed-length (padded with spaces); VARCHAR is variable-length and only uses space needed.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TABLE codes (iso CHAR(2), name VARCHAR(100));</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-1">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q020</span>
+          <span class="q-title">What is SQL&#x27;s CASE expression used for?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">To implement conditional if-then-else logic directly inside queries.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, CASE WHEN score &gt;= 50 THEN &#x27;Pass&#x27; ELSE &#x27;Fail&#x27; END AS result FROM exams;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-2" data-cat="topic-2">
+  <span class="eyebrow">Topic 02</span>
+  <h2>Filtering, Sorting &amp; Operators</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q021</span>
+          <span class="q-title">How do you filter rows based on a condition?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the WHERE clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM employees WHERE salary &gt; 70000;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q022</span>
+          <span class="q-title">How do you combine multiple conditions?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use AND, OR, and parentheses to control precedence.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM emp WHERE dept = &#x27;IT&#x27; AND (salary &gt; 80000 OR years &gt;= 5);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q023</span>
+          <span class="q-title">How do you filter within an inclusive range?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the BETWEEN operator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM orders WHERE order_date BETWEEN &#x27;2026-01-01&#x27; AND &#x27;2026-12-31&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q024</span>
+          <span class="q-title">How do you match against a list of values?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the IN operator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE country IN (&#x27;India&#x27;, &#x27;USA&#x27;, &#x27;UK&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q025</span>
+          <span class="q-title">How do you exclude a list of values?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use NOT IN (be careful of NULLs inside the list).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE status NOT IN (&#x27;banned&#x27;, &#x27;deleted&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q026</span>
+          <span class="q-title">How do you search for string patterns?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use LIKE with `%` (any sequence) and `_` (single character).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM customers WHERE email LIKE &#x27;%@gmail.com&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q027</span>
+          <span class="q-title">How do you perform case-insensitive pattern matching in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ILIKE instead of LIKE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE name ILIKE &#x27;vyank%&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q028</span>
+          <span class="q-title">How do you test for NULL values?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Always use IS NULL or IS NOT NULL—never `= NULL`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM orders WHERE shipped_at IS NOT NULL;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q029</span>
+          <span class="q-title">How do you sort query results?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ORDER BY with ASC (default) or DESC.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, price FROM products ORDER BY price DESC, name ASC;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q030</span>
+          <span class="q-title">How do you control where NULLs appear when sorting?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use NULLS FIRST or NULLS LAST (PostgreSQL/Oracle).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, bonus FROM emp ORDER BY bonus DESC NULLS LAST;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q031</span>
+          <span class="q-title">What is the difference between `!=` and `&lt;&gt;`?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Both mean &#x27;not equal to&#x27;; `&lt;&gt;` is the ANSI SQL standard.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM products WHERE category &lt;&gt; &#x27;Books&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q032</span>
+          <span class="q-title">How do you negate a condition?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the NOT operator.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE NOT active;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q033</span>
+          <span class="q-title">How do you filter using a regular expression in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the `~` operator (or `REGEXP` in MySQL).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE phone ~ &#x27;^[0-9]{10}$&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q034</span>
+          <span class="q-title">How do you escape a literal `%` or `_` in LIKE?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the ESCAPE clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM discounts WHERE note LIKE &#x27;%10\%%&#x27; ESCAPE &#x27;\&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q035</span>
+          <span class="q-title">What is the difference between WHERE and HAVING?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">WHERE filters rows before grouping; HAVING filters groups after GROUP BY.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, COUNT(*) FROM emp WHERE active = 1 GROUP BY dept HAVING COUNT(*) &gt; 5;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q036</span>
+          <span class="q-title">How do you check if two expressions are equal even when both are NULL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use IS NOT DISTINCT FROM (PostgreSQL/ANSI).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM t WHERE a IS NOT DISTINCT FROM b;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q037</span>
+          <span class="q-title">How do you return the top 5 highest-paid employees?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Sort by salary descending and limit to 5.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q038</span>
+          <span class="q-title">How do you filter by the length of a string?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use LENGTH() (or LEN() in SQL Server).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT username FROM users WHERE LENGTH(username) &gt;= 6;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q039</span>
+          <span class="q-title">How do you trim leading and trailing whitespace?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use TRIM(), LTRIM(), or RTRIM().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users WHERE TRIM(email) = &#x27;a@b.com&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-2">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q040</span>
+          <span class="q-title">How do you filter rows by year or month of a date?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use EXTRACT() in standard SQL / PostgreSQL.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM orders WHERE EXTRACT(YEAR FROM created_at) = 2026;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-3" data-cat="topic-3">
+  <span class="eyebrow">Topic 03</span>
+  <h2>Aggregations &amp; GROUP BY</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q041</span>
+          <span class="q-title">What are the 5 core SQL aggregate functions?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">COUNT(), SUM(), AVG(), MIN(), and MAX().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT COUNT(*), SUM(amount), AVG(amount), MIN(amount), MAX(amount) FROM orders;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q042</span>
+          <span class="q-title">What is the difference between COUNT(*) and COUNT(column)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">COUNT(*) counts all rows; COUNT(column) counts only non-NULL values in that column.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT COUNT(*) AS total_rows, COUNT(phone) AS with_phone FROM users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q043</span>
+          <span class="q-title">How do you count distinct values in a column?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use COUNT(DISTINCT column).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT COUNT(DISTINCT user_id) AS unique_buyers FROM orders;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q044</span>
+          <span class="q-title">How do you group rows to compute per-category metrics?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use GROUP BY with the non-aggregated columns.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT department, AVG(salary) AS avg_sal FROM employees GROUP BY department;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q045</span>
+          <span class="q-title">How do you filter grouped results?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the HAVING clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT user_id, COUNT(*) AS orders FROM orders GROUP BY user_id HAVING COUNT(*) &gt;= 3;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q046</span>
+          <span class="q-title">Can you group by multiple columns?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, list them separated by commas.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT country, city, COUNT(*) FROM customers GROUP BY country, city;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q047</span>
+          <span class="q-title">Why does SQL reject a non-aggregated column in SELECT not in GROUP BY?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Because each output row represents a group, so SQL wouldn&#x27;t know which single row&#x27;s value to display.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, MAX(salary) FROM emp GROUP BY dept; -- valid</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q048</span>
+          <span class="q-title">How do you handle NULLs in AVG()?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">AVG() ignores NULL values; use COALESCE(col, 0) if NULLs should count as zero.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT AVG(COALESCE(bonus, 0)) FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q049</span>
+          <span class="q-title">How do you perform conditional aggregation?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Put a CASE expression inside SUM() or COUNT().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT SUM(CASE WHEN status = &#x27;paid&#x27; THEN amount ELSE 0 END) AS paid_total FROM orders;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q050</span>
+          <span class="q-title">What is FILTER (WHERE ...) in PostgreSQL aggregates?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A cleaner alternative to CASE inside aggregate functions.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT COUNT(*) FILTER (WHERE status = &#x27;paid&#x27;) AS paid_count FROM orders;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q051</span>
+          <span class="q-title">How do you concatenate strings across a group?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use STRING_AGG() (PostgreSQL/SQL Server) or GROUP_CONCAT() (MySQL).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, STRING_AGG(name, &#x27;, &#x27;) FROM employees GROUP BY dept;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q052</span>
+          <span class="q-title">How do you generate subtotals and grand totals?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use GROUP BY ROLLUP().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, role, SUM(salary) FROM emp GROUP BY ROLLUP(dept, role);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q053</span>
+          <span class="q-title">What does GROUP BY CUBE do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Generates subtotals for every possible combination of the grouped columns.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT region, category, SUM(sales) FROM sales GROUP BY CUBE(region, category);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q054</span>
+          <span class="q-title">What are GROUPING SETS?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Allows you to define multiple custom GROUP BY clauses in a single query.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, role, SUM(sal) FROM emp GROUP BY GROUPING SETS ((dept), (role), ());</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q055</span>
+          <span class="q-title">How do you find duplicate values in a column?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Group by the column and filter with HAVING COUNT(*) &gt; 1.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) &gt; 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q056</span>
+          <span class="q-title">How do you calculate the total revenue per month?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Group by the truncated month date using DATE_TRUNC().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT DATE_TRUNC(&#x27;month&#x27;, order_date) AS m, SUM(total) FROM orders GROUP BY 1 ORDER BY 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q057</span>
+          <span class="q-title">How do you compute a percentage of the total using aggregates?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Divide the group sum by a scalar subquery or window SUM().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, SUM(sal) * 100.0 / (SELECT SUM(sal) FROM emp) AS pct FROM emp GROUP BY dept;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q058</span>
+          <span class="q-title">How do you find the maximum salary in each department?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Group by department and use MAX(salary).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept_id, MAX(salary) FROM employees GROUP BY dept_id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q059</span>
+          <span class="q-title">What is the difference between SUM() and COUNT()?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">SUM() adds numeric values; COUNT() counts the number of rows or non-NULL items.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT COUNT(id), SUM(amount) FROM invoices;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-3">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q060</span>
+          <span class="q-title">How do you round an averaged value to 2 decimal places?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Wrap AVG() inside ROUND(value, 2).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT ROUND(AVG(price), 2) AS avg_price FROM products;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-4" data-cat="topic-4">
+  <span class="eyebrow">Topic 04</span>
+  <h2>Joins &amp; Set Operations</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q061</span>
+          <span class="q-title">What is an INNER JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns only rows that have matching values in both tables.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, o.total FROM users u INNER JOIN orders o ON u.id = o.user_id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q062</span>
+          <span class="q-title">What is a LEFT JOIN (LEFT OUTER JOIN)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns all rows from the left table and matched rows from the right (NULL if no match).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, o.id FROM users u LEFT JOIN orders o ON u.id = o.user_id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q063</span>
+          <span class="q-title">What is a RIGHT JOIN (RIGHT OUTER JOIN)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns all rows from the right table and matched rows from the left (NULL if no match).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, o.id FROM users u RIGHT JOIN orders o ON u.id = o.user_id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q064</span>
+          <span class="q-title">What is a FULL OUTER JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns all rows when there is a match in either table, filling unmatched sides with NULL.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT a.id, b.id FROM a FULL OUTER JOIN b ON a.id = b.id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q065</span>
+          <span class="q-title">What is a CROSS JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Produces a Cartesian product—every row of the first table paired with every row of the second.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT s.size, c.color FROM sizes s CROSS JOIN colors c;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q066</span>
+          <span class="q-title">What is a SELF JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Joining a table to itself using different aliases (e.g., employee and manager).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT e.name AS emp, m.name AS mgr FROM emp e LEFT JOIN emp m ON e.manager_id = m.id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q067</span>
+          <span class="q-title">How do you find rows in Table A that have NO match in Table B?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use a LEFT JOIN and filter WHERE b.id IS NULL (anti-join).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.* FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.id IS NULL;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q068</span>
+          <span class="q-title">What is the difference between ON and WHERE in a LEFT JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">ON controls join matching (keeping unmatched left rows); WHERE filters the final result (turning it into an inner join if filtering right table columns).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, o.total FROM users u LEFT JOIN orders o ON u.id = o.user_id AND o.status = &#x27;paid&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q069</span>
+          <span class="q-title">What is a NATURAL JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Automatically joins tables on all columns with the same name (avoid in production due to fragility).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM employees NATURAL JOIN departments;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q070</span>
+          <span class="q-title">What does the USING clause do in a join?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Shorthand for joining on columns with identical names in both tables.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM orders JOIN users USING (user_id);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q071</span>
+          <span class="q-title">How do you join three or more tables?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Chain multiple JOIN clauses together.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, p.title, oi.qty FROM users u JOIN orders o ON u.id = o.user_id JOIN order_items oi ON o.id = oi.order_id JOIN products p ON oi.product_id = p.id;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q072</span>
+          <span class="q-title">What is UNION?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Combines result sets of two SELECT queries and removes duplicate rows.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT email FROM customers UNION SELECT email FROM leads;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q073</span>
+          <span class="q-title">What is the difference between UNION and UNION ALL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">UNION deduplicates (slower, sorts/hashes); UNION ALL keeps all duplicates and is faster.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT city FROM branch_a UNION ALL SELECT city FROM branch_b;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q074</span>
+          <span class="q-title">What is INTERSECT?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns only rows that appear in both SELECT result sets.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT user_id FROM web_users INTERSECT SELECT user_id FROM mobile_users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q075</span>
+          <span class="q-title">What is EXCEPT (or MINUS in Oracle)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns rows from the first query that do not appear in the second.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT id FROM all_users EXCEPT SELECT user_id FROM banned_users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q076</span>
+          <span class="q-title">What are the requirements for set operations (UNION/INTERSECT/EXCEPT)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Both queries must have the same number of columns with compatible data types.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT id, name FROM a UNION ALL SELECT id, name FROM b;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q077</span>
+          <span class="q-title">What is a non-equi join?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A join whose condition uses operators other than `=`, such as `&lt;`, `&gt;`, or `BETWEEN`.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT e.name, g.grade FROM employees e JOIN sal_grades g ON e.salary BETWEEN g.min_sal AND g.max_sal;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q078</span>
+          <span class="q-title">What is a semi-join?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Returns rows from the left table where at least one match exists in the right table, without duplicating left rows (usually written with EXISTS).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.* FROM users u WHERE EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q079</span>
+          <span class="q-title">How do you join on multiple columns?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Combine conditions with AND in the ON clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM a JOIN b ON a.col1 = b.col1 AND a.col2 = b.col2;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-4">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q080</span>
+          <span class="q-title">What causes accidental duplicate rows in a JOIN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Joining a one-to-many or many-to-many relationship without proper keys or aggregation.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Pre-aggregate the &#x27;many&#x27; side before joining
+SELECT * FROM users u JOIN (SELECT user_id, COUNT(*) cnt FROM orders GROUP BY user_id) o ON u.id = o.user_id;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-5" data-cat="topic-5">
+  <span class="eyebrow">Topic 05</span>
+  <h2>Subqueries &amp; CTEs</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q081</span>
+          <span class="q-title">What is a subquery?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A query nested inside another SQL statement (SELECT, INSERT, UPDATE, DELETE).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name FROM employees WHERE salary &gt; (SELECT AVG(salary) FROM employees);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q082</span>
+          <span class="q-title">What is a scalar subquery?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A subquery that returns exactly one row and one column.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, (SELECT MAX(salary) FROM emp) AS top_sal FROM emp;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q083</span>
+          <span class="q-title">What is a correlated subquery?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A subquery that references a column from the outer query and runs once per outer row.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT e.name FROM emp e WHERE e.salary &gt; (SELECT AVG(salary) FROM emp WHERE dept_id = e.dept_id);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q084</span>
+          <span class="q-title">What is a Common Table Expression (CTE)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A temporary named result set defined with WITH that improves readability and modularity.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH active_users AS (SELECT * FROM users WHERE active = 1)
+SELECT * FROM active_users WHERE country = &#x27;India&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q085</span>
+          <span class="q-title">How do you define multiple CTEs in one query?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Separate them with commas after a single WITH keyword.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH a AS (SELECT 1 AS x), b AS (SELECT x + 1 AS y FROM a)
+SELECT * FROM b;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q086</span>
+          <span class="q-title">What is a recursive CTE?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A CTE that references itself to traverse hierarchical or graph data (e.g., org charts, trees).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH RECURSIVE nums AS (
+  SELECT 1 AS n
+  UNION ALL
+  SELECT n + 1 FROM nums WHERE n &lt; 5
+) SELECT * FROM nums;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q087</span>
+          <span class="q-title">What is the difference between a CTE and a subquery?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">CTEs are named, reusable within the query, support recursion, and are generally easier to read and maintain.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH totals AS (SELECT user_id, SUM(amount) s FROM orders GROUP BY user_id)
+SELECT * FROM totals WHERE s &gt; 1000;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q088</span>
+          <span class="q-title">What is EXISTS vs IN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">EXISTS stops scanning as soon as a match is found and handles NULLs safely; IN compares values directly and can break with NOT IN + NULL.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name FROM users u WHERE EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q089</span>
+          <span class="q-title">What is a derived table (inline view)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A subquery used inside the FROM clause with an alias.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT AVG(cnt) FROM (SELECT user_id, COUNT(*) cnt FROM orders GROUP BY user_id) sub;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q090</span>
+          <span class="q-title">How do you find the 2nd highest salary using a subquery?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Select the maximum salary that is strictly less than the overall maximum.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q091</span>
+          <span class="q-title">What does the ANY (or SOME) operator do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">True if the comparison holds for at least one value returned by the subquery.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name FROM emp WHERE salary &gt; ANY (SELECT salary FROM emp WHERE dept = &#x27;Sales&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q092</span>
+          <span class="q-title">What does the ALL operator do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">True only if the comparison holds for every value returned by the subquery.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name FROM emp WHERE salary &gt; ALL (SELECT salary FROM emp WHERE dept = &#x27;Sales&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q093</span>
+          <span class="q-title">What is a LATERAL join?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A subquery in FROM that can reference columns from preceding tables in the same FROM clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT u.name, latest.total FROM users u CROSS JOIN LATERAL (SELECT total FROM orders o WHERE o.user_id = u.id ORDER BY created_at DESC LIMIT 1) latest;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q094</span>
+          <span class="q-title">Can you use a CTE with INSERT, UPDATE, or DELETE?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, in PostgreSQL and SQL Server you can even use RETURNING inside data-modifying CTEs.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH deleted AS (DELETE FROM logs WHERE created_at &lt; &#x27;2025-01-01&#x27; RETURNING *)
+INSERT INTO logs_archive SELECT * FROM deleted;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q095</span>
+          <span class="q-title">How do you avoid infinite loops in a recursive CTE?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Include a clear termination condition (e.g., depth limit or WHERE n &lt; 100).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WHERE depth &lt; 10</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q096</span>
+          <span class="q-title">What is the difference between CTE and a Temporary Table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A CTE exists only for a single query; a temp table persists for the session and can have indexes.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TEMP TABLE tmp_orders AS SELECT * FROM orders WHERE status = &#x27;open&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q097</span>
+          <span class="q-title">When is NOT EXISTS preferred over NOT IN?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Whenever the subquery column might contain NULL values.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM users u WHERE NOT EXISTS (SELECT 1 FROM banned b WHERE b.user_id = u.id);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q098</span>
+          <span class="q-title">How do you use a subquery inside a HAVING clause?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Compare the group aggregate against another subquery.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept_id, AVG(salary) FROM emp GROUP BY dept_id HAVING AVG(salary) &gt; (SELECT AVG(salary) FROM emp);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q099</span>
+          <span class="q-title">Can you use a CTE inside a VIEW?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, define the WITH block as part of the view&#x27;s SELECT statement.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE VIEW high_spenders AS WITH t AS (SELECT user_id, SUM(total) s FROM orders GROUP BY user_id) SELECT * FROM t WHERE s &gt; 500;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-5">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q100</span>
+          <span class="q-title">What is a materialized CTE in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Forces the CTE to be evaluated once and stored (`AS MATERIALIZED`) instead of inlined.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH big AS MATERIALIZED (SELECT * FROM events WHERE year = 2026) SELECT * FROM big LIMIT 10;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-6" data-cat="topic-6">
+  <span class="eyebrow">Topic 06</span>
+  <h2>DML: INSERT, UPDATE, DELETE &amp; MERGE</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q101</span>
+          <span class="q-title">How do you insert a single row into a table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use INSERT INTO table (cols) VALUES (vals).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO users (name, email) VALUES (&#x27;Vyankatesh&#x27;, &#x27;v@example.com&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q102</span>
+          <span class="q-title">How do you insert multiple rows in a single statement?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pass multiple comma-separated tuples to VALUES.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO tags (name) VALUES (&#x27;python&#x27;), (&#x27;fastapi&#x27;), (&#x27;sql&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q103</span>
+          <span class="q-title">How do you insert rows from another query?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use INSERT INTO ... SELECT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO archive_orders (id, total) SELECT id, total FROM orders WHERE year &lt; 2025;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q104</span>
+          <span class="q-title">How do you update existing rows?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use UPDATE ... SET ... WHERE (always double-check the WHERE clause!).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE employees SET salary = salary * 1.10 WHERE dept = &#x27;Engineering&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q105</span>
+          <span class="q-title">How do you delete specific rows from a table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use DELETE FROM ... WHERE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>DELETE FROM sessions WHERE expires_at &lt; CURRENT_TIMESTAMP;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q106</span>
+          <span class="q-title">What is the difference between DELETE, TRUNCATE, and DROP?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">DELETE removes selected rows (logged, fires triggers); TRUNCATE removes all rows quickly; DROP deletes the entire table structure.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>TRUNCATE TABLE temp_logs;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q107</span>
+          <span class="q-title">How do you return the inserted or updated row immediately (PostgreSQL)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Append the RETURNING clause.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO users (name) VALUES (&#x27;Asha&#x27;) RETURNING id, created_at;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q108</span>
+          <span class="q-title">What is an UPSERT in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Using INSERT ... ON CONFLICT to update instead of failing on duplicate keys.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO settings (key, val) VALUES (&#x27;theme&#x27;, &#x27;dark&#x27;)
+ON CONFLICT (key) DO UPDATE SET val = EXCLUDED.val;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q109</span>
+          <span class="q-title">What is an UPSERT in MySQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Using INSERT ... ON DUPLICATE KEY UPDATE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO counters (id, n) VALUES (1, 1) ON DUPLICATE KEY UPDATE n = n + 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q110</span>
+          <span class="q-title">What does the MERGE statement do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Synchronizes a target table with a source table by inserting, updating, or deleting in one atomic statement.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>MERGE INTO target t USING source s ON t.id = s.id
+WHEN MATCHED THEN UPDATE SET t.val = s.val
+WHEN NOT MATCHED THEN INSERT (id, val) VALUES (s.id, s.val);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q111</span>
+          <span class="q-title">How do you update a table using data from another table (PostgreSQL)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use UPDATE ... SET ... FROM ... WHERE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE orders o SET status = &#x27;vip&#x27; FROM users u WHERE o.user_id = u.id AND u.tier = &#x27;gold&#x27;;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q112</span>
+          <span class="q-title">How do you copy a table structure and data quickly?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use CREATE TABLE ... AS SELECT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TABLE users_backup AS SELECT * FROM users;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q113</span>
+          <span class="q-title">How do you copy only the structure of a table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use WHERE 1 = 0 with CREATE TABLE ... AS SELECT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TABLE users_empty AS SELECT * FROM users WHERE 1 = 0;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q114</span>
+          <span class="q-title">How do you safely test a DELETE or UPDATE before running it?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Run it as a SELECT first, or wrap it in a transaction and verify row counts before COMMIT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>BEGIN;
+DELETE FROM orders WHERE status = &#x27;draft&#x27;;
+-- verify then COMMIT or ROLLBACK;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q115</span>
+          <span class="q-title">How do you ignore duplicate insert errors in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ON CONFLICT DO NOTHING.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>INSERT INTO subscribers (email) VALUES (&#x27;a@b.com&#x27;) ON CONFLICT DO NOTHING;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q116</span>
+          <span class="q-title">What happens if you run UPDATE without a WHERE clause?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Every single row in the table is updated.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE users SET active = true; -- updates ALL rows!</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q117</span>
+          <span class="q-title">What is a soft delete?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Marking a row as deleted with a timestamp/flag instead of physically removing it.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE users SET deleted_at = CURRENT_TIMESTAMP WHERE id = 42;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q118</span>
+          <span class="q-title">How do you reset an auto-increment/serial sequence after TRUNCATE (PostgreSQL)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use TRUNCATE ... RESTART IDENTITY.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>TRUNCATE TABLE orders RESTART IDENTITY CASCADE;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q119</span>
+          <span class="q-title">How do you update multiple columns at once?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">List column = value pairs separated by commas in SET.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE products SET price = 499, updated_at = CURRENT_TIMESTAMP WHERE id = 5;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-6">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q120</span>
+          <span class="q-title">How do you bulk-delete duplicates while keeping one row?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use a CTE with ROW_NUMBER() and delete rows where rn &gt; 1.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>DELETE FROM users WHERE id IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) rn FROM users) t WHERE rn &gt; 1);</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-7" data-cat="topic-7">
+  <span class="eyebrow">Topic 07</span>
+  <h2>DDL: Tables, Constraints &amp; Keys</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q121</span>
+          <span class="q-title">How do you create a new table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use CREATE TABLE with column names, data types, and constraints.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL
+);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q122</span>
+          <span class="q-title">What is a PRIMARY KEY?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A unique identifier for each row in a table; it is implicitly UNIQUE and NOT NULL.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>id INT PRIMARY KEY</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q123</span>
+          <span class="q-title">What is a FOREIGN KEY?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A column that references the PRIMARY KEY of another table to enforce referential integrity.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>user_id INT REFERENCES users(id) ON DELETE CASCADE</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q124</span>
+          <span class="q-title">What is a UNIQUE constraint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Ensures all values in a column (or group of columns) are distinct.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>email VARCHAR(255) UNIQUE</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q125</span>
+          <span class="q-title">What is a CHECK constraint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Validates that column values satisfy a boolean condition.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>price NUMERIC(10,2) CHECK (price &gt;= 0)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q126</span>
+          <span class="q-title">What is a DEFAULT constraint?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Assigns a default value when none is provided during INSERT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q127</span>
+          <span class="q-title">What is a composite primary key?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A primary key formed by combining two or more columns.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>PRIMARY KEY (order_id, product_id)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q128</span>
+          <span class="q-title">How do you add a new column to an existing table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ALTER TABLE ... ADD COLUMN.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>ALTER TABLE users ADD COLUMN phone VARCHAR(20);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q129</span>
+          <span class="q-title">How do you drop a column from a table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ALTER TABLE ... DROP COLUMN.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>ALTER TABLE users DROP COLUMN phone;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q130</span>
+          <span class="q-title">How do you rename a table or column?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ALTER TABLE ... RENAME TO / RENAME COLUMN.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>ALTER TABLE users RENAME COLUMN name TO full_name;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q131</span>
+          <span class="q-title">What does ON DELETE CASCADE do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Automatically deletes child rows when the referenced parent row is deleted.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q132</span>
+          <span class="q-title">What does ON DELETE SET NULL do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Sets the foreign key column in child rows to NULL when the parent row is deleted.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>FOREIGN KEY (dept_id) REFERENCES depts(id) ON DELETE SET NULL</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q133</span>
+          <span class="q-title">What is a surrogate key vs natural key?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A surrogate key is an artificial ID (e.g., SERIAL/UUID); a natural key comes from real-world data (e.g., email/SSN).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>id UUID DEFAULT gen_random_uuid() PRIMARY KEY</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q134</span>
+          <span class="q-title">What is database normalization (1NF, 2NF, 3NF)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Structuring tables to reduce redundancy: 1NF (atomic values), 2NF (no partial dependencies), 3NF (no transitive dependencies).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Separate orders and customers tables for 3NF</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q135</span>
+          <span class="q-title">When is denormalization useful?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">In read-heavy analytics or reporting systems to reduce expensive JOINs.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Storing cached order_count on users table</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q136</span>
+          <span class="q-title">How do you safely drop a table only if it exists?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use DROP TABLE IF EXISTS.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>DROP TABLE IF EXISTS temp_data;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q137</span>
+          <span class="q-title">What is the difference between a schema and a database?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A database is the top-level container; a schema is a namespace inside a database that groups tables, views, and functions.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE SCHEMA analytics;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q138</span>
+          <span class="q-title">What is a GENERATED (computed) column?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A column whose value is automatically computed from other columns.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>total NUMERIC GENERATED ALWAYS AS (qty * price) STORED</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q139</span>
+          <span class="q-title">How do you create an enum type in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use CREATE TYPE ... AS ENUM.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TYPE order_status AS ENUM (&#x27;pending&#x27;, &#x27;paid&#x27;, &#x27;shipped&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-7">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q140</span>
+          <span class="q-title">What is the difference between NOT NULL and a default value?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">NOT NULL forbids NULL values; DEFAULT supplies a value only when the column is omitted on INSERT.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>status VARCHAR(20) NOT NULL DEFAULT &#x27;pending&#x27;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-8" data-cat="topic-8">
+  <span class="eyebrow">Topic 08</span>
+  <h2>Window Functions &amp; Analytics</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q141</span>
+          <span class="q-title">What is a window function in SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Performs a calculation across a set of rows related to the current row without collapsing rows like GROUP BY does.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, salary, AVG(salary) OVER () AS company_avg FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q142</span>
+          <span class="q-title">What is the difference between ROW_NUMBER(), RANK(), and DENSE_RANK()?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">ROW_NUMBER gives unique sequential integers; RANK leaves gaps on ties; DENSE_RANK has no gaps on ties.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, score,
+  ROW_NUMBER() OVER (ORDER BY score DESC) rn,
+  RANK() OVER (ORDER BY score DESC) rnk,
+  DENSE_RANK() OVER (ORDER BY score DESC) drnk
+FROM results;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q143</span>
+          <span class="q-title">What does PARTITION BY do inside OVER()?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Divides the rows into groups so the window function restarts for each group.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT dept, name, salary,
+  RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dept_rank
+FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q144</span>
+          <span class="q-title">How do you get the previous row&#x27;s value?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the LAG() window function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT day, sales, LAG(sales, 1) OVER (ORDER BY day) AS prev_day FROM daily_sales;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q145</span>
+          <span class="q-title">How do you get the next row&#x27;s value?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the LEAD() window function.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT day, sales, LEAD(sales, 1) OVER (ORDER BY day) AS next_day FROM daily_sales;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q146</span>
+          <span class="q-title">How do you calculate a running (cumulative) total?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use SUM() OVER (ORDER BY ...).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT day, amount, SUM(amount) OVER (ORDER BY day) AS running_total FROM ledger;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q147</span>
+          <span class="q-title">How do you calculate a 7-day moving average?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Define a window frame with ROWS BETWEEN 6 PRECEDING AND CURRENT ROW.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT day, val, AVG(val) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS ma7 FROM metrics;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q148</span>
+          <span class="q-title">How do you divide rows into N equal buckets (quartiles)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use NTILE(4).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, salary, NTILE(4) OVER (ORDER BY salary DESC) AS quartile FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q149</span>
+          <span class="q-title">What do FIRST_VALUE() and LAST_VALUE() return?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">The first or last value in the ordered window frame.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, FIRST_VALUE(name) OVER (ORDER BY salary DESC) AS top_earner FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q150</span>
+          <span class="q-title">How do you find the top 2 highest-paid employees per department?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ROW_NUMBER() partitioned by department in a CTE, then filter rn &lt;= 2.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) rn FROM emp)
+SELECT * FROM r WHERE rn &lt;= 2;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q151</span>
+          <span class="q-title">Can you filter directly on a window function in WHERE?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">No—window functions run after WHERE. Wrap the query in a CTE or subquery first.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH ranked AS (SELECT *, RANK() OVER (ORDER BY score DESC) r FROM scores)
+SELECT * FROM ranked WHERE r = 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q152</span>
+          <span class="q-title">What is the difference between ROWS and RANGE in window frames?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">ROWS counts physical rows; RANGE groups rows with the same ORDER BY value together.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SUM(x) OVER (ORDER BY d ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q153</span>
+          <span class="q-title">How do you compute month-over-month (MoM) growth percentage?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Combine LAG() with percentage difference formula.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>WITH m AS (SELECT month, rev, LAG(rev) OVER (ORDER BY month) prev FROM monthly)
+SELECT month, ROUND((rev - prev) * 100.0 / prev, 2) AS mom_pct FROM m;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q154</span>
+          <span class="q-title">What does PERCENT_RANK() calculate?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">The relative rank of a row as a value between 0 and 1.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, salary, PERCENT_RANK() OVER (ORDER BY salary) FROM employees;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q155</span>
+          <span class="q-title">What does CUME_DIST() calculate?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">The cumulative distribution—fraction of rows with value &lt;= current row&#x27;s value.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT score, CUME_DIST() OVER (ORDER BY score) FROM exams;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q156</span>
+          <span class="q-title">How do you reuse a named window definition?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use the WINDOW clause after HAVING.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, SUM(s) OVER w, AVG(s) OVER w FROM emp WINDOW w AS (PARTITION BY dept);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q157</span>
+          <span class="q-title">How do you detect gaps and islands in dates/sequences?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Subtract ROW_NUMBER() from the sequence/date to create a constant grouping key.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT id, id - ROW_NUMBER() OVER (ORDER BY id) AS grp FROM seq;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q158</span>
+          <span class="q-title">How do you compute each employee&#x27;s share of their department&#x27;s salary?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Divide salary by SUM(salary) OVER (PARTITION BY dept).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT name, ROUND(salary * 100.0 / SUM(salary) OVER (PARTITION BY dept), 2) AS share FROM emp;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q159</span>
+          <span class="q-title">What is the default frame when ORDER BY is present in OVER()?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT SUM(x) OVER (ORDER BY y) FROM t;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-8">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q160</span>
+          <span class="q-title">How do you solve &#x27;consecutive days active&#x27; problems?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use LAG()/LEAD() or the gaps-and-islands pattern with ROW_NUMBER().</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT user_id, login_date - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date))::int AS grp FROM logins;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-9" data-cat="topic-9">
+  <span class="eyebrow">Topic 09</span>
+  <h2>Indexes, Views, Triggers &amp; Stored Procedures</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q161</span>
+          <span class="q-title">What is a database index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A data structure (typically a B-tree) that speeds up data retrieval at the cost of extra disk space and slightly slower writes.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_users_email ON users(email);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q162</span>
+          <span class="q-title">What is a clustered vs non-clustered index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Clustered index determines the physical storage order of the table (1 per table); non-clustered stores pointers to the table rows.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_orders_date ON orders(created_at);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q163</span>
+          <span class="q-title">What is a composite (multi-column) index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">An index on two or more columns; column order matters (leftmost prefix rule).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_emp_dept_sal ON employees(dept_id, salary);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q164</span>
+          <span class="q-title">What is a partial (filtered) index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">An index built only on rows matching a WHERE condition, saving space and speeding up targeted queries.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_active_users ON users(email) WHERE active = true;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q165</span>
+          <span class="q-title">What is a covering index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">An index that includes all columns needed by a query so the DB doesn&#x27;t need to hit the main table.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_orders_cov ON orders(user_id) INCLUDE (total, status);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q166</span>
+          <span class="q-title">What is a VIEW?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A virtual table defined by a saved SELECT query; it stores no data itself.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE VIEW active_customers AS SELECT id, name FROM customers WHERE active = true;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q167</span>
+          <span class="q-title">What is a MATERIALIZED VIEW?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A view whose query result is physically stored on disk and refreshed periodically for fast reads.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE MATERIALIZED VIEW daily_stats AS SELECT DATE(created_at) d, COUNT(*) FROM orders GROUP BY 1;
+REFRESH MATERIALIZED VIEW daily_stats;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q168</span>
+          <span class="q-title">What is a database trigger?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A function that automatically executes in response to INSERT, UPDATE, or DELETE events on a table.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TRIGGER trg_updated_at BEFORE UPDATE ON users FOR EACH ROW EXECUTE FUNCTION set_updated_at();</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q169</span>
+          <span class="q-title">What is a stored procedure vs a function?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A function returns a value and can be used inside SELECT; a procedure performs actions (and can manage transactions) via CALL.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CALL archive_old_orders(&#x27;2025-01-01&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q170</span>
+          <span class="q-title">What is a sequence?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A database object that generates unique sequential numbers (used behind SERIAL/IDENTITY).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE SEQUENCE inv_seq START 1000;
+SELECT nextval(&#x27;inv_seq&#x27;);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q171</span>
+          <span class="q-title">When should you NOT add an index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">On very small tables, low-cardinality columns (unless partial), or write-heavy tables where reads are rare.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Too many indexes slow down INSERT/UPDATE/DELETE</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q172</span>
+          <span class="q-title">What is a GIN index in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Generalized Inverted Index—ideal for JSONB, arrays, and full-text search.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_docs_gin ON docs USING GIN(metadata);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q173</span>
+          <span class="q-title">What is a UNIQUE index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Enforces uniqueness on the indexed column(s) while accelerating lookups.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE UNIQUE INDEX idx_users_username ON users(username);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q174</span>
+          <span class="q-title">How do you drop an index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use DROP INDEX IF EXISTS.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>DROP INDEX IF EXISTS idx_users_email;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q175</span>
+          <span class="q-title">What is the leftmost prefix rule?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A composite index on (a, b, c) speeds up queries on (a), (a, b), and (a, b, c)—not just (b) or (c).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Matches WHERE a = 1 AND b = 2</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q176</span>
+          <span class="q-title">Can a VIEW be updatable?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Yes, simple single-table views without aggregates, GROUP BY, or DISTINCT are generally updatable.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE active_customers SET name = &#x27;Rohan&#x27; WHERE id = 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q177</span>
+          <span class="q-title">How do you safely prevent recursive triggers?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Add guard conditions inside the trigger function comparing OLD and NEW values.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>IF NEW.val IS DISTINCT FROM OLD.val THEN ... END IF;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q178</span>
+          <span class="q-title">What is a temporary table?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A session-scoped table that is automatically dropped when the database connection closes.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TEMP TABLE scratch (id INT, note TEXT);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q179</span>
+          <span class="q-title">What is table partitioning?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Splitting a large table into smaller physical partitions (by range, list, or hash) for performance and easier archival.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE TABLE logs (id INT, created_at DATE) PARTITION BY RANGE (created_at);</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-9">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q180</span>
+          <span class="q-title">What is a hash index?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Optimized strictly for equality (`=`) comparisons, not range (`&lt;`, `&gt;`, BETWEEN) queries.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>CREATE INDEX idx_tok_hash ON tokens USING HASH (token);</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+<div class="panel qa-section" id="topic-10" data-cat="topic-10">
+  <span class="eyebrow">Topic 10</span>
+  <h2>Transactions, Performance &amp; Security</h2>
+  <p>20 interview questions and answers with runnable SQL examples.</p>
+  <div class="qa-list">
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q181</span>
+          <span class="q-title">What are the ACID properties?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Atomicity (all or nothing), Consistency (valid state), Isolation (concurrent safety), Durability (survives crashes).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>BEGIN;
+UPDATE accounts SET bal = bal - 100 WHERE id = 1;
+UPDATE accounts SET bal = bal + 100 WHERE id = 2;
+COMMIT;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q182</span>
+          <span class="q-title">How do you roll back a failed transaction?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use ROLLBACK to undo all changes since BEGIN.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>BEGIN;
+DELETE FROM orders WHERE id = 99;
+ROLLBACK;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q183</span>
+          <span class="q-title">What is a SAVEPOINT?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">A checkpoint inside a transaction allowing partial rollback without aborting the whole transaction.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>BEGIN;
+SAVEPOINT sp1;
+UPDATE t SET x = 1;
+ROLLBACK TO SAVEPOINT sp1;
+COMMIT;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q184</span>
+          <span class="q-title">What are the 4 SQL transaction isolation levels?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, and SERIALIZABLE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q185</span>
+          <span class="q-title">What is a dirty read?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Reading uncommitted data from another transaction that might later roll back.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Prevented by READ COMMITTED and higher</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q186</span>
+          <span class="q-title">What is a non-repeatable read?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Re-reading the same row within a transaction and seeing different values because another transaction committed an update.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Prevented by REPEATABLE READ</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q187</span>
+          <span class="q-title">What is a phantom read?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Re-running a range query and seeing new rows inserted by another committed transaction.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Prevented by SERIALIZABLE</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q188</span>
+          <span class="q-title">What is a deadlock in SQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Two transactions waiting indefinitely for locks held by each other; the DB detects it and aborts one.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Lock rows in a consistent order (e.g., ORDER BY id)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q189</span>
+          <span class="q-title">What does SELECT ... FOR UPDATE do?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Locks the selected rows until the current transaction finishes to prevent concurrent updates.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q190</span>
+          <span class="q-title">How do you inspect a query&#x27;s execution plan?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Use EXPLAIN or EXPLAIN ANALYZE before your query.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = 42;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q191</span>
+          <span class="q-title">What is a Sequential Scan vs Index Scan?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Sequential scan reads the entire table; Index scan jumps directly to matching rows via an index.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Avoid Seq Scan on huge tables with selective WHERE clauses</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q192</span>
+          <span class="q-title">What is SQL Injection and how do you prevent it?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Injecting malicious SQL via untrusted input; always use parameterized queries / prepared statements.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Good (parameterized):
+SELECT * FROM users WHERE email = $1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q193</span>
+          <span class="q-title">What is the principle of least privilege (DCL)?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Grant users/apps only the exact permissions they need using GRANT and REVOKE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>GRANT SELECT, INSERT ON orders TO app_user;
+REVOKE DELETE ON orders FROM app_user;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q194</span>
+          <span class="q-title">Why should you avoid `SELECT *` in production code?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It fetches unnecessary columns, wastes network/memory, prevents covering indexes, and breaks if table schemas change.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT id, name, status FROM orders WHERE user_id = 1;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q195</span>
+          <span class="q-title">What is the N+1 query problem?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Executing 1 query for parent rows and N separate queries for child rows instead of one JOIN or IN query.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Fix with JOIN or WHERE user_id IN (...)</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q196</span>
+          <span class="q-title">How does wrapping a column in a function affect index usage?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">It often prevents the database from using a standard B-tree index (non-SARGable).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Slow: WHERE YEAR(created_at) = 2026
+-- Fast: WHERE created_at &gt;= &#x27;2026-01-01&#x27; AND created_at &lt; &#x27;2027-01-01&#x27;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q197</span>
+          <span class="q-title">What is cursor-based (keyset) pagination?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Using the last seen ID/timestamp in WHERE instead of OFFSET—much faster on deep pages.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>SELECT * FROM orders WHERE id &gt; 1000 ORDER BY id LIMIT 20;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q198</span>
+          <span class="q-title">What does VACUUM ANALYZE do in PostgreSQL?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Reclaims space from dead tuples and updates planner statistics for better query plans.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>VACUUM ANALYZE orders;</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q199</span>
+          <span class="q-title">What is connection pooling?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Reusing a pool of open DB connections across requests instead of opening/closing per query (e.g., PgBouncer).</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>-- Dramatically reduces connection overhead under high load</code></pre>
+          </div>
+        </div>
+      </article>
+      <article class="qa-item" data-cat="topic-10">
+        <button class="qa-toggle" type="button" aria-expanded="false">
+          <span class="q-badge">Q200</span>
+          <span class="q-title">What is optimistic vs pessimistic locking?</span>
+          <span class="q-icon">+</span>
+        </button>
+        <div class="qa-content">
+          <p class="qa-answer">Pessimistic locks rows up front (`FOR UPDATE`); optimistic uses a `version` column checked on UPDATE.</p>
+          <div class="code-block">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>UPDATE products SET stock = stock - 1, version = version + 1 WHERE id = 5 AND version = 3;</code></pre>
+          </div>
+        </div>
+      </article></div>
+</div>
+
+        <div class="panel">
+          <h2>Practical preparation checklist</h2>
+          <ul>
+            <li>Write JOINs, GROUP BY, HAVING, and subqueries without reading notes.</li>
+            <li>Solve top-N-per-group and running-total problems using window functions.</li>
+            <li>Design normalized tables (1NF–3NF) with proper primary/foreign keys and constraints.</li>
+            <li>Read an <code>EXPLAIN ANALYZE</code> plan and add the right B-tree or partial index.</li>
+            <li>Explain ACID properties, isolation levels, and SQL injection prevention aloud.</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="aside-sticky">
+          <div class="panel">
+            <h2>Learning levels</h2>
+            <div class="topic-list">
+              <a class="topic-link" href="#topic-1">Beginner (Q001–Q060) <span>→</span></a>
+              <a class="topic-link" href="#topic-4">Intermediate (Q061–Q140) <span>→</span></a>
+              <a class="topic-link" href="#topic-8">Advanced (Q141–Q200) <span>→</span></a>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Tip</strong><br>
+            For each topic, learn the concept, write a small query against a sample table, then explain when you would use it in a real project.
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h3>Next step</h3>
+            <p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
+    <p>Learn continuously. Practice consistently. Grow professionally.</p>
+    <p>© 2027 TechPrep. Learning resources for developers.</p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+<script>
+  const items = Array.from(document.querySelectorAll('.qa-item'));
+  const sections = Array.from(document.querySelectorAll('.qa-section'));
+  const searchInput = document.getElementById('qaSearch');
+  const statsEl = document.getElementById('qaStats');
+
+  items.forEach(item => {
+    const btn = item.querySelector('.qa-toggle');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = prev, 1200);
+      });
+    });
+  });
+
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    items.forEach(item => {
+      if (!item.classList.contains('hidden')) {
+        item.classList.add('open');
+        item.querySelector('.qa-toggle').setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    items.forEach(item => {
+      item.classList.remove('open');
+      item.querySelector('.qa-toggle').setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    sections.forEach(sec => {
+      let secCount = 0;
+      sec.querySelectorAll('.qa-item').forEach(item => {
+        const match = !q || item.innerText.toLowerCase().includes(q);
+        item.classList.toggle('hidden', !match);
+        if (match) {
+          visible++;
+          secCount++;
+        }
+      });
+      sec.classList.toggle('hidden', secCount === 0);
+    });
+    statsEl.textContent = `Showing ${visible} of ${items.length} questions`;
+  });
+</script>
+</body>
+</html>
