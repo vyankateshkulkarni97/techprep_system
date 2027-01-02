@@ -1,26 +1,2361 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript Learning | TechPrep</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/css/main.css"><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 200 Interview Questions &amp; Answers | TechPrep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2234;
+      --border: #2a3548;
+      --text: #e8edf5;
+      --muted: #9aa8c0;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --orange: #f59e0b;
+      --code-bg: #0d111c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 18px; color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent); color: white;
+      display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    }
+    .nav { display: flex; gap: 20px; }
+    .nav a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 10px;
+      background: var(--accent); color: white; font-weight: 600;
+      font-size: 14px; border: none; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+    }
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .breadcrumb a { color: var(--muted); }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 560px; margin-bottom: 20px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats {
+      display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 18px; min-width: 120px;
+    }
+    .stat strong { display: block; font-size: 22px; font-weight: 700; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .section { padding: 40px 0; }
+    .toc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; margin-bottom: 32px;
+    }
+    .toc h2 { font-size: 15px; margin-bottom: 12px; }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+    .toc a {
+      display: block; padding: 8px 12px; border-radius: 8px;
+      background: var(--surface-2); color: var(--text); font-size: 13px;
+      font-weight: 500;
+    }
+    .toc a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+    .category {
+      margin-bottom: 40px;
+    }
+    .category-header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 16px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .category-header h2 { font-size: 22px; font-weight: 700; }
+    .category-header span {
+      font-size: 13px; color: var(--muted); font-weight: 500;
+    }
+    .qa {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 12px; overflow: hidden;
+    }
+    .qa-q {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px 18px; cursor: pointer; user-select: none;
+      font-weight: 600; font-size: 14.5px;
+    }
+    .qa-q:hover { background: var(--surface-2); }
+    .q-num {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    }
+    .qa-a {
+      display: none; padding: 0 18px 18px 62px;
+      border-top: 1px solid transparent;
+    }
+    .qa.open .qa-a { display: block; border-top-color: var(--border); padding-top: 14px; }
+    .qa.open .qa-q { background: var(--surface-2); }
+    .answer { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .answer strong { color: var(--text); }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; color: #c9d4e8;
+      margin-top: 8px;
+    }
+    code { font-family: inherit; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+      vertical-align: middle;
+    }
+    .tag-beginner { background: var(--green-soft); color: var(--green); }
+    .tag-intermediate { background: rgba(245, 158, 11, 0.15); color: var(--orange); }
+    .tag-advanced { background: var(--accent-soft); color: var(--accent); }
+    .site-footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+    .site-footer .brand { justify-content: center; margin-bottom: 8px; color: white; }
+    .search-bar {
+      margin-bottom: 24px;
+    }
+    .search-bar input {
+      width: 100%; padding: 12px 16px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar input::placeholder { color: var(--muted); }
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      h1 { font-size: 28px; }
+      .qa-a { padding-left: 18px; }
+      .q-num { width: 28px; height: 28px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-    <nav class="nav" id="mainNav">
+    <a class="brand" href="#"><span class="brand-mark">T</span>TechPrep</a>
+    <nav class="nav">
       <a href="../../../index.html">Home</a>
-      <a href="../../../index.html#technologies">Technologies</a>
-      <a href="../../../index.html#interview">Interview Prep</a>
-      <a href="../../../index.html#roadmap">Roadmap</a>
+      <a href="#toc">Topics</a>
+      <a href="#cat-basics">Basics</a>
+      <a href="#cat-async">Async</a>
+      <a href="#cat-dom">DOM</a>
+      <a href="#cat-coding">Coding</a>
     </nav>
-    <a class="btn header-cta" href="../../../index.html#technologies">Start learning</a>
-    <button class="menu-button" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+    <a class="btn" href="#cat-basics">Start practice →</a>
   </div>
 </header>
-<main><section class="hero"><div class="container"><div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Frontend Development</a> / JavaScript</div><span class="eyebrow">Learning & interview guide</span><h1>JavaScript</h1><p>Scope, closures, prototypes, promises, async/await and DOM.</p><div class="hero-actions"><a class="btn" href="#study-plan">Start learning →</a><a class="btn btn-outline" href="#interview-questions">Interview questions</a></div></div></section>
-<section class="section" id="study-plan"><div class="container content-layout"><div>
-<div class="panel"><span class="eyebrow">Study plan</span><h2>What you should learn</h2><p>Follow these topics in order. Add your own notes and practical exercises as you progress.</p><div class="topic-list" style="margin-top:18px"><a class="topic-link" href="#topic-1"><span>01. Fundamentals and terminology</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Core concepts and architecture</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Common operations and practical examples</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Error handling and troubleshooting</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Security, performance and best practices</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. Frequently asked interview questions</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. Scenario-based questions and real-world use cases</span><span>→</span></a></div></div>
-<div class="panel" id="interview-questions"><span class="eyebrow">Interview preparation</span><h2>Starter interview questions</h2><p>Use these prompts to practise explaining concepts in your own words.</p><ul><li>What is JavaScript, and where is it used?</li><li>Explain the core architecture or working principles of JavaScript.</li><li>What are the most important best practices when working with JavaScript?</li><li>How would you troubleshoot a common issue in JavaScript?</li><li>Describe a practical project or real-world scenario where you used JavaScript.</li></ul></div>
-<div class="panel"><h2>Practical preparation checklist</h2><ul><li>Explain the fundamentals without reading notes.</li><li>Complete at least one hands-on exercise.</li><li>Prepare one real-world example from a project.</li><li>Revise common errors and troubleshooting steps.</li><li>Practise answering questions aloud.</li></ul></div>
-</div><aside><div class="panel"><h2>Learning levels</h2><div class="topic-list"><a class="topic-link" href="#topic-1">Beginner <span>→</span></a><a class="topic-link" href="#topic-3">Intermediate <span>→</span></a><a class="topic-link" href="#topic-5">Advanced <span>→</span></a></div></div><div class="callout"><strong>Tip</strong><br>For each topic, learn the concept, write a small example, then explain when you would use it in a real project.</div><div class="panel" style="margin-top:18px"><h3>Next step</h3><p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p></div></aside>
-</div></section></main>
-<footer class="site-footer"><div class="container">
-  <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-  <p>Learn continuously. Practice consistently. Grow professionally.</p>
-  <p>© 2027 TechPrep. Learning resources for developers.</p>
-</div></footer><script src="../../../assets/js/main.js"></script></body></html>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb">Home / Frontend Development / JavaScript</div>
+      <span class="eyebrow">Interview preparation</span>
+      <h1>JavaScript — 200 Questions &amp; Answers</h1>
+      <p>Core language, scope, closures, prototypes, promises, async/await, DOM, ES6+, performance and coding exercises — each with clear explanations and runnable examples.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#cat-basics">Browse questions</a>
+        <a class="btn btn-outline" href="#toc">Topic index</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>200</strong><span>Questions</span></div>
+        <div class="stat"><strong>12</strong><span>Categories</span></div>
+        <div class="stat"><strong>Beginner → Advanced</strong><span>Difficulty range</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="search-bar">
+        <input type="search" id="searchInput" placeholder="Filter questions (e.g. closure, promise, this, debounce)…" autocomplete="off">
+      </div>
+
+      <div class="toc" id="toc">
+        <h2>Topic index</h2>
+        <div class="toc-grid">
+          <a href="#cat-basics">01. Fundamentals (1–25)</a>
+          <a href="#cat-types">02. Types &amp; Coercion (26–45)</a>
+          <a href="#cat-scope">03. Scope, Hoisting &amp; Closures (46–70)</a>
+          <a href="#cat-functions">04. Functions &amp; this (71–90)</a>
+          <a href="#cat-objects">05. Objects &amp; Prototypes (91–110)</a>
+          <a href="#cat-arrays">06. Arrays &amp; Strings (111–130)</a>
+          <a href="#cat-async">07. Async, Promises &amp; Event Loop (131–155)</a>
+          <a href="#cat-es6">08. ES6+ Features (156–170)</a>
+          <a href="#cat-dom">09. DOM &amp; Browser (171–185)</a>
+          <a href="#cat-error">10. Errors &amp; Best Practices (186–195)</a>
+          <a href="#cat-coding">11. Coding Exercises (196–200)</a>
+        </div>
+      </div>
+
+      <!-- ========== 01. FUNDAMENTALS ========== -->
+      <div class="category" id="cat-basics">
+        <div class="category-header">
+          <h2>01. Fundamentals</h2>
+          <span>Questions 1–25</span>
+        </div>
+
+        <div class="qa" data-q="What is JavaScript and where is it used?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">1</span><span>What is JavaScript and where is it used? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">JavaScript is a high-level, multi-paradigm, dynamically typed language. It runs in browsers (DOM, events, fetch), on servers (Node.js), and in many other hosts (Deno, Bun, embedded engines). ECMAScript is the language standard; JavaScript is the implementation plus host APIs.</p>
+            <pre><code>// Browser
+document.getElementById("app").textContent = "Hello";
+
+// Node.js
+const fs = require("fs");
+console.log(fs.readFileSync("file.txt", "utf8"));</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between JavaScript and ECMAScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">2</span><span>What is the difference between JavaScript and ECMAScript? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">ECMAScript (ES) is the formal specification (ECMA-262) maintained by TC39. JavaScript is the language engines implement (V8, SpiderMonkey, JavaScriptCore) plus host-provided APIs (DOM, Node’s <code>fs</code>, timers).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Is JavaScript single-threaded?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">3</span><span>Is JavaScript single-threaded? How does it handle concurrency? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Yes — one main call stack. Asynchronous work (timers, I/O, network) is handled by the host environment. Completed callbacks are queued and run by the event loop when the stack is empty. Web Workers / Worker threads provide real parallelism when needed.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are the ways to include JavaScript in a web page?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">4</span><span>What are the ways to include JavaScript in a web page? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Inline <code>&lt;script&gt;</code>, external file via <code>src</code>, module scripts (<code>type="module"</code>), and event-handler attributes (avoid in modern code). Prefer external modules and defer/async attributes for performance.</p>
+            <pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between null and undefined?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">5</span><span>What is the difference between null and undefined? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>undefined</code> means a variable has been declared but not assigned a value (or a missing property/argument). <code>null</code> is an intentional absence of any object value. <code>typeof null</code> is <code>"object"</code> (historical quirk); <code>typeof undefined</code> is <code>"undefined"</code>.</p>
+            <pre><code>let a;
+console.log(a);          // undefined
+console.log(typeof a);   // "undefined"
+
+let b = null;
+console.log(b);          // null
+console.log(typeof b);   // "object"
+
+console.log(null == undefined);  // true
+console.log(null === undefined); // false</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are truthy and falsy values in JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">6</span><span>What are truthy and falsy values in JavaScript? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Falsy values: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else is truthy, including empty arrays, empty objects, and the string <code>"0"</code>.</p>
+            <pre><code>if ([]) console.log("empty array is truthy");
+if ("0") console.log("string zero is truthy");
+if (0) console.log("never runs");</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is NaN and how do you check for it?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">7</span><span>What is NaN and how do you check for it? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>NaN</code> means “Not a Number”. It is the only value that is not equal to itself. Use <code>Number.isNaN()</code> (preferred) or <code>Object.is(value, NaN)</code>.</p>
+            <pre><code>console.log(NaN === NaN);        // false
+console.log(Number.isNaN(NaN));  // true
+console.log(Number.isNaN("foo")); // false (no coercion)
+console.log(isNaN("foo"));       // true (coerces first)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between == and ===?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">8</span><span>What is the difference between == and ===? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>==</code> performs type coercion before comparison. <code>===</code> checks value and type with no conversion. Prefer <code>===</code> almost always. <code>Object.is</code> is similar to <code>===</code> but treats <code>NaN</code> as equal to itself and distinguishes <code>+0</code> from <code>-0</code>.</p>
+            <pre><code>console.log(0 == "0");   // true
+console.log(0 === "0");  // false
+console.log(null == undefined);  // true
+console.log(null === undefined); // false</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is type coercion in JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">9</span><span>What is type coercion in JavaScript? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Automatic conversion of a value from one type to another. Happens with <code>==</code>, arithmetic operators, string concatenation, and boolean contexts. Explicit conversion is clearer: <code>Number(x)</code>, <code>String(x)</code>, <code>Boolean(x)</code>.</p>
+            <pre><code>console.log("5" + 2);   // "52"  (string concat)
+console.log("5" - 2);   // 3     (numeric)
+console.log(true + 1);  // 2</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you declare variables in modern JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">10</span><span>How do you declare variables in modern JavaScript? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Prefer <code>const</code> by default. Use <code>let</code> when reassignment is required. Avoid <code>var</code> in new code (function-scoped, re-declarable, hoisted to <code>undefined</code>).</p>
+            <pre><code>const PI = 3.14159;
+let count = 0;
+count += 1;</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between var, let and const?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">11</span><span>What is the difference between var, let and const? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>var</code>: function-scoped, hoisted and initialized to <code>undefined</code>, can be redeclared. <code>let</code>/<code>const</code>: block-scoped, temporal dead zone until initialized, cannot be redeclared in the same scope. <code>const</code> cannot be reassigned (the binding is fixed; object contents can still change).</p>
+            <pre><code>function demo() {
+  if (true) {
+    var a = 1;
+    let b = 2;
+    const c = 3;
+  }
+  console.log(a); // 1
+  // console.log(b); // ReferenceError
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is hoisting?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">12</span><span>What is hoisting in JavaScript? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Declarations are processed before code runs. Function declarations are fully hoisted. <code>var</code> is hoisted and set to <code>undefined</code>. <code>let</code>/<code>const</code> are hoisted but stay in the temporal dead zone until their line runs.</p>
+            <pre><code>console.log(x); // undefined
+var x = 5;
+
+// console.log(y); // ReferenceError (TDZ)
+let y = 10;
+
+sayHi(); // works
+function sayHi() { console.log("hi"); }</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the temporal dead zone?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">13</span><span>What is the temporal dead zone (TDZ)? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">The period from the start of a block until a <code>let</code>/<code>const</code> declaration is evaluated. Accessing the binding in the TDZ throws <code>ReferenceError</code>.</p>
+            <pre><code>{
+  // TDZ for z starts
+  // console.log(z); // ReferenceError
+  let z = 1;
+  console.log(z); // 1
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are primitive and reference types?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">14</span><span>What are primitive and reference types? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Primitives (string, number, bigint, boolean, undefined, symbol, null) are immutable and compared by value. Objects (including arrays and functions) are mutable and compared by reference.</p>
+            <pre><code>let a = { x: 1 };
+let b = a;
+b.x = 2;
+console.log(a.x); // 2 (same object)
+
+let s1 = "hi";
+let s2 = s1;
+s2 = "bye";
+console.log(s1); // "hi"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How many primitive types does JavaScript have?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">15</span><span>How many primitive types does JavaScript have? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Seven: <code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>symbol</code>, and <code>null</code>. Everything else is an object.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the typeof operator and its quirks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">16</span><span>What is the typeof operator and its quirks? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Returns a string describing the type. Quirks: <code>typeof null === "object"</code>, <code>typeof [] === "object"</code>, <code>typeof function(){} === "function"</code>.</p>
+            <pre><code>typeof 42;          // "number"
+typeof "hi";        // "string"
+typeof true;        // "boolean"
+typeof undefined;   // "undefined"
+typeof null;        // "object"  ← quirk
+typeof {};          // "object"
+typeof [];          // "object"
+typeof function(){}; // "function"
+typeof Symbol();    // "symbol"
+typeof 10n;         // "bigint"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you check if a value is an array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">17</span><span>How do you check if a value is an array? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Use <code>Array.isArray(value)</code>. <code>instanceof Array</code> can fail across realms (iframes).</p>
+            <pre><code>Array.isArray([1, 2]);     // true
+Array.isArray({ length: 2 }); // false</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between function declaration and function expression?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">18</span><span>What is the difference between function declaration and function expression? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Declarations are fully hoisted (callable before their line). Expressions are assigned to a variable and are not callable before that assignment (subject to TDZ for <code>let</code>/<code>const</code>).</p>
+            <pre><code>hoisted(); // works
+function hoisted() { console.log("ok"); }
+
+// notHoisted(); // TypeError or ReferenceError
+const notHoisted = function () { console.log("later"); };</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are arrow functions and how do they differ from regular functions?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">19</span><span>What are arrow functions and how do they differ from regular functions? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Arrow functions have lexical <code>this</code>, no own <code>arguments</code>, cannot be used with <code>new</code>, and have no <code>prototype</code>. Great for callbacks; avoid when you need dynamic <code>this</code> or a constructor.</p>
+            <pre><code>const add = (a, b) => a + b;
+const obj = {
+  value: 10,
+  regular() { return this.value; },
+  arrow: () => this.value  // this is outer lexical this
+};</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a template literal?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">20</span><span>What is a template literal? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Strings delimited by backticks that support multi-line text and <code>${expression}</code> interpolation. Can also be tagged for custom processing.</p>
+            <pre><code>const name = "Ada";
+const msg = `Hello, ${name}!
+Welcome.`;
+console.log(msg);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is destructuring assignment?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">21</span><span>What is destructuring assignment? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Syntax to unpack values from arrays or properties from objects into distinct variables.</p>
+            <pre><code>const [a, b] = [1, 2];
+const { name, age = 18 } = { name: "Sam" };
+const { address: { city } } = { address: { city: "Chennai" } };</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are rest and spread operators?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">22</span><span>What are rest and spread operators? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>...</code> as rest gathers remaining items into an array/object. As spread, it expands an iterable or object’s own enumerable properties.</p>
+            <pre><code>function sum(...nums) { return nums.reduce((a, b) => a + b, 0); }
+const arr = [1, 2, 3];
+const copy = [...arr, 4];
+const obj = { a: 1, b: 2 };
+const merged = { ...obj, c: 3 };</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are default parameters?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">23</span><span>What are default parameters? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Parameters can have default values used when the argument is <code>undefined</code> (or omitted).</p>
+            <pre><code>function greet(name = "Guest") {
+  return `Hello, ${name}`;
+}
+greet();        // "Hello, Guest"
+greet("Maya");  // "Hello, Maya"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is short-circuit evaluation?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">24</span><span>What is short-circuit evaluation with &amp;&amp; and ||? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>&amp;&amp;</code> returns the first falsy operand or the last value. <code>||</code> returns the first truthy operand or the last value. Useful for defaults, but prefer <code>??</code> when only <code>null</code>/<code>undefined</code> should trigger the default.</p>
+            <pre><code>const name = userName || "Anonymous";
+const count = value ?? 0; // only null/undefined</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the nullish coalescing operator?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">25</span><span>What is the nullish coalescing operator (??)? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>??</code> returns the right-hand side only when the left is <code>null</code> or <code>undefined</code>. Unlike <code>||</code>, it keeps <code>0</code>, <code>""</code>, and <code>false</code>.</p>
+            <pre><code>console.log(0 || 10);  // 10
+console.log(0 ?? 10);  // 0
+console.log(null ?? 10); // 10</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 02. TYPES & COERCION ========== -->
+      <div class="category" id="cat-types">
+        <div class="category-header">
+          <h2>02. Types &amp; Coercion</h2>
+          <span>Questions 26–45</span>
+        </div>
+
+        <div class="qa" data-q="How does JavaScript convert types with the + operator?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">26</span><span>How does the + operator decide between addition and concatenation? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">If either operand is a string (after ToPrimitive), <code>+</code> concatenates. Otherwise it performs numeric addition.</p>
+            <pre><code>1 + 2;      // 3
+"1" + 2;    // "12"
+1 + true;   // 2
+1 + null;   // 1
+1 + undefined; // NaN</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between Number(), parseInt and unary plus?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">27</span><span>What is the difference between Number(), parseInt() and unary +? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>Number(x)</code> / <code>+x</code> parse the whole string (or fail to <code>NaN</code>). <code>parseInt</code> parses from the start until a non-digit and accepts a radix. Prefer <code>Number</code> or unary <code>+</code> for full conversion; always pass radix 10 to <code>parseInt</code>.</p>
+            <pre><code>Number("12px");   // NaN
+parseInt("12px", 10); // 12
++"12";            // 12</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Object.is and how does it differ from ===?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">28</span><span>What is Object.is and how does it differ from ===? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>Object.is</code> is like <code>===</code> except <code>Object.is(NaN, NaN)</code> is true and <code>Object.is(+0, -0)</code> is false.</p>
+            <pre><code>Object.is(NaN, NaN); // true
+Object.is(+0, -0);   // false
++0 === -0;           // true</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you convert a value to a boolean explicitly?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">29</span><span>How do you convert a value to a boolean explicitly? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Use <code>Boolean(value)</code> or the double-bang <code>!!value</code>.</p>
+            <pre><code>Boolean("");   // false
+!!"hello";     // true
+!!0;           // false</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between String() and toString()?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">30</span><span>What is the difference between String() and .toString()? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>String(x)</code> works on <code>null</code> and <code>undefined</code>. Calling <code>.toString()</code> on them throws. Prefer <code>String()</code> when the value might be nullish.</p>
+            <pre><code>String(null);      // "null"
+// null.toString(); // TypeError</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Explain implicit coercion with if statements">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">31</span><span>Explain implicit coercion in boolean contexts (if, while, ternary). <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">The condition is converted with ToBoolean. Falsy values skip the branch; everything else runs it.</p>
+            <pre><code>if ("") console.log("no");
+if ([]) console.log("yes - empty array is truthy");
+if (0) console.log("no");</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What happens when you use == with null and undefined?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">32</span><span>What happens when you compare null and undefined with ==? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>null == undefined</code> is true by special rule. Neither equals any other value under <code>==</code> in the usual surprising ways (e.g. <code>null == 0</code> is false).</p>
+            <pre><code>null == undefined; // true
+null == 0;         // false
+undefined == 0;    // false</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does comparison work between objects?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">33</span><span>How does equality work for objects? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Objects are equal only if they reference the same value. Two different objects with the same contents are not equal.</p>
+            <pre><code>{} === {};           // false
+const a = {};
+const b = a;
+a === b;             // true</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the Symbol type used for?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">34</span><span>What is the Symbol type and when would you use it? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Symbols are unique primitive keys, often used for meta-properties, to avoid name collisions, or for well-known protocol hooks (<code>Symbol.iterator</code>, <code>Symbol.toStringTag</code>). <code>Symbol.for</code> creates shared registry symbols.</p>
+            <pre><code>const id = Symbol("id");
+const obj = { [id]: 123 };
+console.log(obj[id]); // 123
+console.log(Object.keys(obj)); // [] (symbols are not listed by default)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is BigInt and when do you need it?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">35</span><span>What is BigInt and when do you need it? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Arbitrary-precision integers. Use when values exceed <code>Number.MAX_SAFE_INTEGER</code> (2^53 − 1). Cannot mix freely with Number in arithmetic.</p>
+            <pre><code>const big = 9007199254740993n;
+console.log(big + 1n);
+// big + 1; // TypeError</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you safely check for null or undefined?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">36</span><span>How do you safely check for null or undefined? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Use <code>value == null</code> (covers both) or explicit <code>value === null || value === undefined</code>. Optional chaining and nullish coalescing help avoid crashes.</p>
+            <pre><code>if (user == null) { /* handle missing */ }
+const city = user?.address?.city ?? "Unknown";</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is optional chaining?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">37</span><span>What is optional chaining (?.)? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Short-circuits property access, calls, or indexing when the left side is <code>null</code> or <code>undefined</code>, returning <code>undefined</code> instead of throwing.</p>
+            <pre><code>const name = user?.profile?.name;
+const result = obj.method?.();
+const item = arr?.[0];</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Explain ToPrimitive and valueOf/toString">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">38</span><span>How does ToPrimitive work (valueOf / toString)? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When an object must become a primitive, the engine calls <code>[Symbol.toPrimitive]</code> if present, otherwise <code>valueOf</code> then <code>toString</code> (or the reverse depending on preferred type hint).</p>
+            <pre><code>const obj = {
+  valueOf() { return 10; },
+  toString() { return "ten"; }
+};
+console.log(obj + 1); // 11 (valueOf preferred for number hint)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between slice and substring?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">39</span><span>What is the difference between String slice, substring and substr? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>slice</code> supports negative indexes and is preferred. <code>substring</code> swaps arguments if start &gt; end and treats negatives as 0. <code>substr</code> is legacy (start + length).</p>
+            <pre><code>"hello".slice(-2);      // "lo"
+"hello".substring(-2);  // "hello" (negatives → 0)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you compare floating point numbers safely?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">40</span><span>How do you compare floating-point numbers safely? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Avoid direct <code>===</code> for results of arithmetic. Compare with a small epsilon.</p>
+            <pre><code>function nearlyEqual(a, b, eps = 1e-10) {
+  return Math.abs(a - b) &lt; eps;
+}
+nearlyEqual(0.1 + 0.2, 0.3); // true</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What does parseInt return for invalid input?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">41</span><span>What does parseInt return for invalid or partial input? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">It parses until the first invalid character. If the string cannot start a number, it returns <code>NaN</code>.</p>
+            <pre><code>parseInt("42px", 10); // 42
+parseInt("px42", 10); // NaN
+parseInt("08", 10);   // 8</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How can you detect if a property exists on an object?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">42</span><span>How can you detect if a property exists on an object? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>in</code> operator checks own and inherited properties. <code>Object.hasOwn(obj, key)</code> (or <code>hasOwnProperty</code>) checks only own properties. <code>obj.key !== undefined</code> fails when the value is legitimately <code>undefined</code>.</p>
+            <pre><code>const o = { a: undefined };
+"a" in o;              // true
+Object.hasOwn(o, "a"); // true
+o.a !== undefined;     // false</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between undefined and not defined?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">43</span><span>What is the difference between “undefined” and “not defined”? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An undeclared variable throws <code>ReferenceError</code> when read. A declared but unassigned variable holds <code>undefined</code>.</p>
+            <pre><code>let x;
+console.log(x); // undefined
+// console.log(y); // ReferenceError: y is not defined</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does JSON.stringify handle undefined, functions and symbols?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">44</span><span>How does JSON.stringify handle undefined, functions and symbols? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Object properties that are <code>undefined</code>, functions, or symbols are omitted. Array holes / those values become <code>null</code>. <code>JSON.stringify(undefined)</code> returns <code>undefined</code> (not a string).</p>
+            <pre><code>JSON.stringify({ a: 1, b: undefined, c: () =&gt; {} });
+// '{"a":1}'
+JSON.stringify([1, undefined, () =&gt; {}]);
+// '[1,null,null]'</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is structuredClone?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">45</span><span>What is structuredClone and when is it better than JSON methods? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>structuredClone</code> performs a deep clone supporting Dates, Maps, Sets, ArrayBuffers, circular references, etc. JSON loses types and cannot handle cycles or many built-ins.</p>
+            <pre><code>const original = { d: new Date(), nested: { n: 1 } };
+const copy = structuredClone(original);
+copy.nested.n = 2;
+console.log(original.nested.n); // 1</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 03. SCOPE, HOISTING, CLOSURES ========== -->
+      <div class="category" id="cat-scope">
+        <div class="category-header">
+          <h2>03. Scope, Hoisting &amp; Closures</h2>
+          <span>Questions 46–70</span>
+        </div>
+
+        <div class="qa" data-q="What is scope in JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">46</span><span>What is scope in JavaScript? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Scope defines where variables are accessible. JavaScript has global, function, and block scopes (with <code>let</code>/<code>const</code>). Lexical scope means accessibility is determined by where code is written, not where it is called.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is lexical scope?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">47</span><span>What is lexical (static) scope? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Nested functions have access to variables declared in their outer scopes based on the source text structure. This is fixed at write time.</p>
+            <pre><code>function outer() {
+  const x = 10;
+  function inner() {
+    console.log(x); // 10 — lexical access
+  }
+  inner();
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a closure?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">48</span><span>What is a closure? Give a practical example. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A closure is a function bundled with references to its outer lexical environment. The inner function can read/update outer variables even after the outer function has returned. Used for private state, factories, memoization, and event handlers.</p>
+            <pre><code>function makeCounter() {
+  let count = 0;
+  return {
+    inc() { return ++count; },
+    get() { return count; }
+  };
+}
+const c = makeCounter();
+c.inc(); // 1
+c.inc(); // 2
+console.log(c.get()); // 2</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Why does a var loop with setTimeout print the same number?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">49</span><span>Why does this print 3, 3, 3 instead of 0, 1, 2? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>var i</code> is one function-scoped binding shared by all callbacks. By the time timers fire, the loop has finished and <code>i</code> is 3. <code>let</code> creates a new binding per iteration.</p>
+            <pre><code>for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0);
+}
+// 3 3 3
+
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log(j), 0);
+}
+// 0 1 2</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How can you fix the classic loop + setTimeout problem without let?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">50</span><span>How can you fix the classic loop + setTimeout problem without let? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Create a new scope per iteration with an IIFE (or a helper function) that captures the current value.</p>
+            <pre><code>for (var i = 0; i &lt; 3; i++) {
+  (function (n) {
+    setTimeout(() =&gt; console.log(n), 0);
+  })(i);
+}
+// 0 1 2</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the module pattern using closures?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">51</span><span>What is the module pattern using closures? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An IIFE (or factory) that returns a public API while keeping private variables hidden.</p>
+            <pre><code>const calculator = (function () {
+  let total = 0;
+  return {
+    add(x) { total += x; return total; },
+    reset() { total = 0; }
+  };
+})();
+calculator.add(5); // 5</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Can closures cause memory leaks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">52</span><span>Can closures cause memory leaks? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Yes, if a long-lived function retains references to large objects from an outer scope that are no longer needed. Avoid capturing unnecessary large data; null out references when done.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between global and local scope?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">53</span><span>What is the difference between global and local scope? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Global variables are accessible everywhere (and attach to the global object in non-module scripts). Local variables exist only inside a function or block. Prefer limiting scope to reduce coupling and accidental overwrites.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is block scope?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">54</span><span>What is block scope? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Variables declared with <code>let</code> and <code>const</code> inside <code>{}</code> are only visible within that block (if/for/while/standalone blocks).</p>
+            <pre><code>if (true) {
+  let x = 1;
+}
+// console.log(x); // ReferenceError</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Does JavaScript have private variables?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">55</span><span>Does JavaScript have private variables? How do you create them? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Historically via closures. Modern classes support true private fields with the <code>#</code> prefix.</p>
+            <pre><code>class Counter {
+  #count = 0;
+  inc() { this.#count++; }
+  get value() { return this.#count; }
+}
+const c = new Counter();
+c.inc();
+console.log(c.value); // 1
+// c.#count; // SyntaxError</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the scope chain?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">56</span><span>What is the scope chain? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When resolving a variable, the engine looks in the current lexical environment, then the outer one, and so on until the global environment. If not found, a <code>ReferenceError</code> is thrown.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What happens if you assign to an undeclared variable?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">57</span><span>What happens if you assign to an undeclared variable? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">In non-strict mode it creates a global variable (bad). In strict mode it throws <code>ReferenceError</code>.</p>
+            <pre><code>"use strict";
+// x = 1; // ReferenceError</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is an IIFE and why was it used?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">58</span><span>What is an IIFE and why was it used? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Immediately Invoked Function Expression — creates a private scope and runs at once. Historically used to avoid polluting the global namespace before ES modules.</p>
+            <pre><code>(function () {
+  const secret = 42;
+  console.log(secret);
+})();</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do closures work with event handlers?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">59</span><span>How do closures work with event handlers? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Handlers close over variables from the scope where they were created, so they can remember configuration or DOM references.</p>
+            <pre><code>function setupButton(id, label) {
+  const btn = document.getElementById(id);
+  btn.addEventListener("click", () =&gt; {
+    console.log(`Clicked ${label}`);
+  });
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a stale closure?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">60</span><span>What is a stale closure? (common in React) <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When a function closes over an old value of a variable that later changed, so it keeps seeing outdated state. Happens with async callbacks and React hooks when dependencies are incomplete.</p>
+            <pre><code>function createPrinter() {
+  let value = 1;
+  const print = () =&gt; console.log(value);
+  value = 2;
+  return print;
+}
+createPrinter()(); // 2 — live binding, not a copy</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Are closures live references or copies of variables?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">61</span><span>Do closures capture values by copy or by reference? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">They keep live references to the binding, not a snapshot of the value at creation time (unless you create a new binding per iteration, as with <code>let</code> in a loop).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does function scope interact with var in loops?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">62</span><span>How does function scope interact with var in loops? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>var</code> is not block-scoped, so a single <code>i</code> is shared for the whole function. All async callbacks see the final value.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is shadowing?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">63</span><span>What is variable shadowing? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An inner scope declares a variable with the same name as an outer one. The inner binding hides the outer one within that scope.</p>
+            <pre><code>const x = 1;
+function f() {
+  const x = 2;
+  console.log(x); // 2
+}
+f();
+console.log(x); // 1</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Can you access a block-scoped variable outside its block?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">64</span><span>Can you access a block-scoped variable outside its block? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No. <code>let</code> and <code>const</code> are confined to the block in which they are declared.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the global object in browsers vs Node?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">65</span><span>What is the global object in browsers vs Node? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Browsers: <code>window</code> (also <code>self</code>, <code>frames</code>). Workers: <code>self</code>. Node: <code>global</code>. Modern code uses <code>globalThis</code>, which works everywhere.</p>
+            <pre><code>console.log(globalThis);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do ES modules change scope?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">66</span><span>How do ES modules change top-level scope? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Module code has its own top-level scope. <code>var</code>/<code>function</code> declarations do not become properties of the global object. Modules are strict mode by default.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a free variable in a closure?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">67</span><span>What is a free variable in the context of closures? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A free variable is one used inside a function but not declared inside it. Closures retain those free variables from outer scopes.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How would you implement a private counter with a closure?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">68</span><span>How would you implement a private counter with a closure? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>function createCounter(start = 0) {
+  let n = start;
+  return {
+    next: () =&gt; ++n,
+    current: () =&gt; n
+  };
+}
+const counter = createCounter(10);
+counter.next(); // 11</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between scope and context?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">69</span><span>What is the difference between scope and context (this)? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Scope is about variable visibility (lexical). Context (<code>this</code>) is about the object that owns the current call. They are independent concepts.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Does eval change scope rules?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">70</span><span>Does eval change scope rules? Should you use it? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Direct <code>eval</code> can introduce variables into the local scope and hurts optimization and security. Avoid it; use safer alternatives (<code>JSON.parse</code>, <code>new Function</code> only when necessary and with trusted input).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 04. FUNCTIONS & THIS ========== -->
+      <div class="category" id="cat-functions">
+        <div class="category-header">
+          <h2>04. Functions &amp; this</h2>
+          <span>Questions 71–90</span>
+        </div>
+
+        <div class="qa" data-q="How is this determined in JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">71</span><span>How is the value of this determined? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">By the call site: method call → object before the dot; <code>new</code> → new instance; <code>call</code>/<code>apply</code>/<code>bind</code> → explicit value; plain call → <code>undefined</code> (strict) or global object (sloppy). Arrow functions use lexical <code>this</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between call, apply and bind?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">72</span><span>What is the difference between call, apply and bind? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>call(thisArg, a, b)</code> and <code>apply(thisArg, [a, b])</code> invoke immediately. <code>bind(thisArg, a)</code> returns a new function with <code>this</code> (and optional arguments) fixed.</p>
+            <pre><code>function greet(greeting) {
+  return `${greeting}, ${this.name}`;
+}
+const user = { name: "Sam" };
+greet.call(user, "Hi");           // "Hi, Sam"
+greet.apply(user, ["Hello"]);     // "Hello, Sam"
+const bound = greet.bind(user, "Hey");
+bound();                          // "Hey, Sam"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Why does this become undefined in a callback?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">73</span><span>Why can this become undefined (or global) inside a callback? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Passing a method as a bare function loses the receiver. Fix with arrow functions, <code>bind</code>, or wrapping.</p>
+            <pre><code>const obj = {
+  name: "A",
+  greet() { console.log(this.name); }
+};
+setTimeout(obj.greet, 0);           // undefined / global
+setTimeout(() =&gt; obj.greet(), 0);   // "A"
+setTimeout(obj.greet.bind(obj), 0); // "A"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Do arrow functions have their own this?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">74</span><span>Do arrow functions have their own this? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No. They inherit <code>this</code> from the enclosing lexical scope. <code>call</code>/<code>apply</code>/<code>bind</code> cannot change an arrow’s <code>this</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a first-class function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">75</span><span>What does it mean that functions are first-class citizens? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Functions can be assigned to variables, passed as arguments, returned from other functions, and stored in data structures — just like any other value.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a higher-order function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">76</span><span>What is a higher-order function? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A function that takes another function as an argument and/or returns a function. Examples: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>debounce</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a pure function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">77</span><span>What is a pure function? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Same inputs always produce the same output, and it has no side effects (no mutation of external state, no I/O). Easier to test and reason about.</p>
+            <pre><code>function add(a, b) { return a + b; } // pure
+let total = 0;
+function addToTotal(x) { total += x; } // impure</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are pure vs impure array methods?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">78</span><span>Which array methods are pure (non-mutating)? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Non-mutating: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>slice</code>, <code>concat</code>, <code>flat</code>, <code>flatMap</code>, <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code>. Mutating: <code>push</code>, <code>pop</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>, <code>fill</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is function currying?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">79</span><span>What is function currying? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Transforming a multi-argument function into a sequence of single-argument functions.</p>
+            <pre><code>const add = (a) =&gt; (b) =&gt; a + b;
+const add5 = add(5);
+add5(3); // 8
+
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length &gt;= fn.length) return fn.apply(this, args);
+    return (...more) =&gt; curried(...args, ...more);
+  };
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is partial application?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">80</span><span>What is partial application? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Fixing some arguments of a function and producing a new function that takes the rest. <code>bind</code> can do this.</p>
+            <pre><code>function multiply(a, b, c) { return a * b * c; }
+const doubleAnd = multiply.bind(null, 2);
+doubleAnd(3, 4); // 24</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the arguments object?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">81</span><span>What is the arguments object? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Array-like object available in non-arrow functions containing the passed arguments. Prefer rest parameters (<code>...args</code>) in modern code.</p>
+            <pre><code>function sum() {
+  return [...arguments].reduce((a, b) =&gt; a + b, 0);
+}
+function sumRest(...nums) {
+  return nums.reduce((a, b) =&gt; a + b, 0);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a generator function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">82</span><span>What is a generator function? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A function declared with <code>function*</code> that can pause with <code>yield</code> and resume later. Returns an iterator.</p>
+            <pre><code>function* range(n) {
+  for (let i = 0; i &lt; n; i++) yield i;
+}
+for (const x of range(3)) console.log(x); // 0 1 2</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a recursive function and what is a base case?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">83</span><span>What is a recursive function and why do you need a base case? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A function that calls itself. The base case stops the recursion; without it you get a stack overflow.</p>
+            <pre><code>function factorial(n) {
+  if (n &lt;= 1) return 1;
+  return n * factorial(n - 1);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is tail call optimization and does JS guarantee it?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">84</span><span>What is tail call optimization? Does JavaScript guarantee it? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Reusing the current stack frame for a tail call. ES2015 specified proper tail calls, but most engines (including V8) do not implement them in the web. Prefer loops or trampolines for deep recursion.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between method and function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">85</span><span>What is the difference between a method and a function? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A method is a function stored as an object property and typically uses <code>this</code>. A standalone function is not attached to an object.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does new work with a constructor function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">86</span><span>What does the new keyword do? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Creates a new object, sets its prototype to <code>Constructor.prototype</code>, binds <code>this</code> to the new object, runs the constructor, and returns the object (unless the constructor explicitly returns another object).</p>
+            <pre><code>function Person(name) {
+  this.name = name;
+}
+const p = new Person("Ada");</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What happens if you forget new with a constructor?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">87</span><span>What happens if you call a constructor without new? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">In non-strict mode, <code>this</code> is the global object and properties leak globally. Classes and strict mode throw or leave <code>this</code> as <code>undefined</code>. ES6 classes always require <code>new</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is function overloading in JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">88</span><span>Does JavaScript support function overloading? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Not in the classical sense — the last declaration wins. Emulate overloads by checking <code>arguments.length</code> or argument types inside one function.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is memoization?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">89</span><span>What is memoization? Implement a simple memoize. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Caching function results by arguments so repeated calls with the same inputs skip recomputation.</p>
+            <pre><code>function memoize(fn) {
+  const cache = new Map();
+  return function (...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+const fib = memoize(function f(n) {
+  return n &lt; 2 ? n : f(n - 1) + f(n - 2);
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is debouncing vs throttling?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">90</span><span>What is the difference between debounce and throttle? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Debounce: run after calls stop for N ms (search input). Throttle: run at most once every N ms (scroll handler).</p>
+            <pre><code>function debounce(fn, wait) {
+  let t;
+  return function (...args) {
+    clearTimeout(t);
+    t = setTimeout(() =&gt; fn.apply(this, args), wait);
+  };
+}
+function throttle(fn, wait) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last &gt;= wait) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 05. OBJECTS & PROTOTYPES ========== -->
+      <div class="category" id="cat-objects">
+        <div class="category-header">
+          <h2>05. Objects &amp; Prototypes</h2>
+          <span>Questions 91–110</span>
+        </div>
+
+        <div class="qa" data-q="How can you create objects in JavaScript?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">91</span><span>What are the common ways to create objects? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Object literal, <code>new Object()</code>, <code>Object.create(proto)</code>, constructor functions, and <code>class</code>.</p>
+            <pre><code>const a = { x: 1 };
+const b = Object.create(null); // no prototype
+const c = new (class { constructor() { this.x = 1; } })();</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the prototype chain?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">92</span><span>What is the prototype chain? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Every object has an internal <code>[[Prototype]]</code> link. Property lookup walks that chain until the property is found or the chain ends at <code>null</code>.</p>
+            <pre><code>const parent = { greet() { return "hi"; } };
+const child = Object.create(parent);
+child.greet(); // "hi"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between __proto__ and prototype?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">93</span><span>What is the difference between __proto__ and Function.prototype? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>obj.__proto__</code> (or better <code>Object.getPrototypeOf</code>) is the object’s prototype link. <code>Fn.prototype</code> is the object that will become the prototype of instances created with <code>new Fn()</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Are classes just syntactic sugar?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">94</span><span>Are ES6 classes just syntactic sugar over prototypes? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Mostly built on the same prototype mechanism, but classes add real semantics: strict mode, non-enumerable methods, required <code>new</code>, <code>super</code>, and private <code>#</code> fields that are not on the prototype.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does inheritance work with class extends?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">95</span><span>How does inheritance work with class extends? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>class Animal {
+  speak() { return "sound"; }
+}
+class Dog extends Animal {
+  speak() { return "bark"; }
+}
+const d = new Dog();
+d.speak(); // "bark"
+d instanceof Animal; // true</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Object.create used for?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">96</span><span>What is Object.create used for? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Creates a new object with a chosen prototype. <code>Object.create(null)</code> makes a pure dictionary with no inherited properties.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you copy an object?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">97</span><span>How do you shallow-copy and deep-copy an object? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Shallow: <code>{...obj}</code> or <code>Object.assign({}, obj)</code>. Deep: <code>structuredClone(obj)</code> (preferred) or careful recursive/JSON approaches (JSON loses types and fails on cycles).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between Object.keys, values and entries?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">98</span><span>What is the difference between Object.keys, values and entries? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>const o = { a: 1, b: 2 };
+Object.keys(o);    // ["a", "b"]
+Object.values(o);  // [1, 2]
+Object.entries(o); // [["a", 1], ["b", 2]]</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do getters and setters work?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">99</span><span>How do getters and setters work? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>const user = {
+  first: "Ada",
+  last: "Lovelace",
+  get fullName() { return `${this.first} ${this.last}`; },
+  set fullName(v) {
+    [this.first, this.last] = v.split(" ");
+  }
+};
+user.fullName; // "Ada Lovelace"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is property descriptor?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">100</span><span>What is a property descriptor? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Metadata for a property: <code>value</code>, <code>writable</code>, <code>enumerable</code>, <code>configurable</code>, or <code>get</code>/<code>set</code>. Controlled via <code>Object.defineProperty</code>.</p>
+            <pre><code>const o = {};
+Object.defineProperty(o, "hidden", {
+  value: 42,
+  enumerable: false,
+  writable: false
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between Map and Object?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">101</span><span>What is the difference between Map and a plain Object? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Map keys can be any value (including objects), insertion order is guaranteed, size is tracked, and there is no prototype pollution risk from key names. Objects are better for JSON-shaped records with string keys.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is WeakMap and when is it useful?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">102</span><span>What is WeakMap and when is it useful? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Keys must be objects; they are held weakly so they can be garbage-collected. Useful for private data associated with DOM nodes or instances without preventing GC.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Set and WeakSet?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">103</span><span>What are Set and WeakSet? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>Set</code> stores unique values of any type. <code>WeakSet</code> stores objects weakly (for membership checks without retaining them).</p>
+            <pre><code>const s = new Set([1, 2, 2, 3]);
+[...s]; // [1, 2, 3]</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does Object.freeze work?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">104</span><span>What do Object.freeze, seal and preventExtensions do? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>preventExtensions</code>: no new props. <code>seal</code>: no new/remove, existing configurable=false. <code>freeze</code>: seal + all data props non-writable (shallow).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between for...in and for...of?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">105</span><span>What is the difference between for...in and for...of? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>for...in</code> enumerates enumerable property keys (including inherited). <code>for...of</code> iterates values of an iterable (arrays, strings, Maps, Sets, generators).</p>
+            <pre><code>const arr = ["a", "b"];
+for (const i in arr) console.log(i); // "0" "1"
+for (const v of arr) console.log(v); // "a" "b"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you check if an object is empty?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">106</span><span>How do you check if an object is empty? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>function isEmpty(obj) {
+  return Object.keys(obj).length === 0;
+}
+// or for own enumerable + symbols:
+Reflect.ownKeys(obj).length === 0</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is prototypal inheritance vs classical?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">107</span><span>How does prototypal inheritance differ from classical inheritance? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Classical: classes instantiate objects; inheritance is class-to-class. Prototypal: objects inherit directly from other objects via the prototype link. JavaScript is prototypal; <code>class</code> is a nicer syntax on top.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What does instanceof check?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">108</span><span>What does the instanceof operator check? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Whether <code>Constructor.prototype</code> appears anywhere in the object’s prototype chain. Can be customized with <code>Symbol.hasInstance</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How can you create an object with no prototype?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">109</span><span>How can you create an object with no prototype? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>const dict = Object.create(null);
+dict.admin = true;
+// dict.toString // undefined — safe from pollution</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Object.assign and its limitations?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">110</span><span>What is Object.assign and its limitations? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Copies enumerable own properties from sources onto a target (shallow). Does not copy descriptors, getters are invoked, and nested objects are shared by reference.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 06. ARRAYS & STRINGS ========== -->
+      <div class="category" id="cat-arrays">
+        <div class="category-header">
+          <h2>06. Arrays &amp; Strings</h2>
+          <span>Questions 111–130</span>
+        </div>
+
+        <div class="qa" data-q="What is the difference between map, filter and reduce?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">111</span><span>What is the difference between map, filter and reduce? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>const nums = [1, 2, 3, 4];
+nums.map(n =&gt; n * 2);        // [2, 4, 6, 8]
+nums.filter(n =&gt; n % 2 === 0); // [2, 4]
+nums.reduce((sum, n) =&gt; sum + n, 0); // 10</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you remove duplicates from an array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">112</span><span>How do you remove duplicates from an array? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>const unique = [...new Set([1, 2, 2, 3])];
+// or filter with indexOf for objects with custom logic</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you flatten a nested array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">113</span><span>How do you flatten a nested array? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>[1, [2, [3]]].flat(Infinity); // [1, 2, 3]
+// or recursive reduce for older environments</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between slice and splice?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">114</span><span>What is the difference between slice and splice? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>slice</code> returns a shallow copy of a portion (non-mutating). <code>splice</code> adds/removes elements in place and returns the removed items.</p>
+            <pre><code>const a = [1, 2, 3, 4];
+a.slice(1, 3);     // [2, 3] — a unchanged
+a.splice(1, 2, 9); // removes 2 items, inserts 9 → a is [1, 9, 4]</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you find the maximum value in an array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">115</span><span>How do you find the maximum value in an array of numbers? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>Math.max(...[3, 1, 4, 1, 5]);
+// or
+[3, 1, 4].reduce((m, n) =&gt; (n &gt; m ? n : m), -Infinity);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you check if an array includes a value?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">116</span><span>How do you check if an array includes a value? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>[1, 2, 3].includes(2); // true
+[1, 2, NaN].includes(NaN); // true (unlike indexOf)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between find and filter?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">117</span><span>What is the difference between find and filter? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>find</code> returns the first matching element (or <code>undefined</code>). <code>filter</code> returns an array of all matches.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you sort an array of numbers correctly?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">118</span><span>How do you sort an array of numbers correctly? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Default <code>sort</code> converts to strings. Provide a compare function.</p>
+            <pre><code>[10, 2, 1].sort((a, b) =&gt; a - b); // [1, 2, 10]
+[10, 2, 1].toSorted((a, b) =&gt; a - b); // non-mutating</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you reverse a string?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">119</span><span>How do you reverse a string? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>function reverse(str) {
+  return str.split("").reverse().join("");
+}
+// Note: does not handle all Unicode graphemes correctly</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you check if a string is a palindrome?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">120</span><span>How do you check if a string is a palindrome? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>function isPalindrome(s) {
+  const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return cleaned === cleaned.split("").reverse().join("");
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between indexOf and lastIndexOf?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">121</span><span>What is the difference between indexOf and lastIndexOf? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>indexOf</code> searches from the start; <code>lastIndexOf</code> from the end. Both return -1 if not found. Prefer <code>includes</code> when you only need a boolean.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you join array elements into a string?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">122</span><span>How do you join array elements into a string? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>["a", "b", "c"].join("-"); // "a-b-c"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What does Array.from do?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">123</span><span>What does Array.from do? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Creates an array from an iterable or array-like object. Optional map function as second argument.</p>
+            <pre><code>Array.from("hi"); // ["h", "i"]
+Array.from({ length: 3 }, (_, i) =&gt; i); // [0, 1, 2]</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you empty an array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">124</span><span>How do you empty an array in place? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>arr.length = 0;
+// or arr.splice(0)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between push/pop and shift/unshift?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">125</span><span>What is the difference between push/pop and shift/unshift? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>push</code>/<code>pop</code> operate at the end (fast). <code>shift</code>/<code>unshift</code> operate at the start (O(n) because elements must move).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you group array items by a key?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">126</span><span>How do you group array items by a property? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>const people = [
+  { name: "A", role: "dev" },
+  { name: "B", role: "dev" },
+  { name: "C", role: "design" }
+];
+// Modern:
+Object.groupBy(people, p =&gt; p.role);
+// Manual:
+people.reduce((acc, p) =&gt; {
+  (acc[p.role] ??= []).push(p);
+  return acc;
+}, {});</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you shuffle an array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">127</span><span>How do you shuffle an array (Fisher–Yates)? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i &gt; 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a sparse array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">128</span><span>What is a sparse array? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An array with “holes” (missing indexes). <code>map</code> and similar methods skip holes; <code>forEach</code> does too. Prefer dense arrays.</p>
+            <pre><code>const a = [];
+a[2] = "x";
+console.log(a.length); // 3
+a.map(x =&gt; x); // [empty × 2, "x"] behavior varies by method</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do template strings help with multiline text?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">129</span><span>How do template literals help with multiline strings? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>const html = `
+  &lt;div&gt;
+    &lt;p&gt;Hello&lt;/p&gt;
+  &lt;/div&gt;
+`;</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you pad a string?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">130</span><span>How do you pad the start or end of a string? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>"5".padStart(3, "0"); // "005"
+"5".padEnd(3, ".");   // "5.."</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 07. ASYNC ========== -->
+      <div class="category" id="cat-async">
+        <div class="category-header">
+          <h2>07. Async, Promises &amp; Event Loop</h2>
+          <span>Questions 131–155</span>
+        </div>
+
+        <div class="qa" data-q="What is the event loop?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">131</span><span>What is the event loop? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">The mechanism that runs JavaScript on a single thread: execute synchronous code on the call stack; when the stack is empty, drain the microtask queue (promises, queueMicrotask), then run one macrotask (timer, I/O, UI), and repeat.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between microtasks and macrotasks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">132</span><span>What is the difference between microtasks and macrotasks? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Microtasks: Promise callbacks, <code>queueMicrotask</code>, <code>MutationObserver</code>. Macrotasks: <code>setTimeout</code>, <code>setInterval</code>, I/O, UI rendering tasks. All microtasks run before the next macrotask.</p>
+            <pre><code>console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+Promise.resolve().then(() =&gt; console.log("C"));
+console.log("D");
+// A D C B</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a Promise?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">133</span><span>What is a Promise and what are its states? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An object representing a future value. States: pending → fulfilled or rejected (settled once, immutable thereafter).</p>
+            <pre><code>const p = new Promise((resolve, reject) =&gt; {
+  setTimeout(() =&gt; resolve("done"), 100);
+});
+p.then(console.log).catch(console.error);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does promise chaining work?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">134</span><span>How does promise chaining work? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Each <code>then</code>/<code>catch</code>/<code>finally</code> returns a new promise. Returning a value fulfills the next promise; throwing or returning a rejected promise rejects it.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Promise.all?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">135</span><span>What is Promise.all and when does it reject? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Fulfills with an array of results in input order when every input fulfills. Rejects on the first rejection.</p>
+            <pre><code>const results = await Promise.all([fetch(a), fetch(b)]);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Promise.all vs allSettled vs race vs any">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">136</span><span>Compare Promise.all, allSettled, race and any. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>all</code>: all fulfill or first reject. <code>allSettled</code>: wait for all, never rejects (gives status per item). <code>race</code>: settles with the first to settle. <code>any</code>: fulfills with first success; rejects with AggregateError only if all reject.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is async/await?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">137</span><span>What is async/await and how does it relate to Promises? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>async</code> functions always return a Promise. <code>await</code> pauses the function until the promise settles, then resumes as a microtask. Errors are thrown and can be caught with <code>try/catch</code>.</p>
+            <pre><code>async function load() {
+  try {
+    const res = await fetch("/api");
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Why can sequential await be slow?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">138</span><span>Why can sequential await be slow and how do you fix it? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Awaiting independent operations one after another adds latencies. Start them together and await <code>Promise.all</code>.</p>
+            <pre><code>// slow
+const a = await fetchA();
+const b = await fetchB();
+
+// fast
+const [a, b] = await Promise.all([fetchA(), fetchB()]);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is wrong with await inside forEach?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">139</span><span>What is wrong with using await inside forEach? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>forEach</code> does not await the async callbacks. Use <code>for...of</code> for sequential work or <code>map</code> + <code>Promise.all</code> for parallel.</p>
+            <pre><code>// wrong
+ids.forEach(async id =&gt; await save(id));
+
+// sequential
+for (const id of ids) await save(id);
+
+// parallel
+await Promise.all(ids.map(id =&gt; save(id)));</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is callback hell?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">140</span><span>What is callback hell and how do Promises help? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Deeply nested callbacks that hurt readability and error handling. Promises and async/await flatten the flow and centralize errors.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you convert a callback API to a Promise?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">141</span><span>How do you promisify a callback-based API? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>function readFilePromise(path) {
+  return new Promise((resolve, reject) =&gt; {
+    fs.readFile(path, (err, data) =&gt; {
+      if (err) reject(err);
+      else resolve(data);
+    });
+  });
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What does setTimeout with 0 do?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">142</span><span>What does setTimeout(fn, 0) actually do? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Schedules <code>fn</code> as a macrotask to run after the current stack and after microtasks. Minimum delay is clamped by the browser (often 4ms nested), not guaranteed exact 0.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you cancel a fetch request?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">143</span><span>How do you cancel a fetch request? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>const controller = new AbortController();
+fetch(url, { signal: controller.signal })
+  .then(r =&gt; r.json())
+  .catch(err =&gt; {
+    if (err.name === "AbortError") console.log("cancelled");
+  });
+controller.abort();</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the output order of mixed sync, promise and timeout?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">144</span><span>Predict the output: sync + Promise + setTimeout. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>console.log(1);
+setTimeout(() =&gt; console.log(2), 0);
+Promise.resolve().then(() =&gt; console.log(3));
+console.log(4);
+// 1 4 3 2</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Does async function run synchronously until await?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">145</span><span>Does an async function run synchronously until the first await? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Yes. Code before the first <code>await</code> runs immediately; the rest is scheduled as a microtask after the awaited promise settles.</p>
+            <pre><code>async function f() {
+  console.log("inside");
+  await null;
+  console.log("after");
+}
+console.log("before");
+f();
+console.log("between");
+// before, inside, between, after</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you handle errors in async/await?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">146</span><span>How do you handle errors with async/await? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Wrap <code>await</code> in <code>try/catch</code>, or attach <code>.catch</code> to the promise returned by the async function.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is queueMicrotask?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">147</span><span>What is queueMicrotask used for? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Schedules a function on the microtask queue without creating a Promise. Useful when you need microtask timing without the overhead or semantics of Promise resolution.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between then and await?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">148</span><span>What is the practical difference between .then and await? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">They are equivalent in capability. <code>await</code> is usually clearer for sequential logic; <code>then</code> chains are fine for simple pipelines. Errors with <code>await</code> use <code>try/catch</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you implement a sleep function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">149</span><span>How do you implement a sleep / delay function? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+await sleep(1000);</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a race condition in async JS?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">150</span><span>What is a race condition in asynchronous JavaScript? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When the correctness of the program depends on the unpredictable order of async completions (e.g. outdated response overwriting newer UI state). Fix with abort controllers, request ids, or ignoring stale responses.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does finally work on promises?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">151</span><span>How does Promise.prototype.finally work? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Runs after settle (fulfill or reject) for cleanup. Passes through the original fulfillment value or rejection reason (unless the finally handler throws).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Can you await a non-promise?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">152</span><span>Can you await a non-promise value? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Yes. Non-promise values are wrapped as if with <code>Promise.resolve</code>, so <code>await 5</code> yields 5.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the microtask checkpoint?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">153</span><span>What is the microtask checkpoint in the event loop? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">After each macrotask (and after script evaluation), the engine runs all queued microtasks before rendering or the next macrotask. Newly queued microtasks during that drain also run in the same turn.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you retry a failed async operation?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">154</span><span>How would you implement retry with backoff for a failed async call? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <pre><code>async function retry(fn, attempts = 3, delay = 300) {
+  let lastError;
+  for (let i = 0; i &lt; attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      await new Promise((r) =&gt; setTimeout(r, delay * 2 ** i));
+    }
+  }
+  throw lastError;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is top-level await?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">155</span><span>What is top-level await? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">In ES modules you can use <code>await</code> at the top level. The module’s evaluation is deferred until the awaited promise settles; importers wait for it.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 08. ES6+ ========== -->
+      <div class="category" id="cat-es6">
+        <div class="category-header">
+          <h2>08. ES6+ Features</h2>
+          <span>Questions 156–170</span>
+        </div>
+
+        <div class="qa" data-q="What are ES modules vs CommonJS?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">156</span><span>What is the difference between ES modules and CommonJS? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">ESM: static <code>import</code>/<code>export</code>, strict mode, async loading, top-level await. CJS: dynamic <code>require</code>, <code>module.exports</code>, synchronous. Browsers use ESM; Node supports both.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between named and default exports?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">157</span><span>What is the difference between named and default exports? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>// named
+export const a = 1;
+export function b() {}
+import { a, b } from "./mod.js";
+
+// default
+export default function () {}
+import main from "./mod.js";</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are iterators and the iterable protocol?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">158</span><span>What are iterators and the iterable protocol? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An iterable has <code>[Symbol.iterator]()</code> that returns an iterator with a <code>next()</code> method producing <code>{ value, done }</code>. Used by <code>for...of</code>, spread, and many APIs.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is a Proxy?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">159</span><span>What is a Proxy and what can you intercept? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An object that wraps another and intercepts operations (get, set, apply, construct, etc.) via traps. Used for validation, logging, reactive systems.</p>
+            <pre><code>const target = { x: 1 };
+const proxy = new Proxy(target, {
+  get(obj, prop) {
+    console.log("get", prop);
+    return obj[prop];
+  }
+});
+proxy.x; // logs "get x"</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Reflect?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">160</span><span>What is the Reflect API? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A built-in object with methods that mirror language operations (<code>Reflect.get</code>, <code>set</code>, <code>construct</code>, …). Useful inside Proxy traps to forward default behavior.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are tagged template literals?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">161</span><span>What are tagged template literals? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A function receives the string parts and interpolated values for custom processing (escaping, i18n, CSS-in-JS).</p>
+            <pre><code>function tag(strings, ...values) {
+  return strings.reduce((out, s, i) =&gt; out + s + (values[i] ?? ""), "");
+}
+tag`Hello ${"world"}`;</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Object.groupBy?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">162</span><span>What is Object.groupBy / Map.groupBy? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Groups iterable items by a callback key into a plain object or Map (ES2024).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between for await...of and for...of?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">163</span><span>What is for await...of used for? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Iterates async iterables (objects with <code>[Symbol.asyncIterator]</code>), awaiting each produced promise.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are private class fields?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">164</span><span>What are private class fields and methods? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Declared with <code>#</code>. Truly private to the class body; not accessible from outside or from subclasses via normal property access.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is static initialization block?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">165</span><span>What is a static initialization block in a class? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A <code>static { }</code> block that runs once when the class is evaluated, useful for complex static setup.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the nullish assignment operator?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">166</span><span>What is the logical nullish assignment operator (??=)? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>let x = null;
+x ??= 10; // x becomes 10
+x ??= 20; // x stays 10</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What are logical assignment operators?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">167</span><span>What are &amp;&amp;= and ||= assignment operators? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>x &amp;&amp;= y</code> assigns <code>y</code> only if <code>x</code> is truthy. <code>x ||= y</code> assigns if <code>x</code> is falsy.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is Array.prototype.at?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">168</span><span>What is Array.prototype.at / String.prototype.at? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Access by index with support for negative indexes from the end.</p>
+            <pre><code>[10, 20, 30].at(-1); // 30</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between replace and replaceAll?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">169</span><span>What is the difference between replace and replaceAll? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>replace</code> with a string pattern replaces only the first match. <code>replaceAll</code> replaces every match. With a global regex, <code>replace</code> also replaces all.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is dynamic import?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">170</span><span>What is dynamic import()? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>import("./module.js")</code> returns a Promise of the module namespace. Enables code-splitting and conditional loading.</p>
+            <pre><code>const mod = await import("./utils.js");
+mod.helper();</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 09. DOM & BROWSER ========== -->
+      <div class="category" id="cat-dom">
+        <div class="category-header">
+          <h2>09. DOM &amp; Browser APIs</h2>
+          <span>Questions 171–185</span>
+        </div>
+
+        <div class="qa" data-q="What is the DOM?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">171</span><span>What is the DOM? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Document Object Model — a tree representation of the HTML document that JavaScript can read and mutate.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you select elements in the DOM?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">172</span><span>How do you select DOM elements? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>document.getElementById("app");
+document.querySelector(".item");
+document.querySelectorAll("li");
+element.closest(".card");</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is event delegation?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">173</span><span>What is event delegation and why use it? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Attach one listener on a parent and handle events from children via <code>event.target</code>. Works for dynamic elements and reduces listener count.</p>
+            <pre><code>list.addEventListener("click", (e) =&gt; {
+  if (e.target.matches("button.delete")) {
+    e.target.closest("li").remove();
+  }
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between bubbling and capturing?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">174</span><span>What is the difference between event bubbling and capturing? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Capturing: root → target. Bubbling: target → root. Listeners default to bubble phase; pass <code>true</code> as third argument (or <code>{ capture: true }</code>) for capture.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you stop event propagation and default behavior?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">175</span><span>How do you stop propagation and prevent default? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>e.stopPropagation();      // don't reach other nodes
+e.stopImmediatePropagation(); // also skip other listeners on same node
+e.preventDefault();       // cancel default action (form submit, link)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between localStorage sessionStorage and cookies?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">176</span><span>Compare localStorage, sessionStorage and cookies. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>localStorage</code>: persistent, ~5MB, not sent to server. <code>sessionStorage</code>: per-tab session. Cookies: small, sent with requests, can have expiry/HttpOnly/Secure/SameSite.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you create and insert a DOM element?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">177</span><span>How do you create and insert a DOM element? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <pre><code>const li = document.createElement("li");
+li.textContent = "Item";
+list.appendChild(li);
+// or list.insertAdjacentHTML("beforeend", "&lt;li&gt;Item&lt;/li&gt;");</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between textContent and innerHTML?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">178</span><span>What is the difference between textContent and innerHTML? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>textContent</code> sets/gets plain text (safe). <code>innerHTML</code> parses HTML (XSS risk if used with untrusted data).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does the browser paint and reflow?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">179</span><span>What are reflow and repaint? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Reflow (layout): recalculating geometry. Repaint: updating pixels without layout change. Avoid forced synchronous layout by batching DOM reads and writes.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is requestAnimationFrame?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">180</span><span>What is requestAnimationFrame used for? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Schedules a callback before the next repaint — ideal for animations so they stay in sync with the display refresh.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you measure element size?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">181</span><span>How do you measure an element’s size and position? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>el.getBoundingClientRect();
+el.offsetWidth; el.clientHeight;
+// ResizeObserver for changes</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the History API?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">182</span><span>What is the History API used for in SPAs? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>history.pushState</code> / <code>replaceState</code> change the URL without a full reload; <code>popstate</code> fires on back/forward. Used for client-side routing.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is CORS?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">183</span><span>What is CORS at a high level? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Cross-Origin Resource Sharing — browser security feature controlling whether a web page can read responses from another origin. Servers opt in with CORS headers.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is the difference between defer and async script attributes?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">184</span><span>What is the difference between defer and async on script tags? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Both download without blocking HTML parse. <code>async</code> executes as soon as downloaded (order not preserved). <code>defer</code> executes in order after the document is parsed.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you safely set HTML from user content?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">185</span><span>How do you safely display user-provided content in the DOM? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Prefer <code>textContent</code>. If HTML is required, sanitize with a trusted library (e.g. DOMPurify). Never assign untrusted strings to <code>innerHTML</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 10. ERRORS & BEST PRACTICES ========== -->
+      <div class="category" id="cat-error">
+        <div class="category-header">
+          <h2>10. Errors, Security &amp; Best Practices</h2>
+          <span>Questions 186–195</span>
+        </div>
+
+        <div class="qa" data-q="What are the main Error types?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">186</span><span>What are common built-in Error types? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>Error</code>, <code>TypeError</code>, <code>ReferenceError</code>, <code>SyntaxError</code>, <code>RangeError</code>, <code>URIError</code>, <code>AggregateError</code>.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How does try/catch/finally work?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">187</span><span>How does try / catch / finally work? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><code>try</code> runs guarded code; <code>catch</code> handles thrown errors; <code>finally</code> always runs for cleanup. <code>catch</code> only handles synchronous throws and awaited rejections inside the try.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is strict mode?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">188</span><span>What is strict mode and what does it change? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Enabled with <code>"use strict"</code> or automatically in modules/classes. Throws on silent failures (assignment to undeclared vars, duplicate params), sets <code>this</code> to <code>undefined</code> in plain calls, and disallows some legacy features.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is XSS and how do you prevent it in JS apps?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">189</span><span>What is XSS and how do you prevent it on the client? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Cross-Site Scripting — injecting script into pages viewed by others. Prevent by treating user content as text, sanitizing HTML, using CSP, and avoiding dangerous sinks (<code>innerHTML</code>, <code>eval</code>, <code>document.write</code>).</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is CSRF at a high level?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">190</span><span>What is CSRF at a high level? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Cross-Site Request Forgery — tricking a user’s browser into sending authenticated requests to another site. Mitigations: SameSite cookies, anti-CSRF tokens, checking Origin/Referer.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you avoid memory leaks in JS apps?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">191</span><span>How do you avoid memory leaks in JavaScript applications? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Remove event listeners, clear timers, drop references to large detached DOM trees, avoid accidental globals, and be careful with closures that retain large objects.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Why prefer const and let over var?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">192</span><span>Why prefer const and let over var? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Block scoping, TDZ catches use-before-define bugs, no accidental redeclaration, and <code>const</code> signals intent that a binding should not be reassigned.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is defensive programming with APIs?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">193</span><span>What are good practices when consuming external APIs? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Validate and type-check responses, handle non-OK HTTP statuses, set timeouts/aborts, retry transient failures carefully, and never trust client-side checks alone for security.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="How do you debug JavaScript effectively?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">194</span><span>How do you debug JavaScript effectively? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Browser DevTools breakpoints, <code>debugger</code> statement, conditional breakpoints, network and performance panels, structured logging, and reproducing with minimal examples.</p>
+          </div>
+        </div>
+
+        <div class="qa" data-q="What is tree shaking?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">195</span><span>What is tree shaking? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Dead-code elimination in bundlers that removes unused ES module exports. Works best with static <code>import</code>/<code>export</code> and side-effect-free modules.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 11. CODING EXERCISES ========== -->
+      <div class="category" id="cat-coding">
+        <div class="category-header">
+          <h2>11. Coding Exercises</h2>
+          <span>Questions 196–200</span>
+        </div>
+
+        <div class="qa" data-q="Implement flatten without flat">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">196</span><span>Implement a deep flatten function without using Array.flat. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>function flatten(arr) {
+  return arr.reduce(
+    (acc, item) =&gt;
+      Array.isArray(item) ? acc.concat(flatten(item)) : acc.concat(item),
+    []
+  );
+}
+flatten([1, [2, [3, 4]], 5]); // [1, 2, 3, 4, 5]</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Implement Promise.all">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">197</span><span>Implement a simplified Promise.all. <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <pre><code>function promiseAll(iterable) {
+  return new Promise((resolve, reject) =&gt; {
+    const items = Array.from(iterable);
+    if (items.length === 0) return resolve([]);
+    const results = new Array(items.length);
+    let remaining = items.length;
+    items.forEach((item, i) =&gt; {
+      Promise.resolve(item).then(
+        (value) =&gt; {
+          results[i] = value;
+          remaining -= 1;
+          if (remaining === 0) resolve(results);
+        },
+        reject
+      );
+    });
+  });
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Implement debounce">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">198</span><span>Implement debounce. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <pre><code>function debounce(fn, wait) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() =&gt; fn.apply(this, args), wait);
+  };
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Implement deep equality">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">199</span><span>Implement a deep equality check for plain objects and arrays. <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <pre><code>function deepEqual(a, b) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || a === null || typeof b !== "object" || b === null)
+    return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every((key) =&gt; deepEqual(a[key], b[key]));
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="qa" data-q="Implement a simple EventEmitter">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">200</span><span>Implement a minimal EventEmitter (on / off / emit). <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <pre><code>class EventEmitter {
+  constructor() {
+    this.events = Object.create(null);
+  }
+  on(event, listener) {
+    (this.events[event] ??= []).push(listener);
+    return () =&gt; this.off(event, listener);
+  }
+  off(event, listener) {
+    const list = this.events[event];
+    if (!list) return;
+    this.events[event] = list.filter((l) =&gt; l !== listener);
+  }
+  emit(event, ...args) {
+    (this.events[event] || []).forEach((l) =&gt; l(...args));
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top: 32px; color: var(--muted); font-size: 13px;">
+        Tip: Click any question to expand the answer and example. Use the search box to filter by keyword.
+        Practice explaining each answer out loud and typing the examples in a console.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" href="#"><span class="brand-mark">T</span>TechPrep</a>
+    <p>Learn continuously. Practice consistently. Grow professionally.</p>
+    <p>© 2027 TechPrep · JavaScript interview pack (200 Q&amp;A)</p>
+  </div>
+</footer>
+
+<script>
+  function toggleQA(el) {
+    const qa = el.closest(".qa");
+    qa.classList.toggle("open");
+  }
+
+  const searchInput = document.getElementById("searchInput");
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    document.querySelectorAll(".qa").forEach((item) => {
+      const text = (item.getAttribute("data-q") || "") + " " + item.textContent;
+      item.style.display = !q || text.toLowerCase().includes(q) ? "" : "none";
+    });
+  });
+</script>
+</body>
+</html>

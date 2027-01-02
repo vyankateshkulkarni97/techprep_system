@@ -1,26 +1,1892 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React Learning | TechPrep</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../../assets/css/main.css"><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React 200 Interview Questions &amp; Answers | TechPrep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2234;
+      --border: #2a3548;
+      --text: #e8edf5;
+      --muted: #9aa8c0;
+      --accent: #61dafb;
+      --accent-soft: rgba(97, 218, 251, 0.12);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --orange: #f59e0b;
+      --code-bg: #0d111c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 18px; color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #61dafb; color: #0b0f19;
+      display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    }
+    .nav { display: flex; gap: 20px; }
+    .nav a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 10px;
+      background: #61dafb; color: #0b0f19; font-weight: 600;
+      font-size: 14px; border: none; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+    }
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .breadcrumb a { color: var(--muted); }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 600px; margin-bottom: 20px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats {
+      display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 18px; min-width: 120px;
+    }
+    .stat strong { display: block; font-size: 22px; font-weight: 700; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .section { padding: 40px 0; }
+    .toc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; margin-bottom: 32px;
+    }
+    .toc h2 { font-size: 15px; margin-bottom: 12px; }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .toc a {
+      display: block; padding: 8px 12px; border-radius: 8px;
+      background: var(--surface-2); color: var(--text); font-size: 13px;
+      font-weight: 500;
+    }
+    .toc a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+    .category { margin-bottom: 40px; }
+    .category-header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 16px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .category-header h2 { font-size: 22px; font-weight: 700; }
+    .category-header span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .qa {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 12px; overflow: hidden;
+    }
+    .qa-q {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px 18px; cursor: pointer; user-select: none;
+      font-weight: 600; font-size: 14.5px;
+    }
+    .qa-q:hover { background: var(--surface-2); }
+    .q-num {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    }
+    .qa-a {
+      display: none; padding: 0 18px 18px 62px;
+      border-top: 1px solid transparent;
+    }
+    .qa.open .qa-a { display: block; border-top-color: var(--border); padding-top: 14px; }
+    .qa.open .qa-q { background: var(--surface-2); }
+    .answer { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .answer strong { color: var(--text); }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; color: #c9d4e8;
+      margin-top: 8px;
+    }
+    code { font-family: inherit; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+      vertical-align: middle;
+    }
+    .tag-beginner { background: var(--green-soft); color: var(--green); }
+    .tag-intermediate { background: rgba(245, 158, 11, 0.15); color: var(--orange); }
+    .tag-advanced { background: var(--accent-soft); color: var(--accent); }
+    .site-footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+    .site-footer .brand { justify-content: center; margin-bottom: 8px; color: white; }
+    .search-bar { margin-bottom: 24px; }
+    .search-bar input {
+      width: 100%; padding: 12px 16px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar input::placeholder { color: var(--muted); }
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      h1 { font-size: 28px; }
+      .qa-a { padding-left: 18px; }
+      .q-num { width: 28px; height: 28px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-    <nav class="nav" id="mainNav">
+    <a class="brand" href="#"><span class="brand-mark">T</span>TechPrep</a>
+    <nav class="nav">
       <a href="../../../index.html">Home</a>
       <a href="../../../index.html#technologies">Technologies</a>
-      <a href="../../../index.html#interview">Interview Prep</a>
-      <a href="../../../index.html#roadmap">Roadmap</a>
+      <a href="#toc">Topics</a>
+      <a href="#cat-basics">Basics</a>
+      <a href="#cat-hooks">Hooks</a>
+      <a href="#cat-state">State</a>
+      <a href="#cat-perf">Performance</a>
     </nav>
-    <a class="btn header-cta" href="../../../index.html#technologies">Start learning</a>
-    <button class="menu-button" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+    <a class="btn" href="#cat-basics">Start practice →</a>
   </div>
 </header>
-<main><section class="hero"><div class="container"><div class="breadcrumb"><a href="../../../index.html">Home</a> / <a href="../index.html">Frontend Development</a> / React</div><span class="eyebrow">Learning & interview guide</span><h1>React</h1><p>Components, props, state, hooks, routing, forms and performance.</p><div class="hero-actions"><a class="btn" href="#study-plan">Start learning →</a><a class="btn btn-outline" href="#interview-questions">Interview questions</a></div></div></section>
-<section class="section" id="study-plan"><div class="container content-layout"><div>
-<div class="panel"><span class="eyebrow">Study plan</span><h2>What you should learn</h2><p>Follow these topics in order. Add your own notes and practical exercises as you progress.</p><div class="topic-list" style="margin-top:18px"><a class="topic-link" href="#topic-1"><span>01. Fundamentals and terminology</span><span>→</span></a><a class="topic-link" href="#topic-2"><span>02. Core concepts and architecture</span><span>→</span></a><a class="topic-link" href="#topic-3"><span>03. Common operations and practical examples</span><span>→</span></a><a class="topic-link" href="#topic-4"><span>04. Error handling and troubleshooting</span><span>→</span></a><a class="topic-link" href="#topic-5"><span>05. Security, performance and best practices</span><span>→</span></a><a class="topic-link" href="#topic-6"><span>06. Frequently asked interview questions</span><span>→</span></a><a class="topic-link" href="#topic-7"><span>07. Scenario-based questions and real-world use cases</span><span>→</span></a></div></div>
-<div class="panel" id="interview-questions"><span class="eyebrow">Interview preparation</span><h2>Starter interview questions</h2><p>Use these prompts to practise explaining concepts in your own words.</p><ul><li>What is React, and where is it used?</li><li>Explain the core architecture or working principles of React.</li><li>What are the most important best practices when working with React?</li><li>How would you troubleshoot a common issue in React?</li><li>Describe a practical project or real-world scenario where you used React.</li></ul></div>
-<div class="panel"><h2>Practical preparation checklist</h2><ul><li>Explain the fundamentals without reading notes.</li><li>Complete at least one hands-on exercise.</li><li>Prepare one real-world example from a project.</li><li>Revise common errors and troubleshooting steps.</li><li>Practise answering questions aloud.</li></ul></div>
-</div><aside><div class="panel"><h2>Learning levels</h2><div class="topic-list"><a class="topic-link" href="#topic-1">Beginner <span>→</span></a><a class="topic-link" href="#topic-3">Intermediate <span>→</span></a><a class="topic-link" href="#topic-5">Advanced <span>→</span></a></div></div><div class="callout"><strong>Tip</strong><br>For each topic, learn the concept, write a small example, then explain when you would use it in a real project.</div><div class="panel" style="margin-top:18px"><h3>Next step</h3><p>Question bank, MCQ quiz, answer explanations and progress tracking can be added when the backend is connected.</p></div></aside>
-</div></section></main>
-<footer class="site-footer"><div class="container">
-  <a class="brand" style="justify-content:center;color:white" href="../../../index.html"><span class="brand-mark">T</span>TechPrep</a>
-  <p>Learn continuously. Practice consistently. Grow professionally.</p>
-  <p>© 2027 TechPrep. Learning resources for developers.</p>
-</div></footer><script src="../../../assets/js/main.js"></script></body></html>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb">Home / Frontend Development / React</div>
+      <span class="eyebrow">Interview preparation</span>
+      <h1>React — 200 Questions &amp; Answers</h1>
+      <p>Components, JSX, hooks, state, effects, performance, Context, Redux, React 19 features, Server Components and coding patterns — each with clear explanations and examples.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#cat-basics">Browse questions</a>
+        <a class="btn btn-outline" href="#toc">Topic index</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>200</strong><span>Questions</span></div>
+        <div class="stat"><strong>12</strong><span>Categories</span></div>
+        <div class="stat"><strong>React 19 ready</strong><span>Modern coverage</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="search-bar">
+        <input type="search" id="searchInput" placeholder="Filter questions (e.g. useEffect, memo, keys, Redux, Suspense)…" autocomplete="off">
+      </div>
+
+      <div class="toc" id="toc">
+        <h2>Topic index</h2>
+        <div class="toc-grid">
+          <a href="#cat-basics">01. Fundamentals (1–25)</a>
+          <a href="#cat-jsx">02. JSX &amp; Rendering (26–40)</a>
+          <a href="#cat-hooks">03. Hooks Core (41–70)</a>
+          <a href="#cat-effects">04. Effects &amp; Lifecycle (71–90)</a>
+          <a href="#cat-state">05. State Design (91–110)</a>
+          <a href="#cat-perf">06. Performance (111–130)</a>
+          <a href="#cat-context">07. Context &amp; Composition (131–145)</a>
+          <a href="#cat-forms">08. Forms &amp; Events (146–160)</a>
+          <a href="#cat-advanced">09. Advanced &amp; React 19 (161–180)</a>
+          <a href="#cat-ecosystem">10. Ecosystem (181–195)</a>
+          <a href="#cat-coding">11. Coding Exercises (196–200)</a>
+        </div>
+      </div>
+
+      <div class="category" id="cat-basics">
+        <div class="category-header">
+          <h2>01. Fundamentals</h2>
+          <span>Questions 1–25</span>
+        </div>
+
+        <div class="qa" data-q="What is React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">1</span><span>What is React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React is a JavaScript library for building user interfaces from reusable components. It uses a declarative model and a virtual DOM (reconciler) to update the real DOM efficiently. Owned by Meta and the open-source community.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is a component in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">2</span><span>What is a component in React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A component is a reusable piece of UI. Function components are plain functions that return JSX. Class components extend React.Component. Modern React prefers function components + hooks.</p>
+            <pre><code>function Button({ label }) {
+  return <button type="button">{label}</button>;
+}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between a library and a framework?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">3</span><span>What is the difference between a library and a framework? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React is a library focused on the view layer — you choose routing, data fetching, and build tools. A framework (e.g. Next.js, Remix) provides structure and conventions around React.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">4</span><span>What is JSX? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">JSX is a syntax extension that looks like HTML inside JavaScript. Tools (Babel, TypeScript, SWC) transform it into React.createElement or the modern JSX runtime calls.</p>
+            <pre><code>const el = <h1 className="title">Hello</h1>;
+// roughly: React.createElement("h1", { className: "title" }, "Hello")</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="Why must JSX have one parent element?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">5</span><span>Why must JSX have one parent element? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A component must return a single root node (or an array/fragment). Use &lt;Fragment&gt; or &lt;&gt;...&lt;/&gt; when you need multiple siblings without an extra DOM node.</p>
+            <pre><code>return (
+  <>
+    <Header />
+    <Main />
+  </>
+);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between props and state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">6</span><span>What is the difference between props and state? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Props are inputs passed from parent to child (read-only for the child). State is data owned by the component that can change over time via a setter, triggering a re-render.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Are props immutable?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">7</span><span>Are props immutable? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Yes from the child's perspective — never mutate props. The parent owns that data and can pass a new value on the next render.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is one-way data flow?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">8</span><span>What is one-way data flow? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Data flows down via props; events and updates flow up via callbacks. This makes the UI predictable and easier to debug.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the virtual DOM?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">9</span><span>What is the virtual DOM? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An in-memory representation of the UI. React compares the new tree with the previous one (reconciliation) and applies minimal updates to the real DOM.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is reconciliation?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">10</span><span>What is reconciliation? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">The process of comparing the previous and next element trees to decide which DOM updates to make. Keys help React match list items correctly across renders.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are keys and why are they important?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">11</span><span>What are keys and why are they important? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Keys help React identify which items changed, were added, or removed in a list. Use stable unique IDs from data — not array indexes when the list can reorder or filter.</p>
+            <pre><code>{items.map(item => (
+  <li key={item.id}>{item.name}</li>
+))}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="Why is using the array index as a key often a bad idea?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">12</span><span>Why is using the array index as a key often a bad idea? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">If the list reorders, filters, or inserts, indexes change and React may reuse the wrong component state (e.g. inputs keep the wrong values).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between controlled and uncontrolled components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">13</span><span>What is the difference between controlled and uncontrolled components? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Controlled: form value lives in React state and updates via onChange. Uncontrolled: the DOM holds the value; you read it via a ref or FormData when needed.</p>
+            <pre><code>// Controlled
+const [name, setName] = useState("");
+<input value={name} onChange={e => setName(e.target.value)} /></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is lifting state up?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">14</span><span>What is lifting state up? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Moving state to the closest common parent so sibling components can share and synchronize it through props and callbacks.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is conditional rendering?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">15</span><span>What is conditional rendering? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Rendering different UI based on conditions using if/else, ternary, or logical &amp;&amp;.</p>
+            <pre><code>{isLoggedIn ? <Dashboard /> : <Login />}
+{error && <p className="error">{error}</p>}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="How do you render a list in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">16</span><span>How do you render a list in React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Map an array to elements and provide a stable key for each item.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the children prop?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">17</span><span>What is the children prop? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A special prop containing whatever was nested between a component's opening and closing tags. Enables composition.</p>
+            <pre><code>function Card({ children }) {
+  return <div className="card">{children}</div>;
+}
+<Card><p>Content</p></Card></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is composition vs inheritance in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">18</span><span>What is composition vs inheritance in React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React favors composition (nesting components, children, render props, hooks) over class inheritance for reuse.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What does React.createElement do?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">19</span><span>What does React.createElement do? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Creates a React element (a plain object describing a node). JSX compiles to createElement or the automatic JSX runtime.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between an element and a component?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">20</span><span>What is the difference between an element and a component? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An element is an immutable description of UI (object). A component is a function or class that returns elements.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is React.StrictMode?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">21</span><span>What is React.StrictMode? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A development helper that double-invokes certain functions (render, effects) to surface impure code and missing cleanups. It does not affect production builds.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why does useEffect run twice in development?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">22</span><span>Why does useEffect run twice in development? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Strict Mode mounts, unmounts, and remounts to verify that effects clean up correctly and that components are resilient to remounting.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between client and server rendering?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">23</span><span>What is the difference between client and server rendering? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">CSR: browser downloads JS and builds the UI. SSR: server sends HTML first, then hydrates. SSR improves first paint and SEO; frameworks like Next.js support both.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is hydration?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">24</span><span>What is hydration? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Attaching event handlers and React state to server-rendered HTML so the page becomes interactive without redrawing everything.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are pure components / pure render functions?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">25</span><span>What are pure components / pure render functions? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Given the same props and state, they return the same output and have no side effects during render. Required for correct React behavior and for the React Compiler.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-jsx">
+        <div class="category-header">
+          <h2>02. JSX &amp; Rendering</h2>
+          <span>Questions 26–40</span>
+        </div>
+
+        <div class="qa" data-q="Why is className used instead of class in JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">26</span><span>Why is className used instead of class in JSX? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">class is a reserved word in JavaScript. JSX uses className to set the DOM class attribute.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you comment in JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">27</span><span>How do you comment in JSX? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Use {/* comment */} inside JSX. Regular // works only in the JS portion of the file.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you embed JavaScript expressions in JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">28</span><span>How do you embed JavaScript expressions in JSX? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Wrap expressions in curly braces: {value}, {user.name}, {items.map(...)}.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Can you use if statements inside JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">29</span><span>Can you use if statements inside JSX? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Not directly inside the return tree. Use ternary, &amp;&amp;, or compute variables before the return.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What happens when you return null from a component?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">30</span><span>What happens when you return null from a component? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React renders nothing for that component (no DOM node).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between null, undefined, true, and false in JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">31</span><span>What is the difference between null, undefined, true, and false in JSX? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">false, null, undefined, and true are ignored and render nothing. 0 and empty string do render — a common pitfall with count &amp;&amp; &lt;Badge /&gt; when count is 0.</p>
+            <pre><code>{count > 0 && <Badge count={count} />} // safer than {count && ...}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="How does React batch state updates?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">32</span><span>How does React batch state updates? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React 18+ batches state updates in event handlers, timeouts, promises, and native handlers into a single re-render when possible.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why doesn't setState update state immediately?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">33</span><span>Why doesn't setState update state immediately? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">State is a snapshot for the current render. setState schedules a re-render; the local variable does not change until the next render.</p>
+            <pre><code>setCount(count + 1);
+setCount(count + 1); // still based on same snapshot → +1 total
+setCount(c => c + 1);
+setCount(c => c + 1); // functional updates → +2</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is a functional state update?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">34</span><span>What is a functional state update? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Passing a function to the setter: setState(prev => next). Use it when the next value depends on the previous one, especially with batching or async code.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="When does a React component re-render?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">35</span><span>When does a React component re-render? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When its own state changes, when its parent re-renders (by default), or when a context value it consumes changes. memo can skip parent-driven re-renders if props are equal.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between mounting and updating?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">36</span><span>What is the difference between mounting and updating? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Mounting is the first insert into the tree. Updating is a subsequent re-render due to state/props/context changes.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is React.createRoot?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">37</span><span>What is React.createRoot? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">The React 18+ API to create a root and render an app: createRoot(domNode).render(&lt;App /&gt;). Replaces the old ReactDOM.render.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you pass multiple children / slots?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">38</span><span>How do you pass multiple children / slots? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Use children, multiple named props that accept nodes, or compound components.</p>
+            <pre><code><Modal title={<h2>Hi</h2>} footer={<Button>OK</Button>}>
+  Body content
+</Modal></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What are fragments and when do you need keys on them?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">39</span><span>What are fragments and when do you need keys on them? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Fragments group children without a DOM node. When mapping to fragments, use &lt;Fragment key={id}&gt; (the short &lt;&gt; syntax cannot take attributes).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is dangerouslySetInnerHTML and when is it risky?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">40</span><span>What is dangerouslySetInnerHTML and when is it risky? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Injects raw HTML. Dangerous with untrusted content (XSS). Prefer textContent or a sanitizer if HTML is required.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-hooks">
+        <div class="category-header">
+          <h2>03. Hooks Core</h2>
+          <span>Questions 41–70</span>
+        </div>
+
+        <div class="qa" data-q="What are React Hooks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">41</span><span>What are React Hooks? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Functions starting with use that let function components use state, lifecycle-like behavior, context, refs, and more.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are the Rules of Hooks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">42</span><span>What are the Rules of Hooks? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">1) Only call hooks at the top level (not in loops, conditions, or nested functions). 2) Only call them from React function components or custom hooks. React relies on call order to match state.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why can't hooks be called conditionally?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">43</span><span>Why can't hooks be called conditionally? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React associates hook state with the order of calls. Skipping a call shifts the order and mixes up state between hooks.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How does useState work?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">44</span><span>How does useState work? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">useState(initial) returns [value, setValue]. Calling setValue queues a re-render with the new value. Initial state is used only on the first mount.</p>
+            <pre><code>const [count, setCount] = useState(0);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="How do you initialize useState lazily?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">45</span><span>How do you initialize useState lazily? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Pass a function: useState(() => expensive()). React calls it only on the initial mount.</p>
+            <pre><code>const [data, setData] = useState(() => JSON.parse(localStorage.getItem("data")));</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="Does useState merge objects like class setState?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">46</span><span>Does useState merge objects like class setState? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No. It replaces the previous value. Spread the old object when updating a field.</p>
+            <pre><code>setUser(prev => ({ ...prev, name: "Ada" }));</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is useReducer and when would you use it?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">47</span><span>What is useReducer and when would you use it? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">An alternative to useState for complex state logic or when the next state depends on the previous in structured ways. Similar to Redux reducers.</p>
+            <pre><code>const [state, dispatch] = useReducer(reducer, initialState);
+dispatch({ type: "increment" });</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is useRef used for?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">48</span><span>What is useRef used for? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Holds a mutable value that persists across renders without causing re-renders. Common uses: DOM references and storing previous values or timers.</p>
+            <pre><code>const inputRef = useRef(null);
+useEffect(() => { inputRef.current.focus(); }, []);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between useRef and useState?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">49</span><span>What is the difference between useRef and useState? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Updating a ref does not trigger a re-render. Updating state does. Use ref for values the UI does not need to display.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useContext?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">50</span><span>What is useContext? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Reads the nearest Context.Provider value above in the tree. Re-renders when that value changes.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useMemo?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">51</span><span>What is useMemo? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Caches a computed value until dependencies change. Use for expensive calculations or to stabilize object/array identities passed to memoized children.</p>
+            <pre><code>const total = useMemo(() => items.reduce((s, i) => s + i.price, 0), [items]);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is useCallback?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">52</span><span>What is useCallback? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Caches a function identity until dependencies change. Equivalent to useMemo(() => fn, deps). Useful when passing callbacks to memoized children or as effect dependencies.</p>
+            <pre><code>const onSave = useCallback(() => save(id), [id]);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between useMemo and useCallback?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">53</span><span>What is the difference between useMemo and useCallback? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">useMemo caches a value (result of a function). useCallback caches the function itself. useCallback(fn, deps) === useMemo(() => fn, deps).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="When should you not bother with useMemo/useCallback?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">54</span><span>When should you not bother with useMemo/useCallback? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When the calculation is cheap and the function is not passed to memoized children or listed as a dependency. Premature memoization adds noise; measure first. React Compiler can auto-memoize.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is a custom hook?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">55</span><span>What is a custom hook? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A function whose name starts with use that calls other hooks to reuse stateful logic. Each call gets independent state.</p>
+            <pre><code>function useToggle(initial = false) {
+  const [on, setOn] = useState(initial);
+  const toggle = () => setOn(v => !v);
+  return [on, toggle];
+}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="Do custom hooks share state between components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">56</span><span>Do custom hooks share state between components? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No. Each component that calls the hook gets its own isolated state. To share state, use Context or an external store.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useLayoutEffect?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">57</span><span>What is useLayoutEffect? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Like useEffect but fires synchronously after DOM mutations and before the browser paints. Use for measuring layout and applying updates before paint to avoid flicker.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="useEffect vs useLayoutEffect — which to default to?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">58</span><span>useEffect vs useLayoutEffect — which to default to? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Default to useEffect. Use useLayoutEffect only when you must read layout and update before the user sees the frame.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useId?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">59</span><span>What is useId? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Generates a unique ID stable across server and client renders — useful for accessibility attributes (htmlFor, aria-*).</p>
+            <pre><code>const id = useId();
+<label htmlFor={id}>Name</label>
+<input id={id} /></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is useImperativeHandle?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">60</span><span>What is useImperativeHandle? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Customizes the instance value exposed to parent components via ref when using forwardRef. Prefer declarative props when possible.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useDeferredValue?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">61</span><span>What is useDeferredValue? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Defers updating a value so urgent UI stays responsive. Useful for expensive renders driven by rapidly changing input.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useTransition?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">62</span><span>What is useTransition? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Marks state updates as non-urgent transitions so React can keep the UI responsive (e.g. filtering a large list while typing).</p>
+            <pre><code>const [isPending, startTransition] = useTransition();
+startTransition(() => setFilter(value));</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is useOptimistic (React 19)?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">63</span><span>What is useOptimistic (React 19)? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Shows an optimistic UI state while an async action is in progress, then reconciles with the real result.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useFormStatus / useFormState (React 19)?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">64</span><span>What is useFormStatus / useFormState (React 19)? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Hooks for form Actions: pending status of a parent form, and form state with progressive enhancement support.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the use API (React 19)?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">65</span><span>What is the use API (React 19)? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Reads a Promise or Context. Unlike other hooks, use can be called conditionally. With Suspense, awaiting a promise via use suspends the component.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you read the previous value of a prop or state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">66</span><span>How do you read the previous value of a prop or state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Store it in a ref and update in an effect, or use a small custom hook.</p>
+            <pre><code>function usePrevious(value) {
+  const ref = useRef();
+  useEffect(() => { ref.current = value; });
+  return ref.current;
+}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is useSyncExternalStore?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">67</span><span>What is useSyncExternalStore? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Subscribes to an external store in a way that is consistent with concurrent rendering (used by libraries and for browser APIs).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Can you call hooks inside class components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">68</span><span>Can you call hooks inside class components? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No. Hooks only work in function components and custom hooks. Classes use lifecycle methods and this.state instead.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What eslint plugin enforces the Rules of Hooks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">69</span><span>What eslint plugin enforces the Rules of Hooks? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">eslint-plugin-react-hooks (rules-of-hooks and exhaustive-deps). Keep it enabled in every React project.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What does the exhaustive-deps rule warn about?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">70</span><span>What does the exhaustive-deps rule warn about? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Missing reactive values in dependency arrays that the effect/callback/memo reads — a common source of stale bugs.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-effects">
+        <div class="category-header">
+          <h2>04. Effects &amp; Lifecycle</h2>
+          <span>Questions 71–90</span>
+        </div>
+
+        <div class="qa" data-q="What is useEffect for?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">71</span><span>What is useEffect for? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Synchronizing a component with an external system: network, DOM, timers, subscriptions, third-party widgets. Not for deriving data or handling events.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What does the dependency array control?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">72</span><span>What does the dependency array control? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No array: run after every commit. []: run once after mount. [a, b]: run after mount and when a or b change (Object.is comparison).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the cleanup function in useEffect?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">73</span><span>What is the cleanup function in useEffect? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Returned function runs before the next effect execution and on unmount. Use it to clear timers, abort fetches, and unsubscribe.</p>
+            <pre><code>useEffect(() => {
+  const id = setInterval(() => {}, 1000);
+  return () => clearInterval(id);
+}, []);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="When should you NOT use useEffect?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">74</span><span>When should you NOT use useEffect? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Do not use effects to transform data for rendering (compute during render), to respond to user events (use handlers), or to reset state on prop change (prefer key).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you fetch data with useEffect correctly?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">75</span><span>How do you fetch data with useEffect correctly? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Start the request in the effect, handle loading/error, and abort or ignore stale responses in cleanup to avoid race conditions.</p>
+            <pre><code>useEffect(() => {
+  const controller = new AbortController();
+  let cancelled = false;
+  fetch(`/api/users/${id}`, { signal: controller.signal })
+    .then(r => r.json())
+    .then(data => { if (!cancelled) setUser(data); })
+    .catch(err => { if (!cancelled && err.name !== "AbortError") setError(err); });
+  return () => { cancelled = true; controller.abort(); };
+}, [id]);</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is a race condition in data fetching?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">76</span><span>What is a race condition in data fetching? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A slower response for an old request overwrites newer data. Fix with AbortController, request ids, or ignoring stale results in cleanup.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do class lifecycle methods map to hooks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">77</span><span>How do class lifecycle methods map to hooks? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">componentDidMount + componentDidUpdate ≈ useEffect. componentWillUnmount ≈ effect cleanup. getDerivedStateFromProps is usually replaced by computing during render or adjusting state while rendering carefully.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why can an effect with missing deps cause infinite loops?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">78</span><span>Why can an effect with missing deps cause infinite loops? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">If the effect sets state and also reads a value that changes every render (new object/array/function) without listing deps correctly, it can retrigger forever. Stabilize deps or use functional updates.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you run an effect only on mount?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">79</span><span>How do you run an effect only on mount? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Pass an empty dependency array []. Remember Strict Mode still double-invokes in development.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you subscribe to window events in an effect?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">80</span><span>How do you subscribe to window events in an effect? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">useEffect(() => {
+  const onResize = () => setWidth(window.innerWidth);
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}, []);</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useEffectEvent (React 19.2+)?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">81</span><span>What is useEffectEvent (React 19.2+)? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Lets an effect read the latest props/state without re-running when those values change — useful for event-like logic inside effects (analytics, notifications) without reconnecting.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Should you put objects or functions in the dependency array?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">82</span><span>Should you put objects or functions in the dependency array? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Only if the effect truly depends on them. Prefer primitive deps, stabilize with useMemo/useCallback, or move objects inside the effect when possible.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you reset component state when an id prop changes?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">83</span><span>How do you reset component state when an id prop changes? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Best approach: change the component's key so React remounts a fresh instance. Alternatively adjust state during render when the id changes.</p>
+            <pre><code><Profile key={userId} userId={userId} /></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is the order of effect execution for parent and child?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">84</span><span>What is the order of effect execution for parent and child? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Layout effects and passive effects run child-to-parent after paint (layout before paint). Render itself is parent-to-child.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Can effects run on the server?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">85</span><span>Can effects run on the server? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No. useEffect and useLayoutEffect only run on the client after hydration. Server Components cannot use them.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you avoid setting state on an unmounted component?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">86</span><span>How do you avoid setting state on an unmounted component? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Abort fetches and clear timers in cleanup. With modern React, the warning for setState on unmounted components was removed, but cleanup still prevents wasted work and race bugs.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between mounting effects and updating effects?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">87</span><span>What is the difference between mounting effects and updating effects? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Same useEffect API. Dependencies decide whether an update re-runs the effect. Cleanup always runs before re-run and on unmount.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you debounce a value with hooks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">88</span><span>How do you debounce a value with hooks? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">function useDebounced(value, delay) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(id);
+  }, [value, delay]);
+  return debounced;
+}</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you implement a timer/counter with useEffect?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">89</span><span>How do you implement a timer/counter with useEffect? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">useEffect(() => {
+  const id = setInterval(() => setCount(c => c + 1), 1000);
+  return () => clearInterval(id);
+}, []);</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why is setCount(count + 1) inside an interval with [] wrong?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">90</span><span>Why is setCount(count + 1) inside an interval with [] wrong? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">count is closed over from the first render (stale). Use functional updates: setCount(c => c + 1).</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-state">
+        <div class="category-header">
+          <h2>05. State Design</h2>
+          <span>Questions 91–110</span>
+        </div>
+
+        <div class="qa" data-q="Where should state live?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">91</span><span>Where should state live? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Start local. Lift to the nearest common parent when siblings need it. Use Context for rarely changing global values. Use a store (Zustand/Redux) for frequently updated shared client state. Prefer URL for shareable filters.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is derived state and why avoid syncing it with effects?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">92</span><span>What is derived state and why avoid syncing it with effects? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Values computable from existing props/state should be calculated during render. Syncing with useEffect causes extra renders and temporary inconsistency.</p>
+            <pre><code>// Good
+const fullName = `${first} ${last}`;
+// Avoid storing fullName in state updated by an effect</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between client state and server state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">93</span><span>What is the difference between client state and server state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Client state: UI state owned by the app (modals, draft inputs). Server state: remote data that needs caching, revalidation, and sync — often handled by React Query/SWR/RTK Query.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="When would you choose useReducer over useState?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">94</span><span>When would you choose useReducer over useState? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Multiple related values, complex transitions, or when next state depends on previous in a structured way. Also easier to test reducers in isolation.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you update nested state immutably?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">95</span><span>How do you update nested state immutably? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Copy each level you change. Libraries like Immer (used in Redux Toolkit) can make this ergonomic.</p>
+            <pre><code>setState(prev => ({
+  ...prev,
+  address: { ...prev.address, city: "Chennai" }
+}));</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is prop drilling and how do you avoid it?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">96</span><span>What is prop drilling and how do you avoid it? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Passing props through many intermediate components that do not use them. Avoid with composition, Context, or a store.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="When is Context a bad fit?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">97</span><span>When is Context a bad fit? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">When the value changes often and many consumers re-render. Split contexts, memoize value, or use a store with selectors.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you keep form state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">98</span><span>How do you keep form state? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Controlled inputs with useState/useReducer for small forms; libraries (React Hook Form, Formik) for complex validation and performance.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is colocation of state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">99</span><span>What is colocation of state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Keeping state as close as possible to where it is used. Reduces unnecessary re-renders and improves maintainability.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you share state between routes?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">100</span><span>How do you share state between routes? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">URL search params, global stores, or server cache (React Query). URL is best for shareable/bookmarkable state.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the single responsibility principle for components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">101</span><span>What is the single responsibility principle for components? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A component should do one thing well — present UI, manage a form, or fetch a resource — not all at once. Extract hooks and subcomponents.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you handle loading and error states?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">102</span><span>How do you handle loading and error states? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Model them explicitly in state or via Suspense/Error Boundaries. Show dedicated UI for loading, error, and empty results.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is an Error Boundary?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">103</span><span>What is an Error Boundary? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A class component (or library helper) that catches render errors in children and displays fallback UI. Does not catch event handler or async errors.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you preserve state when toggling UI?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">104</span><span>How do you preserve state when toggling UI? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Keep the component mounted and hide with CSS, or lift state up, or persist to localStorage/URL. Unmounting resets local state.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the key trick for resetting state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">105</span><span>What is the key trick for resetting state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Changing key forces React to unmount the old instance and mount a new one with fresh state.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you model a multi-step wizard?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">106</span><span>How do you model a multi-step wizard? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">useReducer or a small state machine (step index + data). Store draft data at the parent level.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Should you store derived lists in state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">107</span><span>Should you store derived lists in state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Usually no — filter/sort during render or memoize with useMemo if expensive.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is normalized state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">108</span><span>What is normalized state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Storing entities by id in maps (dictionaries) instead of nested trees — easier updates and lookups. Common in Redux.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you avoid stale closures in async handlers?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">109</span><span>How do you avoid stale closures in async handlers? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Functional updates, refs for latest values, or including values in deps and recreating handlers.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is UI state vs domain state?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">110</span><span>What is UI state vs domain state? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">UI state: ephemeral (dropdown open). Domain state: business data (cart items). Keep them separate for clarity.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-perf">
+        <div class="category-header">
+          <h2>06. Performance</h2>
+          <span>Questions 111–130</span>
+        </div>
+
+        <div class="qa" data-q="What does React.memo do?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">111</span><span>What does React.memo do? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Wraps a component so it skips re-rendering when props are shallowly equal (Object.is per prop). Helpful for expensive pure children.</p>
+            <pre><code>const Item = memo(function Item({ title }) {
+  return <li>{title}</li>;
+});</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="Why might memo not help?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">112</span><span>Why might memo not help? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">If parents pass new object/array/function props every render, shallow compare always fails. Stabilize props with useMemo/useCallback or inline primitives.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the React Compiler?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">113</span><span>What is the React Compiler? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A build-time tool that automatically memoizes values and components when code follows the Rules of React, reducing the need for manual useMemo/useCallback/memo.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you find unnecessary re-renders?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">114</span><span>How do you find unnecessary re-renders? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React DevTools Profiler, why-did-you-render, or logging. Measure before optimizing.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is code splitting in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">115</span><span>What is code splitting in React? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Loading parts of the app on demand with React.lazy and dynamic import(), reducing initial bundle size.</p>
+            <pre><code>const Chart = lazy(() => import("./Chart"));
+<Suspense fallback={<Spinner />}>
+  <Chart />
+</Suspense></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is React.lazy and Suspense?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">116</span><span>What is React.lazy and Suspense? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">lazy loads a component as a separate chunk. Suspense shows fallback while it loads (and for other async reads with the use API).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you virtualize long lists?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">117</span><span>How do you virtualize long lists? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Render only visible rows with libraries like react-window or tanstack-virtual to keep DOM size small.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is concurrent rendering?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">118</span><span>What is concurrent rendering? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React can interrupt, prioritize, and reuse work so urgent updates (typing) stay responsive while heavy updates continue in the background.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are transitions good for?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">119</span><span>What are transitions good for? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Marking updates as non-urgent (filtering, tab switches) so React keeps showing the old UI until the new one is ready, without blocking input.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How does startTransition differ from debouncing?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">120</span><span>How does startTransition differ from debouncing? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Debouncing delays starting work. Transitions start work immediately but mark it interruptible and low priority.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is selective hydration?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">121</span><span>What is selective hydration? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React can hydrate parts of the page earlier based on user interaction, improving time-to-interactive for large SSR apps.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you avoid layout thrashing in effects?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">122</span><span>How do you avoid layout thrashing in effects? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Batch DOM reads then writes; prefer useLayoutEffect only when necessary; use CSS transforms for animations when possible.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Does Context cause all consumers to re-render?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">123</span><span>Does Context cause all consumers to re-render? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Yes, when the Provider value changes by reference. Split contexts, memoize value objects, or use external stores with selectors.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is windowing / virtualization?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">124</span><span>What is windowing / virtualization? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Same idea as list virtualization — only mount nodes near the viewport.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do images affect React performance?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">125</span><span>How do images affect React performance? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Use appropriate sizes, lazy loading (loading="lazy"), modern formats, and avoid layout shift with width/height or aspect-ratio.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the cost of anonymous functions in JSX?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">126</span><span>What is the cost of anonymous functions in JSX? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">New function identity each render can break memoization of children. Often fine; optimize when profiling shows a problem.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you memoize context value?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">127</span><span>How do you memoize context value? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">const value = useMemo(() => ({ user, logout }), [user]);
+return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is production build optimization?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">128</span><span>What is production build optimization? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Minification, dead code elimination, tree shaking, and React's production mode (no dev warnings) via the bundler.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do keys affect performance?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">129</span><span>How do keys affect performance? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Correct keys let React reuse DOM and state. Wrong keys force remounts and lose state, hurting performance and UX.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="When is premature optimization harmful?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">130</span><span>When is premature optimization harmful? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Scattered memoization reduces readability and can hide bugs. Follow correct data flow first; optimize with evidence from the profiler.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-context">
+        <div class="category-header">
+          <h2>07. Context &amp; Composition</h2>
+          <span>Questions 131–145</span>
+        </div>
+
+        <div class="qa" data-q="How do you create and use Context?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">131</span><span>How do you create and use Context? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">const ThemeContext = createContext("light");
+function App() {
+  return (
+    <ThemeContext.Provider value="dark">
+      <Page />
+    </ThemeContext.Provider>
+  );
+}
+function Button() {
+  const theme = useContext(ThemeContext);
+  return <button className={theme}>OK</button>;
+}</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the default value of createContext?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">132</span><span>What is the default value of createContext? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Used only when a component has no matching Provider above it. Useful for testing and optional context.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you update context from a consumer?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">133</span><span>How do you update context from a consumer? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Pass a setter or dispatch function through the context value, or split state and dispatch contexts.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are compound components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">134</span><span>What are compound components? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Components that work together sharing implicit state (e.g. Tabs, TabList, TabPanel) via context — flexible API with clear structure.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are render props?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">135</span><span>What are render props? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A pattern where a component receives a function prop that returns React nodes, letting the parent control rendering while the child provides data/logic.</p>
+            <pre><code><Mouse>{({ x, y }) => <Cursor x={x} y={y} />}</Mouse></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is a higher-order component (HOC)?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">136</span><span>What is a higher-order component (HOC)? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A function that takes a component and returns a new component with extra props or behavior. Mostly replaced by hooks for logic reuse.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Hooks vs HOCs vs render props?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">137</span><span>Hooks vs HOCs vs render props? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Hooks are the modern default for reusable stateful logic without wrapper hell. HOCs and render props still appear in older codebases.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you avoid re-rendering all consumers of a large context?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">138</span><span>How do you avoid re-rendering all consumers of a large context? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Split into multiple contexts, memoize values, or use a store library with selectors (Zustand, Jotai, Redux).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is dependency injection via context?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">139</span><span>What is dependency injection via context? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Providing services (API clients, feature flags) through context for testability and flexibility without globals.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Can context replace Redux entirely?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">140</span><span>Can context replace Redux entirely? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">For simple global state, yes. For complex update patterns, middleware, time-travel debugging, and high-frequency updates, a dedicated store is often better.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the provider pattern?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">141</span><span>What is the provider pattern? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A component that holds state and exposes it to descendants through context or props — common for theme, auth, and feature flags.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you test a component that uses context?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">142</span><span>How do you test a component that uses context? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Wrap it in a Provider with a test value, or export a thin wrapper used in tests.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is children as a function?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">143</span><span>What is children as a function? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Same idea as render props using the children prop as a function.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How does composition help avoid prop drilling?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">144</span><span>How does composition help avoid prop drilling? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Pass components as elements already configured with the data they need, instead of threading props through intermediaries.</p>
+            <pre><code><Layout sidebar={<UserMenu user={user} />}>{content}</Layout></code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="What is controlled vs uncontrolled component composition?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">145</span><span>What is controlled vs uncontrolled component composition? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Controlled: parent owns state. Uncontrolled: component owns internal state, optionally with defaultValue. Both are valid depending on needs.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-forms">
+        <div class="category-header">
+          <h2>08. Forms &amp; Events</h2>
+          <span>Questions 146–160</span>
+        </div>
+
+        <div class="qa" data-q="How do synthetic events work in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">146</span><span>How do synthetic events work in React? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React wraps native events in a SyntheticEvent for cross-browser consistency. In React 17+, events attach to the root, not document.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you prevent form submit page reload?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">147</span><span>How do you prevent form submit page reload? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">function onSubmit(e) {
+  e.preventDefault();
+  // handle data
+}</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you handle multiple inputs?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">148</span><span>How do you handle multiple inputs? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">One state object keyed by name, or multiple useState calls, or useReducer.</p>
+            <pre><code>function onChange(e) {
+  const { name, value } = e.target;
+  setForm(prev => ({ ...prev, [name]: value }));
+}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="How do you handle checkboxes and select multiple?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">149</span><span>How do you handle checkboxes and select multiple? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Checkbox: checked + onChange with boolean. Multi-select: read selected options or manage an array of values.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is React Hook Form's main benefit?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">150</span><span>What is React Hook Form's main benefit? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Uncontrolled inputs by default with refs, minimizing re-renders and providing simple validation integration.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you validate forms in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">151</span><span>How do you validate forms in React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Manual checks on submit/change, HTML5 constraint validation, or libraries (Zod/Yup + RHF).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you focus an input on mount?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">152</span><span>How do you focus an input on mount? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">const ref = useRef(null);
+useEffect(() => { ref.current?.focus(); }, []);
+<input ref={ref} /></p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between onClick and onClickCapture?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">153</span><span>What is the difference between onClick and onClickCapture? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Capture phase listeners run top-down before the target phase; bubble is the default bottom-up path.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you pass arguments to an event handler?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">154</span><span>How do you pass arguments to an event handler? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer"><button onClick={() => remove(id)}>Remove</button>
+<button onClick={remove.bind(null, id)}>Remove</button></p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do file inputs work in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">155</span><span>How do file inputs work in React? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">They are uncontrolled. Access files via e.target.files or a ref. You cannot set the value programmatically for security reasons (except clearing).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are React 19 form Actions?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">156</span><span>What are React 19 form Actions? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Pass an async function to form action prop. React handles pending state and progressive enhancement. Works with useFormStatus and Server Functions in frameworks.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you disable a submit button while submitting?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">157</span><span>How do you disable a submit button while submitting? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Track isSubmitting state, or use useFormStatus inside a child of the form with Actions.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you handle keyboard events?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">158</span><span>How do you handle keyboard events? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">onKeyDown / onKeyUp. Prefer accessible components and semantic HTML so Enter/Space work naturally on buttons.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why should handlers not be async without care?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">159</span><span>Why should handlers not be async without care? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Async errors inside handlers are not caught by Error Boundaries. Handle try/catch and set error state explicitly.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you debounce an input handler?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">160</span><span>How do you debounce an input handler? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Debounce the state update or the API call with a custom hook or lodash.debounce, cleaning up on unmount.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-advanced">
+        <div class="category-header">
+          <h2>09. Advanced &amp; React 19</h2>
+          <span>Questions 161–180</span>
+        </div>
+
+        <div class="qa" data-q="What are Server Components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">161</span><span>What are Server Components? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Components that render on the server (or at build time), can access backend resources directly, and ship no client JS for themselves. Client Components are marked with 'use client'.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the 'use client' directive?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">162</span><span>What is the 'use client' directive? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Marks a module and its imports as part of the client bundle. Needed for state, effects, and browser-only APIs in Next.js App Router and similar frameworks.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Can Server Components use hooks?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">163</span><span>Can Server Components use hooks? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">No — hooks like useState/useEffect require client runtime. Server Components can be async and await data directly.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are Server Actions / Server Functions?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">164</span><span>What are Server Actions / Server Functions? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Async functions that run on the server, callable from Client Components (e.g. form actions). Useful for mutations with progressive enhancement.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is Suspense used for beyond code splitting?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">165</span><span>What is Suspense used for beyond code splitting? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Coordinating async loading states (data, lazy components). Show fallback while children suspend.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is streaming SSR?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">166</span><span>What is streaming SSR? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Sending HTML in chunks as components resolve so users see content sooner instead of waiting for the full tree.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What changed with refs in React 19?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">167</span><span>What changed with refs in React 19? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">ref can be passed as a regular prop to function components; forwardRef is less necessary for many cases.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is useOptimistic useful for?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">168</span><span>What is useOptimistic useful for? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Instant UI feedback (likes, todos) while the server request is in flight, then reconciling with the confirmed result.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do portals work?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">169</span><span>How do portals work? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">createPortal(child, domNode) renders children into a DOM node outside the parent hierarchy while preserving React context and events.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are concurrent features?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">170</span><span>What are concurrent features? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">startTransition, useDeferredValue, Suspense for data — enabling interruptible rendering and prioritized updates.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is hydration mismatch?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">171</span><span>What is hydration mismatch? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Server HTML does not match the client's first render. Causes warnings and bugs. Avoid non-deterministic renders (random, Date.now without care) and invalid HTML nesting.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you fix hydration errors from browser-only APIs?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">172</span><span>How do you fix hydration errors from browser-only APIs? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Render placeholder on server and update after mount in useEffect, or use client-only components dynamically imported with ssr: false where appropriate.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the difference between useTransition and useDeferredValue?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">173</span><span>What is the difference between useTransition and useDeferredValue? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">useTransition wraps the state update that causes slow UI. useDeferredValue defers a derived value when you cannot control the original state update (e.g. props from parent).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is React Fiber?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">174</span><span>What is React Fiber? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React's reconciler architecture that supports incremental, interruptible rendering work units.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What are controlled attributes like value vs defaultValue?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">175</span><span>What are controlled attributes like value vs defaultValue? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">value makes a controlled input. defaultValue sets the initial value for uncontrolled inputs.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How does React handle boolean DOM attributes?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">176</span><span>How does React handle boolean DOM attributes? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Pass boolean: disabled={true} or disabled. Omit or false to not set. Avoid disabled="false" as a string (truthy in HTML).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is flushSync?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">177</span><span>What is flushSync? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Forces React to apply updates synchronously — rarely needed; can hurt performance. Used when you must read layout after an update immediately.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is the purpose of key on a component when its type stays the same?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">178</span><span>What is the purpose of key on a component when its type stays the same? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">To force remount and reset state/effects when identity of the data changes (e.g. switching users).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do Error Boundaries interact with event handlers?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">179</span><span>How do Error Boundaries interact with event handlers? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">They do not catch errors inside event handlers or async code. Use try/catch there and set error state.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is progressive enhancement with React forms?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">180</span><span>What is progressive enhancement with React forms? <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Forms work before JS loads via native submission to Server Actions, then become enhanced client-side with pending UI.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-ecosystem">
+        <div class="category-header">
+          <h2>10. Ecosystem</h2>
+          <span>Questions 181–195</span>
+        </div>
+
+        <div class="qa" data-q="What is Redux and when would you use it?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">181</span><span>What is Redux and when would you use it? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Predictable global state container with a single store, reducers, and actions. Useful for complex client state shared widely. Prefer Redux Toolkit (RTK) over classic boilerplate.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What does Redux Toolkit add?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">182</span><span>What does Redux Toolkit add? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">createSlice, configureStore, Immer-powered mutable-looking updates, RTK Query for server state, and better defaults.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is Zustand?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">183</span><span>What is Zustand? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">A minimal hook-based store. Components subscribe to selected slices, often with less boilerplate than Redux.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is React Query / TanStack Query?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">184</span><span>What is React Query / TanStack Query? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Library for server state: caching, background refetch, retries, deduping, and mutations. Complements (not always replaces) client state tools.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="React Router vs Next.js routing?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">185</span><span>React Router vs Next.js routing? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React Router is client-side routing for SPAs. Next.js (App Router) integrates file-based routing, SSR/SSG, Server Components, and data fetching conventions.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is Next.js App Router?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">186</span><span>What is Next.js App Router? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">File-system routing with layouts, Server Components by default, loading.tsx/error.tsx, and nested layouts.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is CSR vs SSR vs SSG vs ISR?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">187</span><span>What is CSR vs SSR vs SSG vs ISR? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">CSR: render in browser. SSR: HTML per request. SSG: HTML at build time. ISR: revalidate static pages on a timer or on demand.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is Vite's role with React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">188</span><span>What is Vite's role with React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Fast dev server and bundler commonly used for React SPAs (successor mindset to CRA, which is deprecated).</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you test React components?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">189</span><span>How do you test React components? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">React Testing Library (query by role/text, simulate user events), Jest/Vitest as runners, optional Playwright/Cypress for E2E.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Why prefer Testing Library queries by role?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">190</span><span>Why prefer Testing Library queries by role? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">They reflect how users and assistive tech interact with the UI and encourage accessible markup.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is Storybook?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">191</span><span>What is Storybook? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Tool for developing and documenting UI components in isolation with stories and visual testing addons.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you handle authentication state in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">192</span><span>How do you handle authentication state in React? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Token/session in memory + httpOnly cookies preferred; Context or store for user profile; protect routes; refresh flows carefully.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is CSS-in-JS vs CSS Modules vs Tailwind in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">193</span><span>What is CSS-in-JS vs CSS Modules vs Tailwind in React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">CSS Modules: locally scoped class names. Tailwind: utility classes. CSS-in-JS: styles in JS (runtime or zero-runtime). Choose based on team and design system needs.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="What is accessibility (a11y) responsibility in React?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">194</span><span>What is accessibility (a11y) responsibility in React? <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Semantic HTML, labels, keyboard support, focus management, ARIA only when needed, color contrast, and testing with screen readers/axe.</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="How do you structure a large React codebase?">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">195</span><span>How do you structure a large React codebase? <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Feature-based folders, shared UI library, colocate styles/tests, clear boundaries for server/client modules, and consistent state management conventions.</p>
+            
+          </div>
+        </div></div>
+      <div class="category" id="cat-coding">
+        <div class="category-header">
+          <h2>11. Coding Exercises</h2>
+          <span>Questions 196–200</span>
+        </div>
+
+        <div class="qa" data-q="Implement a Counter with increment, decrement, and reset.">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">196</span><span>Implement a Counter with increment, decrement, and reset. <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">Classic useState practice with functional updates.</p>
+            <pre><code>function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <p>{count}</p>
+      <button onClick={() => setCount(c => c + 1)}>+</button>
+      <button onClick={() => setCount(c => c - 1)}>-</button>
+      <button onClick={() => setCount(0)}>Reset</button>
+    </div>
+  );
+}</code></pre>
+          </div>
+        </div>
+        <div class="qa" data-q="Implement a controlled input with a character counter (max length).">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">197</span><span>Implement a controlled input with a character counter (max length). <span class="tag tag-beginner">Beginner</span></span></div>
+          <div class="qa-a">
+            <p class="answer">function LimitedInput({ max = 100 }) {
+  const [text, setText] = useState("");
+  return (
+    <div>
+      <textarea
+        value={text}
+        maxLength={max}
+        onChange={e => setText(e.target.value)}
+      />
+      <p>{text.length}/{max}</p>
+    </div>
+  );
+}</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Implement an Accordion where only one section is open.">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">198</span><span>Implement an Accordion where only one section is open. <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">function Accordion({ items }) {
+  const [openId, setOpenId] = useState(null);
+  return (
+    <div>
+      {items.map(item => (
+        <div key={item.id}>
+          <button onClick={() => setOpenId(id => id === item.id ? null : item.id)}>
+            {item.title}
+          </button>
+          {openId === item.id && <div>{item.content}</div>}
+        </div>
+      ))}
+    </div>
+  );
+}</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Implement useLocalStorage(key, initialValue).">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">199</span><span>Implement useLocalStorage(key, initialValue). <span class="tag tag-intermediate">Intermediate</span></span></div>
+          <div class="qa-a">
+            <p class="answer">function useLocalStorage(key, initialValue) {
+  const [value, setValue] = useState(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw != null ? JSON.parse(raw) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+  return [value, setValue];
+}</p>
+            
+          </div>
+        </div>
+        <div class="qa" data-q="Implement a data-fetching component with loading, error, and race-condition safety.">
+          <div class="qa-q" onclick="toggleQA(this)"><span class="q-num">200</span><span>Implement a data-fetching component with loading, error, and race-condition safety. <span class="tag tag-advanced">Advanced</span></span></div>
+          <div class="qa-a">
+            <p class="answer">function User({ id }) {
+  const [state, setState] = useState({ status: "loading" });
+  useEffect(() => {
+    const controller = new AbortController();
+    setState({ status: "loading" });
+    fetch(`/api/users/${id}`, { signal: controller.signal })
+      .then(r => {
+        if (!r.ok) throw new Error("Failed");
+        return r.json();
+      })
+      .then(data => setState({ status: "success", data }))
+      .catch(err => {
+        if (err.name === "AbortError") return;
+        setState({ status: "error", error: err });
+      });
+    return () => controller.abort();
+  }, [id]);
+
+  if (state.status === "loading") return <p>Loading…</p>;
+  if (state.status === "error") return <p>{state.error.message}</p>;
+  return <pre>{JSON.stringify(state.data, null, 2)}</pre>;
+}</p>
+            
+          </div>
+        </div></div>
+      <p style="margin-top: 32px; color: var(--muted); font-size: 13px;">
+        Tip: Click any question to expand the answer. Filter with the search box.
+        Practice explaining hooks, re-renders, and effect dependencies out loud — those dominate real interviews.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" href="#"><span class="brand-mark">T</span>TechPrep</a>
+    <p>Learn continuously. Practice consistently. Grow professionally.</p>
+    <p>© 2027 TechPrep · React interview pack (200 Q&amp;A)</p>
+  </div>
+</footer>
+
+<script>
+  function toggleQA(el) {
+    const qa = el.closest(".qa");
+    qa.classList.toggle("open");
+  }
+  const searchInput = document.getElementById("searchInput");
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    document.querySelectorAll(".qa").forEach((item) => {
+      const text = (item.getAttribute("data-q") || "") + " " + item.textContent;
+      item.style.display = !q || text.toLowerCase().includes(q) ? "" : "none";
+    });
+  });
+</script>
+</body>
+</html>
